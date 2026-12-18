@@ -1,0 +1,37 @@
+{
+  "base_batch": "prod_1",
+  "expected_decisions": {
+    "scn_normal": "OK",
+    "scn_amount_shift": "DRIFT_WARNING",
+    "scn_concept_drift": "PERFORMANCE_ALERT",
+    "scn_covariate_shift": "RETRAIN",
+    "scn_bad_quality": "QUARANTINE"
+  },
+  "covariate_shift_columns": [
+    "V2",
+    "V5",
+    "V7",
+    "V10",
+    "V11",
+    "V12",
+    "V14",
+    "V15",
+    "V16",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V28"
+  ],
+  "settings": {
+    "base_batch": "prod_1",
+    "amount_scale": 3.0,
+    "concept_shrink": 0.75,
+    "covariate_shift_frac": 0.6,
+    "covariate_shift_sd": 1.0
+  },
+  "note": "Simulated batches for testing monitoring and trigger logic only."
+}
