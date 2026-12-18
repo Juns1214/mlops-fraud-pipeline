@@ -1,0 +1,48 @@
+{
+  "model": "xgboost",
+  "version": 1,
+  "sample_rows": 2099,
+  "frauds_in_sample": 99,
+  "top_features": [
+    {
+      "feature": "V14",
+      "mean_abs_shap": 1.704349160194397
+    },
+    {
+      "feature": "V4",
+      "mean_abs_shap": 1.1658357381820679
+    },
+    {
+      "feature": "V12",
+      "mean_abs_shap": 0.7761414051055908
+    },
+    {
+      "feature": "V22",
+      "mean_abs_shap": 0.4470078945159912
+    },
+    {
+      "feature": "hour",
+      "mean_abs_shap": 0.4330959916114807
+    },
+    {
+      "feature": "V10",
+      "mean_abs_shap": 0.41279369592666626
+    },
+    {
+      "feature": "V8",
+      "mean_abs_shap": 0.3907688558101654
+    },
+    {
+      "feature": "log_amount",
+      "mean_abs_shap": 0.3417225182056427
+    },
+    {
+      "feature": "V11",
+      "mean_abs_shap": 0.3406805694103241
+    },
+    {
+      "feature": "V21",
+      "mean_abs_shap": 0.32642534375190735
+    }
+  ]
+}

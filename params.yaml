@@ -89,3 +89,7 @@ validation:
   min_rows: 1000
   max_duplicate_share: 0.02      # Kaggle data has ~0.38% exact duplicates (kept, reported)
   fraud_rate_range: [0.0003, 0.02]
+
+explain:
+  sample_size: 2000              # legitimate rows sampled (all frauds are always included)
+  top_k: 10
