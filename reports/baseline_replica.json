@@ -1,0 +1,29 @@
+[
+  {
+    "setup": "A_notebook_as_written",
+    "split": "random shuffled",
+    "uses_raw_time": true,
+    "roc_auc": 0.8528641975628091,
+    "pr_auc": null,
+    "recall_at_0.5": 0.7058823529411765,
+    "note": "ROC-AUC from hard 0/1 predictions (as in the notebook)"
+  },
+  {
+    "setup": "B_same_split_probabilities",
+    "split": "random shuffled",
+    "uses_raw_time": true,
+    "roc_auc": 0.9097061130740374,
+    "pr_auc": 0.7533297569816821,
+    "recall_at_0.5": 0.7058823529411765,
+    "note": "same model, metrics from probabilities"
+  },
+  {
+    "setup": "C_time_based_split",
+    "split": "time ordered (train -> valid)",
+    "uses_raw_time": false,
+    "roc_auc": 0.970470862252102,
+    "pr_auc": 0.8169031596807369,
+    "recall_at_0.5": 0.8484848484848485,
+    "note": "this project's split and features; no future data in training"
+  }
+]
