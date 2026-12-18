@@ -22,7 +22,7 @@ to a file. If the pipeline is rerun, `tests/test_evidence.py` checks that the ke
 | 3 | Original workflow | 450 | Why gpreda's notebook was chosen (2nd most-voted, Gold, typical experimental flow). Its steps and its weaknesses, with the replica numbers (0.853 → 0.910 → 0.971). | `notebooks/README.md`, `reports/baseline_replica.json`, `docs/figures/workflow_before.png` |
 | 4 | New requirements and constraints | 350 | The 8 requirements and why the notebook cannot meet them. Use the README section 1 table. | README §1 |
 | 5 | Reorganised MLOps workflow | 700 | Architecture diagram; each stage's role; tool-by-tool justification (why DVC rather than Airflow, MLflow registry aliases, Pandera, PSI vs KS, Evidently, Docker in CI). | `docs/figures/workflow_after.png`, README §2, `dvc.yaml` |
-| 6 | Model development and experiment tracking | 600 | 3 runs, time split, champion chosen by cost, not PR-AUC (explain why). MLflow screenshots. No AutoML. | `reports/experiment_comparison.json`, `pr_curves_validation.png`, MLflow screenshots |
+| 6 | Model development and experiment tracking | 650 | 3 model runs + 5 imbalance strategies (×3 seeds); time split; champion chosen by cost, not PR-AUC (explain why); imbalance choice justified with the comparison table. MLflow screenshots. No AutoML. | `reports/experiment_comparison.json`, `reports/imbalance_comparison.json`, `pr_curves_validation.png`, `imbalance_comparison.png`, MLflow screenshots |
 | 7 | Systematic testing and validation | 650 | Pandera checks and the quarantined bad batch; 54 pytest tests (validation, ingestion, metrics, threshold, trigger, retraining, inference, evidence consistency); CI on 2 Python versions; threshold analysis (0.16 vs 0.5, cost curve). | `tests/`, `threshold_tradeoff_xgboost.png`, `confusion_val_xgboost.png`, CI screenshot |
 | 8 | Monitoring, drift and retraining trigger | 900 | Batch simulation; drift reference choice (the 38–45% vs 10–14% finding); results table; trigger rule and justification; challenger and gate results; risks (see section 4 below). | `trigger_log.md`, `drift_calibration.json`, `monitoring_*.png`, `retraining_summary.json`, Evidently HTML |
 | 9 | Reproducibility and deployment readiness | 400 | How someone reruns it (README quick start); DVC lock; Docker; CI; what is still prototype-level (local MLflow, no serving API, labels assumed available). | README §3, §8 |
@@ -36,6 +36,7 @@ to a file. If the pipeline is rerun, `tests/test_evidence.py` checks that the ke
 | `docs/figures/workflow_before.png` | Original notebook workflow (Preda, Kaggle) |
 | `docs/figures/workflow_after.png` | Reorganised MLOps workflow for Nordlys Pay |
 | `reports/figures/pr_curves_validation.png` | Precision–recall curves of the three tracked models on the validation slice |
+| `reports/figures/imbalance_comparison.png` | Validation PR-AUC and cost of five imbalance-handling strategies (XGBoost, 3 seeds) |
 | `reports/figures/threshold_tradeoff_xgboost.png` | Effect of the decision threshold on detection, false alarms and business cost (XGBoost, validation) |
 | `reports/figures/confusion_val_xgboost.png` | Confusion matrix of the champion at the operating threshold 0.16 |
 | `reports/figures/shap_summary.png` | SHAP summary of the champion model |

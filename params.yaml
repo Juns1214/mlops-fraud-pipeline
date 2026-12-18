@@ -47,7 +47,7 @@ train:
     max_depth: 4
     subsample: 0.8
     colsample_bytree: 0.8
-    scale_pos_weight: 10          # mild up-weighting of the rare fraud class
+    scale_pos_weight: 10          # mild up-weighting; chosen in reports/imbalance_comparison.json
     eval_metric: aucpr
     n_jobs: -1
 
@@ -107,3 +107,14 @@ validation:
 explain:
   sample_size: 2000              # legitimate rows sampled (all frauds are always included)
   top_k: 10
+
+imbalance:
+  # Compared on the champion family (XGBoost), same time split, seeds below.
+  # Resampling is applied to the TRAINING slice only; validation stays untouched.
+  seeds: [42, 7, 2024]
+  strategies:
+    none:                {scale_pos_weight: 1}
+    class_weight_mild:   {scale_pos_weight: 10}       # the setting used in train.xgboost
+    class_weight_full:   {scale_pos_weight: balanced} # = legit / fraud count (~529)
+    undersample_1_to_10: {scale_pos_weight: 1, sampler: undersample, ratio: 0.1}
+    smote_1_to_10:       {scale_pos_weight: 1, sampler: smote, ratio: 0.1}

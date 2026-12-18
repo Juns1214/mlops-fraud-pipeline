@@ -19,6 +19,7 @@ STAGES = [
     ("validate", "src.validate"),
     ("ingest", "src.ingest"),
     ("train", "src.train"),
+    ("imbalance", "src.imbalance"),
     ("baseline_replica", "src.baseline_replica"),
     ("explain", "src.explain"),
     ("simulate_scenarios", "src.simulate_batches"),

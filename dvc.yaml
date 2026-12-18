@@ -53,6 +53,25 @@ stages:
       - reports/figures/pr_curves_validation.png:
           cache: false
 
+  imbalance:
+    cmd: python -m src.imbalance
+    deps:
+      - data/processed
+      - src/imbalance.py
+      - src/models.py
+      - src/threshold.py
+    params:
+      - imbalance
+      - train.xgboost
+      - threshold
+    outs:
+      - reports/imbalance_comparison.json:
+          cache: false
+      - reports/imbalance_comparison.csv:
+          cache: false
+      - reports/figures/imbalance_comparison.png:
+          cache: false
+
   baseline_replica:
     cmd: python -m src.baseline_replica
     deps:

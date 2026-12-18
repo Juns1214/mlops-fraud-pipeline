@@ -73,6 +73,20 @@ within noise when validation has only 99 frauds.
 `reports/figures/pr_curves_validation.png`, `threshold_tradeoff_*.png`, `confusion_val_*.png`,
 MLflow UI.
 
+## 5b. Imbalance handling – `src/imbalance.py`
+**What:** Compares five ways of handling 0.19% fraud on XGBoost, each with 3 seeds, all on the
+same time split: no weighting, mild class weight (×10), full class weight (×529), random
+undersampling to 1:10, and SMOTE to 1:10. Resampling touches the training slice only.
+Each strategy is an MLflow run in the experiment `imbalance-handling`.
+**Result:** mild class weighting has the best PR-AUC (0.830 ± 0.006), so it is the
+setting used in training. SMOTE is about 1% cheaper (€5,395 vs €5,453) only because it
+catches fewer frauds (recall 0.835 vs 0.879). Undersampling trains on just 2,959 rows and
+varies most between seeds (cost SD €146).
+**Why:** The lecturer said any balancing method must be reported and justified. This also
+shows that resampling mostly shifts the decision boundary, which the cost-based threshold
+already handles explicitly.
+**Evidence:** `reports/imbalance_comparison.json` / `.csv`, `reports/figures/imbalance_comparison.png`.
+
 ## 6. Threshold selection – `src/threshold.py`
 **What:** Tries thresholds 0.01–0.99. For each one, cost = (amount of fraud missed) +
 (€5 × number of alerts). Picks the cheapest threshold that still catches at least 70% of

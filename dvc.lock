@@ -427,3 +427,77 @@ stages:
       md5: 2088333f99b68f198874557963824032
       size: 3022
       isexec: true
+  imbalance:
+    cmd: python -m src.imbalance
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 85a76c6786423f724a12346093db096c.dir
+      size: 52428252
+      nfiles: 2
+    - path: src/imbalance.py
+      hash: md5
+      md5: 4b4850c7b6a025e1d0e24941dae42cde
+      size: 5900
+      isexec: true
+    - path: src/models.py
+      hash: md5
+      md5: 5dc91c5e6bb429f96fb599faab757caf
+      size: 1588
+      isexec: true
+    - path: src/threshold.py
+      hash: md5
+      md5: 690c4976f2def9771a94c5cbe452537c
+      size: 1846
+      isexec: true
+    params:
+      params.yaml:
+        imbalance:
+          seeds:
+          - 42
+          - 7
+          - 2024
+          strategies:
+            none:
+              scale_pos_weight: 1
+            class_weight_mild:
+              scale_pos_weight: 10
+            class_weight_full:
+              scale_pos_weight: balanced
+            undersample_1_to_10:
+              scale_pos_weight: 1
+              sampler: undersample
+              ratio: 0.1
+            smote_1_to_10:
+              scale_pos_weight: 1
+              sampler: smote
+              ratio: 0.1
+        threshold:
+          review_cost: 5.0
+          grid_step: 0.01
+          min_recall: 0.7
+        train.xgboost:
+          n_estimators: 400
+          learning_rate: 0.05
+          max_depth: 4
+          subsample: 0.8
+          colsample_bytree: 0.8
+          scale_pos_weight: 10
+          eval_metric: aucpr
+          n_jobs: -1
+    outs:
+    - path: reports/figures/imbalance_comparison.png
+      hash: md5
+      md5: 65ad83a1c67dbdd36394587e436998b1
+      size: 81746
+      isexec: true
+    - path: reports/imbalance_comparison.csv
+      hash: md5
+      md5: aff09f24107cd4c3a1c5606b06837fc7
+      size: 1969
+      isexec: true
+    - path: reports/imbalance_comparison.json
+      hash: md5
+      md5: 2d6791862e64704c6b8ed448213fb638
+      size: 4147
+      isexec: true

@@ -105,6 +105,7 @@ python -m src.inference --input new_transactions.csv --output scored.csv
 |---|---|---|
 | validate | `python -m src.validate` | `reports/validation/raw_validation.json` |
 | ingest | `python -m src.ingest` | `data/processed/{train,valid}.parquet`, `data/batches/prod_1..4.parquet` |
+| imbalance | `python -m src.imbalance` | `reports/imbalance_comparison.json`, figure, MLflow experiment `imbalance-handling` |
 | train | `python -m src.train` | MLflow runs, registered `nordlys-fraud-detector` v1 `@champion`, `models/` |
 | baseline_replica | `python -m src.baseline_replica` | `reports/baseline_replica.json` |
 | explain | `python -m src.explain` | SHAP figures, `reports/explainability.json` |
@@ -140,6 +141,24 @@ gives 0.910 (PR-AUC 0.753). With this project's time-based split and features it
 
 The champion is chosen by lowest validation business cost; PR-AUC differences of about 0.01 are within
 noise with ~100 validation frauds.
+
+**Imbalance handling** (`reports/imbalance_comparison.json`, XGBoost, mean of 3 seeds, validation):
+
+| Strategy | Training rows | PR-AUC | Recall | Precision | Cost (EUR) |
+|---|---:|---:|---:|---:|---:|
+| No weighting | 142,403 | 0.808 ± 0.003 | 0.889 | 0.503 | 5,647 |
+| **Mild class weight (×10) – used** | 142,403 | **0.830 ± 0.006** | 0.879 | 0.641 | 5,453 |
+| Full class weight (×529) | 142,403 | 0.826 ± 0.005 | 0.872 | 0.637 | 5,455 |
+| Random undersampling 1:10 | 2,959 | 0.825 ± 0.010 | 0.852 | 0.532 | 5,724 ± 146 |
+| SMOTE 1:10 | 156,347 | 0.817 ± 0.002 | 0.835 | 0.715 | 5,395 |
+
+Recall, precision and cost are at each strategy's own cost-based threshold. Mild class
+weighting gives the best ranking quality (PR-AUC) and the highest recall among the low-cost
+options. SMOTE is about 1% cheaper only because it catches fewer frauds, and it adds synthetic
+PCA rows whose realism cannot be checked. Undersampling discards 98% of legitimate data and
+is the least stable. At the default 0.5 cut-off, resampling mainly moves the decision boundary
+(undersampling: recall 0.88, precision 0.42); the cost-based threshold already does that job
+explicitly.
 
 **Monitoring and trigger** (`reports/monitoring/trigger_log.md`):
 
