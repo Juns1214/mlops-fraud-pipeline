@@ -21,7 +21,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from src.config import BATCH_DIR, PROCESSED_DIR, REPORTS_DIR, load_params, write_json
+from src.config import BATCH_DIR, PROCESSED_DIR, REPORTS_DIR, SCENARIO_DIR, load_params, write_json
 from src.validate import PCA_COLS
 
 EXPECTED = {
@@ -89,8 +89,9 @@ def main() -> int:
         "scn_covariate_shift": shifted,
         "scn_bad_quality": bad_quality(base, seed),
     }
+    SCENARIO_DIR.mkdir(parents=True, exist_ok=True)
     for name, df in batches.items():
-        df.to_parquet(BATCH_DIR / f"{name}.parquet", index=False)
+        df.to_parquet(SCENARIO_DIR / f"{name}.parquet", index=False)
 
     write_json(REPORTS_DIR / "scenarios.json", {
         "base_batch": sc["base_batch"],

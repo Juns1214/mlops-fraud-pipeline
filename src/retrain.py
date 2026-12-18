@@ -21,7 +21,7 @@ import pandas as pd
 from mlflow.models import infer_signature
 from mlflow.tracking import MlflowClient
 
-from src.config import BATCH_DIR, PROCESSED_DIR, REPORTS_DIR, load_params, read_json, set_seed, write_json
+from src.config import BATCH_DIR, PROCESSED_DIR, SCENARIO_DIR, REPORTS_DIR, load_params, read_json, set_seed, write_json
 from src.features import make_xy
 from src.inference import load_model
 from src.metrics import classification_metrics
@@ -94,7 +94,7 @@ def main() -> int:
     results = []
     for d in candidates:
         batch = d["batch"]
-        df = pd.read_parquet(BATCH_DIR / f"{batch}.parquet")
+        df = pd.read_parquet((SCENARIO_DIR if batch.startswith("scn_") else BATCH_DIR) / f"{batch}.parquet")
         recent, holdout = split_recent(df, r_cfg["holdout_frac"])
         hist = [pd.read_parquet(BATCH_DIR / f"{b}.parquet") for b in history_for(batch, params)]
         train_df = pd.concat([train, *hist, recent], ignore_index=True)

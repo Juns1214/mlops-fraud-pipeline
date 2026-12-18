@@ -1,0 +1,429 @@
+schema: '2.0'
+stages:
+  validate:
+    cmd: python -m src.validate
+    deps:
+    - path: data/raw/creditcard.csv
+      hash: md5
+      md5: e90efcb83d69faf99fcab8b0255024de
+      size: 150828752
+      isexec: true
+    - path: src/validate.py
+      hash: md5
+      md5: 61e5932c2878231c5580c279683bb30b
+      size: 4789
+      isexec: true
+    params:
+      params.yaml:
+        validation:
+          min_rows: 1000
+          max_duplicate_share: 0.02
+          fraud_rate_range:
+          - 0.0003
+          - 0.02
+    outs:
+    - path: reports/validation/raw_validation.json
+      hash: md5
+      md5: 06858893e4d048be972e56fd686ed2d2
+      size: 545
+      isexec: true
+  ingest:
+    cmd: python -m src.ingest
+    deps:
+    - path: data/raw/creditcard.csv
+      hash: md5
+      md5: e90efcb83d69faf99fcab8b0255024de
+      size: 150828752
+      isexec: true
+    - path: reports/validation/raw_validation.json
+      hash: md5
+      md5: 06858893e4d048be972e56fd686ed2d2
+      size: 545
+      isexec: true
+    - path: src/ingest.py
+      hash: md5
+      md5: 5496c393098b227fd9c7a0f65c1e281a
+      size: 2856
+      isexec: true
+    params:
+      params.yaml:
+        data:
+          raw_path: data/raw/creditcard.csv
+          expected_sha256: 
+            76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89
+          train_frac: 0.5
+          valid_frac: 0.15
+          n_prod_batches: 4
+    outs:
+    - path: data/batches
+      hash: md5
+      md5: 04adee15e79da3e3e1cec1662790479a.dir
+      size: 27907595
+      nfiles: 4
+    - path: data/processed
+      hash: md5
+      md5: 85a76c6786423f724a12346093db096c.dir
+      size: 52428252
+      nfiles: 2
+    - path: reports/ingestion_summary.json
+      hash: md5
+      md5: 8274c64e1a4f803a7771503862e3d4ff
+      size: 1097
+      isexec: true
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 85a76c6786423f724a12346093db096c.dir
+      size: 52428252
+      nfiles: 2
+    - path: src/features.py
+      hash: md5
+      md5: d4dfd3f21f95654122c2b5330e5bcf90
+      size: 1149
+      isexec: true
+    - path: src/metrics.py
+      hash: md5
+      md5: 93c769a700e554c130779d53248a5ce1
+      size: 2987
+      isexec: true
+    - path: src/models.py
+      hash: md5
+      md5: 5dc91c5e6bb429f96fb599faab757caf
+      size: 1588
+      isexec: true
+    - path: src/threshold.py
+      hash: md5
+      md5: 690c4976f2def9771a94c5cbe452537c
+      size: 1846
+      isexec: true
+    - path: src/tracking.py
+      hash: md5
+      md5: 57472bc14b9e3b8ddc94c875829447ed
+      size: 1051
+      isexec: true
+    - path: src/train.py
+      hash: md5
+      md5: dadaa01b04ad6a14c90d74f63206416f
+      size: 7207
+      isexec: true
+    params:
+      params.yaml:
+        features:
+          pca_features:
+          - V1
+          - V2
+          - V3
+          - V4
+          - V5
+          - V6
+          - V7
+          - V8
+          - V9
+          - V10
+          - V11
+          - V12
+          - V13
+          - V14
+          - V15
+          - V16
+          - V17
+          - V18
+          - V19
+          - V20
+          - V21
+          - V22
+          - V23
+          - V24
+          - V25
+          - V26
+          - V27
+          - V28
+          engineered:
+          - log_amount
+          - hour
+        project:
+          company: Nordlys Pay
+          seed: 42
+          experiment_name: nordlys-fraud-detection
+          registered_model: nordlys-fraud-detector
+          tracking_uri: sqlite:///mlflow.db
+        threshold:
+          review_cost: 5.0
+          grid_step: 0.01
+          min_recall: 0.7
+        train:
+          models:
+          - logistic_regression
+          - random_forest
+          - xgboost
+          selection_metric: total_cost
+          logistic_regression:
+            C: 0.1
+            class_weight: balanced
+            max_iter: 2000
+          random_forest:
+            n_estimators: 100
+            criterion: gini
+            min_samples_leaf: 1
+            class_weight:
+            n_jobs: -1
+          xgboost:
+            n_estimators: 400
+            learning_rate: 0.05
+            max_depth: 4
+            subsample: 0.8
+            colsample_bytree: 0.8
+            scale_pos_weight: 10
+            eval_metric: aucpr
+            n_jobs: -1
+    outs:
+    - path: models
+      hash: md5
+      md5: 4ed1dfe286e1f90e8a6c75c3e73ce638.dir
+      size: 579073
+      nfiles: 2
+    - path: reports/champion.json
+      hash: md5
+      md5: 074c2cf65710c8366e4cc6c801c4af26
+      size: 1122
+      isexec: true
+    - path: reports/experiment_comparison.json
+      hash: md5
+      md5: 51509e4854f584323a2e9b9ed422f4d3
+      size: 1948
+      isexec: true
+    - path: reports/figures/pr_curves_validation.png
+      hash: md5
+      md5: 510c5e524b5a0a800980818224fcd64a
+      size: 57695
+      isexec: true
+  explain:
+    cmd: python -m src.explain
+    deps:
+    - path: data/processed/valid.parquet
+      hash: md5
+      md5: edbf5cb2b54a694a4e8809b7bd60f4d7
+      size: 12059073
+      isexec: true
+    - path: models
+      hash: md5
+      md5: 4ed1dfe286e1f90e8a6c75c3e73ce638.dir
+      size: 579073
+      nfiles: 2
+    - path: src/explain.py
+      hash: md5
+      md5: b5555a9501f6b8b03a1ebc7a1675d3f7
+      size: 3553
+      isexec: true
+    params:
+      params.yaml:
+        explain:
+          sample_size: 2000
+          top_k: 10
+    outs:
+    - path: reports/explainability.json
+      hash: md5
+      md5: bc7e0da38062a7ecc427fb30248f330e
+      size: 910
+      isexec: true
+    - path: reports/figures/shap_local_top_alert.png
+      hash: md5
+      md5: f3d6ad918cd59f1d6c3910c73b9df379
+      size: 87795
+      isexec: true
+    - path: reports/figures/shap_summary.png
+      hash: md5
+      md5: e79dde53a7c9c2fc76d39b16a53ccbc5
+      size: 137048
+      isexec: true
+  simulate_scenarios:
+    cmd: python -m src.simulate_batches
+    deps:
+    - path: data/batches
+      hash: md5
+      md5: 04adee15e79da3e3e1cec1662790479a.dir
+      size: 27907595
+      nfiles: 4
+    - path: data/processed/valid.parquet
+      hash: md5
+      md5: edbf5cb2b54a694a4e8809b7bd60f4d7
+      size: 12059073
+      isexec: true
+    - path: src/simulate_batches.py
+      hash: md5
+      md5: a45538ca4dc172a23e0c00c1709a5ac2
+      size: 4253
+      isexec: true
+    params:
+      params.yaml:
+        scenarios:
+          base_batch: prod_1
+          amount_scale: 3.0
+          concept_shrink: 0.75
+          covariate_shift_frac: 0.6
+          covariate_shift_sd: 1.0
+    outs:
+    - path: data/scenarios
+      hash: md5
+      md5: fe23431cacfe6f33f028e0bea7f888e6.dir
+      size: 35038432
+      nfiles: 5
+    - path: reports/scenarios.json
+      hash: md5
+      md5: 4df46dc18cd56cadff5750faa3348003
+      size: 706
+      isexec: true
+  monitor:
+    cmd: python -m src.monitor
+    deps:
+    - path: data/batches
+      hash: md5
+      md5: 04adee15e79da3e3e1cec1662790479a.dir
+      size: 27907595
+      nfiles: 4
+    - path: data/processed
+      hash: md5
+      md5: 85a76c6786423f724a12346093db096c.dir
+      size: 52428252
+      nfiles: 2
+    - path: data/scenarios
+      hash: md5
+      md5: fe23431cacfe6f33f028e0bea7f888e6.dir
+      size: 35038432
+      nfiles: 5
+    - path: models
+      hash: md5
+      md5: 4ed1dfe286e1f90e8a6c75c3e73ce638.dir
+      size: 579073
+      nfiles: 2
+    - path: src/drift.py
+      hash: md5
+      md5: 1c601996bd50f867dcd715326e7cfcc4
+      size: 1454
+      isexec: true
+    - path: src/inference.py
+      hash: md5
+      md5: d5738ac7f2144f43cc3c080b9bc5fca4
+      size: 3192
+      isexec: true
+    - path: src/monitor.py
+      hash: md5
+      md5: aa675ee0d7bd4eaa2d4a541bd8d0941a
+      size: 13270
+      isexec: true
+    - path: src/trigger.py
+      hash: md5
+      md5: 7a2628b490ae365b39cbd44b1cd4db57
+      size: 4322
+      isexec: true
+    params:
+      params.yaml:
+        monitoring:
+          psi_bins: 10
+          psi_drift: 0.2
+          reference: valid
+          exclude_from_drift:
+          - hour
+          ks_alpha: 0.01
+          key_features:
+          - log_amount
+          min_frauds_for_performance: 10
+        trigger:
+          pr_auc_drop_pct: 20
+          recall_floor: 0.6
+          drift_warning_share: 0.3
+          drift_retrain_share: 0.5
+          prediction_psi_warning: 0.25
+    outs:
+    - path: data/predictions
+      hash: md5
+      md5: e510ecd919045338bf4038d51b42d1af.dir
+      size: 1843330
+      nfiles: 8
+    - path: reports/figures/monitoring_drift_share.png
+      hash: md5
+      md5: 19c7df8165ac771c59e47a41e3fa18b3
+      size: 58404
+      isexec: true
+    - path: reports/figures/monitoring_performance.png
+      hash: md5
+      md5: 21fef8b1bab5c6e0ab966d8e5bf05985
+      size: 56005
+      isexec: true
+    - path: reports/figures/monitoring_psi_heatmap.png
+      hash: md5
+      md5: 5691785e9068b4f45af440de78c4425a
+      size: 81015
+      isexec: true
+    - path: reports/monitoring
+      hash: md5
+      md5: 476ed4bc0206e5b9c27f1b873986985f.dir
+      size: 45870393
+      nfiles: 20
+  baseline_replica:
+    cmd: python -m src.baseline_replica
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 85a76c6786423f724a12346093db096c.dir
+      size: 52428252
+      nfiles: 2
+    - path: data/raw/creditcard.csv
+      hash: md5
+      md5: e90efcb83d69faf99fcab8b0255024de
+      size: 150828752
+      isexec: true
+    - path: src/baseline_replica.py
+      hash: md5
+      md5: 92e317c86046375d0ef51db599db77b7
+      size: 3642
+      isexec: true
+    outs:
+    - path: reports/baseline_replica.json
+      hash: md5
+      md5: f0e265be351cf1b3ecd80fadfaec7bcc
+      size: 850
+      isexec: true
+  retrain:
+    cmd: python -m src.retrain
+    deps:
+    - path: data/batches
+      hash: md5
+      md5: 04adee15e79da3e3e1cec1662790479a.dir
+      size: 27907595
+      nfiles: 4
+    - path: data/scenarios
+      hash: md5
+      md5: fe23431cacfe6f33f028e0bea7f888e6.dir
+      size: 35038432
+      nfiles: 5
+    - path: models
+      hash: md5
+      md5: 4ed1dfe286e1f90e8a6c75c3e73ce638.dir
+      size: 579073
+      nfiles: 2
+    - path: reports/monitoring
+      hash: md5
+      md5: 476ed4bc0206e5b9c27f1b873986985f.dir
+      size: 45870393
+      nfiles: 20
+    - path: src/retrain.py
+      hash: md5
+      md5: dcb1d36e061c6b210a0652dc81275d67
+      size: 8799
+      isexec: true
+    params:
+      params.yaml:
+        retrain:
+          holdout_frac: 0.5
+          recent_weight: 5.0
+          min_pr_auc_gain: 0.0
+          max_valid_regression: 0.05
+    outs:
+    - path: reports/retraining/retraining_summary.json
+      hash: md5
+      md5: 2088333f99b68f198874557963824032
+      size: 3022
+      isexec: true

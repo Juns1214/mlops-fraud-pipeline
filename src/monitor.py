@@ -20,7 +20,7 @@ import mlflow  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from src.config import BATCH_DIR, DATA_DIR, FIGURES_DIR, PROCESSED_DIR, REPORTS_DIR, load_params, read_json, write_json  # noqa: E402
+from src.config import BATCH_DIR, DATA_DIR, SCENARIO_DIR, FIGURES_DIR, PROCESSED_DIR, REPORTS_DIR, load_params, read_json, write_json  # noqa: E402
 from src.drift import feature_drift, psi  # noqa: E402
 from src.features import add_features, make_xy  # noqa: E402
 from src.inference import load_model, score_batch  # noqa: E402
@@ -213,7 +213,8 @@ def main() -> int:
     ref_scores = predict_proba(model, X_ref)
 
     records, drift_tables = [], {}
-    batches = {b: pd.read_parquet(BATCH_DIR / f"{b}.parquet") for b in NATURAL + SCENARIOS}
+    batches = {b: pd.read_parquet(BATCH_DIR / f"{b}.parquet") for b in NATURAL}
+    batches.update({s: pd.read_parquet(SCENARIO_DIR / f"{s}.parquet") for s in SCENARIOS})
     for name, df in batches.items():
         rec, fd = monitor_batch(name, df, ref_feat, ref_scores, model, threshold, baseline, params, version)
         if fd is not None:

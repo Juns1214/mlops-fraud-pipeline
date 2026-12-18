@@ -30,3 +30,4 @@ Thumbs.db
 # One example is kept as evidence.
 reports/monitoring/evidently/*.html
 !reports/monitoring/evidently/scn_covariate_shift.html
+/models
