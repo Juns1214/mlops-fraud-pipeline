@@ -13,7 +13,7 @@ joblib==1.4.2
 mlflow==2.19.0          # experiment tracking + model registry
 pandera==0.26.1         # data validation
 evidently==0.7.23       # drift reports (HTML evidence)
-shap==0.47.2            # explainability / audit support
+shap==0.48.0            # explainability / audit support
 dvc==3.58.0             # pipeline orchestration + data versioning
 pathspec==0.12.1        # dvc 3.58 is incompatible with pathspec >= 0.13
 
