@@ -202,6 +202,8 @@ RETRAIN and PERFORMANCE_ALERT start challenger training. The challenger is promo
 - The dataset covers only **two days** in September 2013; time-based batches simulate operations
   but are not long-term production monitoring.
 - Drift scenarios are **synthetic** modifications of prod_1 (clearly labelled `scn_`).
+  The Fraud Detection Handbook simulated dataset linked in the brief was not used because it has a
+  different schema (no V1–V28); see `notebooks/README.md`.
 - With 20–45 frauds per batch, per-batch PR-AUC and recall are noisy (prod_4's alert sits inside a
   wide confidence interval).
 - Labels are assumed to arrive with each batch; in practice chargeback labels can take weeks.

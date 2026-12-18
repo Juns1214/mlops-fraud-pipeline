@@ -44,3 +44,20 @@ the effect of points 3 and 5 with numbers.
 - The dataset, target definition and the RandomForest configuration (100 trees, Gini).
 - XGBoost as the stronger model family the notebook already identified.
 - The observation that `Amount` and the PCA components (V17, V12, V14, V10, ...) carry most signal.
+
+## Why the brief's "simulated transactions" dataset was not used for production batches
+
+Section 10 of the briefing links to the *Fraud Detection Handbook* simulated dataset
+(Le Borgne et al.). Its schema is different: `CUSTOMER_ID`, `TERMINAL_ID`, `TX_AMOUNT`,
+`TX_DATETIME`, 183 days, about 0.84% fraud, and **no V1–V28 components**. A model trained on
+the Kaggle/ULB data therefore cannot score it, and comparing drift between the two datasets
+would measure the difference between two unrelated datasets, not drift.
+
+Instead:
+- the four **natural** production batches are the last 35% of the Kaggle data in time order; and
+- five **simulated** scenario batches (`data/scenarios/scn_*`) are controlled, labelled
+  modifications of `prod_1` that test each trigger rule (`src/simulate_batches.py`).
+
+The handbook dataset would suit future work: its 183 days and known fraud scenarios
+(compromised terminals, compromised customer accounts) would allow genuine long-term drift
+monitoring with a model trained on its own features.

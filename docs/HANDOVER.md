@@ -52,7 +52,7 @@ Run `mlflow ui --backend-store-uri sqlite:///mlflow.db` after the pipeline, then
 1. **Experiments list** – `nordlys-fraud-detection` with the 3 training runs, the challenger runs and the monitoring run.
 2. **Compare runs** – select the 3 training runs → *Compare* → parallel coordinates or metric table (val_op_total_cost, val_default_pr_auc).
 3. **One run's page** – parameters, metrics and the artefacts tab (threshold figure, model folder).
-4. **Model Registry** – `nordlys-fraud-detector` showing versions 1–4 and the `champion` / `challenger` aliases.
+4. **Model Registry** – `nordlys-fraud-detector` showing version 1 (champion) plus one version per challenger, and the `champion` / `challenger` aliases.
 5. **After promotion** (`python -m src.promote --approve`) – aliases moved; `previous-champion` on v1.
 6. **Evidently report** – open `reports/monitoring/evidently/scn_covariate_shift.html` in a browser.
 7. **GitHub Actions** – a green CI run with the three jobs (tests, pipeline, docker).

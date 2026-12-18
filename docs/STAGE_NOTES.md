@@ -176,7 +176,7 @@ labelled frauds" and "labels pending".
 | Trigger batch | Holdout frauds | Champion PR-AUC | Challenger PR-AUC | Gate |
 |---|---:|---:|---:|---|
 | prod_4 (natural, PERFORMANCE_ALERT) | 11 | 0.524 | 0.496 | failed – keep champion |
-| scn_concept_drift (PERFORMANCE_ALERT) | 12 | 0.057 | 0.864 | **passed** → v3 recommended |
+| scn_concept_drift (PERFORMANCE_ALERT) | 12 | 0.057 | 0.864 | **passed** → recommended challenger |
 | scn_covariate_shift (RETRAIN) | 12 | 0.835 | 0.835 | failed – champion already robust |
 
 **How to read this:** the trigger starts a *review*, not an automatic swap. Two of the three

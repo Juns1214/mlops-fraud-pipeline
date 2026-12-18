@@ -6,8 +6,8 @@
       "trigger_batch": "prod_4",
       "trigger_status": "PERFORMANCE_ALERT",
       "kind": "natural",
-      "version": 2,
-      "run_id": "e88088250b124e19b84a7de3c6edf489",
+      "version": 5,
+      "run_id": "a8661819be0d447b8ca5d5bf44a35faf",
       "operating_threshold": 0.01,
       "n_train": 229625,
       "holdout_rows": 12461,
@@ -38,8 +38,8 @@
       "trigger_batch": "scn_concept_drift",
       "trigger_status": "PERFORMANCE_ALERT",
       "kind": "simulated",
-      "version": 3,
-      "run_id": "03e1dbe01deb4d68a1374bfd9c4e1a93",
+      "version": 6,
+      "run_id": "9b127fb2294a49ac90a09578afbe025f",
       "operating_threshold": 0.12,
       "n_train": 154863,
       "holdout_rows": 12460,
@@ -70,8 +70,8 @@
       "trigger_batch": "scn_covariate_shift",
       "trigger_status": "RETRAIN",
       "kind": "simulated",
-      "version": 4,
-      "run_id": "f944abab1010483f8fdb350b424484df",
+      "version": 7,
+      "run_id": "1104b67ba14f4bd9b515fae7ab913aac",
       "operating_threshold": 0.85,
       "n_train": 154863,
       "holdout_rows": 12460,
@@ -99,7 +99,7 @@
       }
     }
   ],
-  "recommended_challenger": 3,
+  "recommended_challenger": 6,
   "status": "awaiting_human_approval",
   "next_step": "python -m src.promote --approve"
 }
