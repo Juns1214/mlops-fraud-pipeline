@@ -81,3 +81,8 @@ scenarios:
   concept_shrink: 0.75           # S2: fraud rows pulled 75% toward legitimate mean -> performance alert
   covariate_shift_frac: 0.6      # S3: 60% of PCA features shifted for all rows    -> retrain expected
   covariate_shift_sd: 1.0
+
+validation:
+  min_rows: 1000
+  max_duplicate_share: 0.02      # Kaggle data has ~0.38% exact duplicates (kept, reported)
+  fraud_rate_range: [0.0003, 0.02]

@@ -1,0 +1,29 @@
+{
+  "name": "raw",
+  "rows": 284807,
+  "columns": 31,
+  "missing_values": 0,
+  "schema_passed": true,
+  "schema_errors": [],
+  "dataset_checks": [
+    {
+      "check": "row_count",
+      "passed": true,
+      "observed": 284807,
+      "expected": ">= 1000"
+    },
+    {
+      "check": "duplicate_share",
+      "passed": true,
+      "observed": 0.0038,
+      "expected": "<= 0.02"
+    },
+    {
+      "check": "fraud_rate",
+      "passed": true,
+      "observed": 0.001727,
+      "expected": "between 0.0003 and 0.02"
+    }
+  ],
+  "passed": true
+}
