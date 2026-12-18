@@ -1,0 +1,105 @@
+{
+  "champion_version": 1,
+  "model_family": "xgboost",
+  "candidates": [
+    {
+      "trigger_batch": "prod_4",
+      "trigger_status": "PERFORMANCE_ALERT",
+      "kind": "natural",
+      "version": 2,
+      "run_id": "588d9289aede49ce8b98532be43ad574",
+      "operating_threshold": 0.01,
+      "n_train": 229625,
+      "holdout_rows": 12461,
+      "holdout_frauds": 11,
+      "champion_holdout": {
+        "pr_auc": 0.5235830647410366,
+        "recall": 0.5454545454545454,
+        "precision": 0.3157894736842105,
+        "total_cost": 804.09
+      },
+      "challenger_holdout": {
+        "pr_auc": 0.49607825801075406,
+        "recall": 0.5454545454545454,
+        "precision": 0.2222222222222222,
+        "total_cost": 844.09
+      },
+      "champion_valid_pr_auc": 0.8227606312067715,
+      "challenger_valid_pr_auc": 0.8343384558693785,
+      "gate": {
+        "passed": false,
+        "checks": {
+          "holdout_pr_auc_not_worse": false,
+          "validation_no_large_regression": true
+        }
+      }
+    },
+    {
+      "trigger_batch": "scn_concept_drift",
+      "trigger_status": "PERFORMANCE_ALERT",
+      "kind": "simulated",
+      "version": 3,
+      "run_id": "d74d856c18fe4c69b2eb88827623f84e",
+      "operating_threshold": 0.12,
+      "n_train": 154863,
+      "holdout_rows": 12460,
+      "holdout_frauds": 12,
+      "champion_holdout": {
+        "pr_auc": 0.05668627593717123,
+        "recall": 0.0,
+        "precision": 0.0,
+        "total_cost": 3530.48
+      },
+      "challenger_holdout": {
+        "pr_auc": 0.8636758511758511,
+        "recall": 0.8333333333333334,
+        "precision": 0.7692307692307693,
+        "total_cost": 174.51
+      },
+      "champion_valid_pr_auc": 0.8227606312067715,
+      "challenger_valid_pr_auc": 0.8275432677765834,
+      "gate": {
+        "passed": true,
+        "checks": {
+          "holdout_pr_auc_not_worse": true,
+          "validation_no_large_regression": true
+        }
+      }
+    },
+    {
+      "trigger_batch": "scn_covariate_shift",
+      "trigger_status": "RETRAIN",
+      "kind": "simulated",
+      "version": 4,
+      "run_id": "7c39d191eb634c8c9415e1168eb50b1a",
+      "operating_threshold": 0.85,
+      "n_train": 154863,
+      "holdout_rows": 12460,
+      "holdout_frauds": 12,
+      "champion_holdout": {
+        "pr_auc": 0.8353009769772692,
+        "recall": 0.8333333333333334,
+        "precision": 0.7692307692307693,
+        "total_cost": 654.23
+      },
+      "challenger_holdout": {
+        "pr_auc": 0.8351338530938301,
+        "recall": 0.6666666666666666,
+        "precision": 1.0,
+        "total_cost": 631.23
+      },
+      "champion_valid_pr_auc": 0.8227606312067715,
+      "challenger_valid_pr_auc": 0.8254882662470655,
+      "gate": {
+        "passed": false,
+        "checks": {
+          "holdout_pr_auc_not_worse": false,
+          "validation_no_large_regression": true
+        }
+      }
+    }
+  ],
+  "recommended_challenger": 3,
+  "status": "awaiting_human_approval",
+  "next_step": "python -m src.promote --approve"
+}

@@ -82,8 +82,13 @@ trigger:
   prediction_psi_warning: 0.25   # warning if the fraud-score distribution shifts
 
 retrain:
+  # Challenger = same model family and hyperparameters as the champion, refitted on
+  # train + earlier labelled production batches + the older half of the triggering batch.
+  # The validation slice stays out of training so it can still calibrate the threshold.
   holdout_frac: 0.5              # newest half of a triggering batch is held out for the promotion gate
-  min_pr_auc_gain: 0.0           # challenger must at least match the champion on the holdout
+  recent_weight: 5.0             # sample weight for the triggering batch's rows (adapt faster)
+  min_pr_auc_gain: 0.0           # gate 1: challenger PR-AUC on holdout >= champion + gain
+  max_valid_regression: 0.05     # gate 2: challenger may lose at most 5% PR-AUC on the validation slice
 
 scenarios:
   # Synthetic shifts applied to a copy of prod_1 to test that each trigger fires
