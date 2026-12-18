@@ -1,0 +1,53 @@
+{
+  "raw_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "splits": [
+    {
+      "split": "train",
+      "rows": 142403,
+      "frauds": 269,
+      "fraud_rate_pct": 0.1889,
+      "time_start_h": 0.0,
+      "time_end_h": 23.53
+    },
+    {
+      "split": "valid",
+      "rows": 42721,
+      "frauds": 99,
+      "fraud_rate_pct": 0.2317,
+      "time_start_h": 23.53,
+      "time_end_h": 35.15
+    },
+    {
+      "split": "prod_1",
+      "rows": 24920,
+      "frauds": 26,
+      "fraud_rate_pct": 0.1043,
+      "time_start_h": 35.15,
+      "time_end_h": 38.28
+    },
+    {
+      "split": "prod_2",
+      "rows": 24921,
+      "frauds": 33,
+      "fraud_rate_pct": 0.1324,
+      "time_start_h": 38.28,
+      "time_end_h": 41.16
+    },
+    {
+      "split": "prod_3",
+      "rows": 24921,
+      "frauds": 44,
+      "fraud_rate_pct": 0.1766,
+      "time_start_h": 41.16,
+      "time_end_h": 44.25
+    },
+    {
+      "split": "prod_4",
+      "rows": 24921,
+      "frauds": 21,
+      "fraud_rate_pct": 0.0843,
+      "time_start_h": 44.25,
+      "time_end_h": 48.0
+    }
+  ]
+}
