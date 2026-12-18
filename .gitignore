@@ -12,6 +12,7 @@ data/processed/*
 data/batches/*
 !data/**/.gitkeep
 models/*
+data/predictions/
 !models/.gitkeep
 
 # MLflow local store
