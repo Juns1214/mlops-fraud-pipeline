@@ -109,6 +109,8 @@ def main() -> int:
     a1.set_title("Validation PR-AUC (mean ± SD over 3 seeds)")
     a2.bar(names, [r["total_cost_mean"] for r in rows], yerr=[r["total_cost_sd"] for r in rows], capsize=4, color="#c44e52")
     a2.set_title("Validation cost at each strategy's threshold (EUR)")
+    costs = [r["total_cost_mean"] for r in rows]
+    a2.set_ylim(min(costs) - 400, max(costs) + 300)
     for ax in (a1, a2):
         ax.tick_params(axis="x", rotation=25)
         ax.grid(axis="y", alpha=0.3)
