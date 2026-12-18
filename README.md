@@ -70,7 +70,7 @@ python -m src.fetch_data          # tries Kaggle CLI, then the OpenML mirror (no
 or download `creditcard.csv` from https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
 and put it in `data/raw/`.
 
-**Run the whole pipeline** (about 6–8 minutes on a laptop CPU):
+**Run the whole pipeline** (about 10 minutes on a laptop CPU):
 ```bash
 dvc repro                         # recommended: runs stages in order, skips unchanged ones
 # or, without DVC:
