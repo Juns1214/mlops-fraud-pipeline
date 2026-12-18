@@ -1,0 +1,15 @@
+.git
+.dvc/cache
+.dvc/tmp
+venv
+.venv
+mlruns
+mlflow.db
+data/raw/*.csv
+data/processed
+data/batches
+data/scenarios
+data/predictions
+models
+**/__pycache__
+.pytest_cache

@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    name: Unit tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -v
+
+  pipeline:
+    name: Full pipeline rerun (dvc repro)
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Fetch dataset (OpenML mirror, no Kaggle account needed)
+        run: python -m src.fetch_data
+      - name: Reproduce every stage
+        run: dvc repro --force
+      - name: Check evidence matches the rerun
+        run: python -m pytest tests/test_evidence.py -v
+      - name: Show trigger decisions
+        run: cat reports/monitoring/trigger_log.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-evidence
+          path: |
+            reports/
+            dvc.lock
+            models/champion_meta.json
+
+  docker:
+    name: Docker image builds and tests pass inside it
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t nordlys-fraud-pipeline .
+      - run: docker run --rm nordlys-fraud-pipeline python -m pytest -q
