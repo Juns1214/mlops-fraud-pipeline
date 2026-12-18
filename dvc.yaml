@@ -135,6 +135,8 @@ stages:
           cache: false
       - reports/figures/monitoring_drift_share.png:
           cache: false
+      - reports/figures/monitoring_target_and_cost.png:
+          cache: false
 
   retrain:
     cmd: python -m src.retrain

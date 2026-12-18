@@ -149,6 +149,12 @@ the PCA components follow time-of-day patterns. Compared with the validation sli
 in time), natural batches show only 10–14%. So the validation slice is the drift reference,
 and `hour` is excluded from drift monitoring. Evidence: `reports/monitoring/drift_calibration.json`.
 
+**Target and business-impact drift:** natural batches have 0.36–0.76× the validation fraud rate
+(0.232%), but performance stays acceptable, so fraud rate is reported rather than used as a trigger.
+Cost per 1,000 transactions is more telling: the Amount ×3 scenario raises it from about €103 to
+€289, and concept drift raises it to €245, even though feature drift alone flags only a warning
+for the first and nothing for the second. This is why business cost is monitored alongside drift
+statistics (`reports/figures/monitoring_target_and_cost.png`).
 **Evidence:** `reports/monitoring/trigger_log.md` (main table), `monitoring_summary.json`,
 `drift_tables/*.csv`, `evidently/scn_covariate_shift.html`, figures `monitoring_*.png`.
 

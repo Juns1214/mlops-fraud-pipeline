@@ -43,6 +43,7 @@ to a file. If the pipeline is rerun, `tests/test_evidence.py` checks that the ke
 | `reports/figures/shap_local_top_alert.png` | Local explanation of the highest-scoring validation transaction |
 | `reports/figures/monitoring_drift_share.png` | Share of drifted features per batch against the warning (30%) and retrain (50%) levels |
 | `reports/figures/monitoring_psi_heatmap.png` | Feature PSI per batch relative to the validation reference |
+| `reports/figures/monitoring_target_and_cost.png` | Target drift (fraud rate) and business-impact drift (cost per 1,000 transactions) per batch |
 | `reports/figures/monitoring_performance.png` | PR-AUC, recall and precision per batch at the operating threshold |
 
 ## 3. Screenshots to take (MLflow UI and GitHub)

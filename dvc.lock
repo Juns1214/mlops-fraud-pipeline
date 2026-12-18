@@ -310,8 +310,8 @@ stages:
       isexec: true
     - path: src/monitor.py
       hash: md5
-      md5: aa675ee0d7bd4eaa2d4a541bd8d0941a
-      size: 13270
+      md5: 20dff832d83f916a0d3f9025f4b953d7
+      size: 14978
       isexec: true
     - path: src/trigger.py
       hash: md5
@@ -357,10 +357,15 @@ stages:
       md5: 5691785e9068b4f45af440de78c4425a
       size: 81015
       isexec: true
+    - path: reports/figures/monitoring_target_and_cost.png
+      hash: md5
+      md5: 77d2cb8de0c913207ffed448f5afb2e5
+      size: 77425
+      isexec: true
     - path: reports/monitoring
       hash: md5
-      md5: 476ed4bc0206e5b9c27f1b873986985f.dir
-      size: 45870393
+      md5: c92159c2e22b9574ef86e661a5673ae4.dir
+      size: 45871440
       nfiles: 20
   baseline_replica:
     cmd: python -m src.baseline_replica

@@ -87,6 +87,7 @@ def monitor_batch(name, df, ref_feat, ref_scores, model, threshold, baseline, pa
     if "Class" in df.columns:
         rec["labels_available"] = True
         rec["fraud_rate"] = float(df["Class"].mean())
+        rec["fraud_rate_ratio_to_reference"] = rec["fraud_rate"] / baseline["fraud_rate"]
         perf = classification_metrics(df["Class"], scored["fraud_score"], threshold, df["Amount"],
                                       params["threshold"]["review_cost"])
         rec.update({k: perf[k] for k in ("frauds", "pr_auc", "roc_auc", "precision", "recall", "f1",
@@ -132,9 +133,17 @@ def write_log(records, baseline, params):
         f"drifts, or if score PSI > {t['prediction_psi_warning']}; performance alert if PR-AUC drops > "
         f"{t['pr_auc_drop_pct']}% or recall < {t['recall_floor']} (only with >= "
         f"{params['monitoring']['min_frauds_for_performance']} labelled frauds).", "",
-        "| Batch | Type | Expected | Status | Drifted features | log_amount PSI | Score PSI | Frauds | PR-AUC (90% CI) | Recall | Precision | Cost (EUR) | Reasons |",
-        "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",
+        f"Target drift (fraud rate vs the reference {100 * baseline['fraud_rate']:.3f}%) and cost per 1,000 transactions "
+        "are reported for every batch but do not trigger on their own: with 20-45 frauds per batch the rate "
+        "moves a lot by chance, and a change in fraud rate alone does not mean the model is failing.", "",
+        "| Batch | Type | Expected | Status | Drifted features | log_amount PSI | Score PSI | Frauds | Fraud rate (x ref) | PR-AUC (90% CI) | Recall | Precision | Cost (EUR) | Cost / 1k tx | Reasons |",
+        "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
+    def rate(r):
+        if r.get("fraud_rate") is None:
+            return "n/a"
+        return f"{100 * r['fraud_rate']:.3f}% ({r['fraud_rate_ratio_to_reference']:.2f}x)"
+
     def ci(r):
         c = r.get("pr_auc_ci90")
         return f" ({c[0]:.2f}-{c[1]:.2f})" if c and c[0] is not None else ""
@@ -146,15 +155,15 @@ def write_log(records, baseline, params):
             f"| {r['batch']} | {r['kind']} | {EXPECTED.get(r['batch'], '-')} | **{d['status']}** | "
             f"{f(r.get('drift_share'), 2) if r.get('drift_share') is None else format(r['drift_share'], '.0%')} | "
             f"{f(r.get('key_feature_psi', {}).get('log_amount'), 2)} | {f(r.get('prediction_psi'), 2)} | "
-            f"{r.get('frauds', 'n/a')} | {f(r.get('pr_auc'))}{ci(r)} | {f(r.get('recall'), 2)} | {f(r.get('precision'), 2)} | "
-            f"{f(r.get('total_cost'), 0)} | {'; '.join(d['reasons'])} |")
+            f"{r.get('frauds', 'n/a')} | {rate(r)} | {f(r.get('pr_auc'))}{ci(r)} | {f(r.get('recall'), 2)} | {f(r.get('precision'), 2)} | "
+            f"{f(r.get('total_cost'), 0)} | {f(r.get('cost_per_1000_tx'), 1)} | {'; '.join(d['reasons'])} |")
     lines += ["", "A RETRAIN or PERFORMANCE_ALERT status starts challenger training (`src/retrain.py`); "
               "the challenger replaces the champion only if it passes the promotion gate **and** a person approves "
               "(`python -m src.promote --approve`)."]
     (MON_DIR / "trigger_log.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def figures(records, drift_tables):
+def figures(records, drift_tables, ref_rate, ref_cost):
     nat = [r for r in records if "pr_auc" in r]
     # 1. performance across batches
     fig, ax = plt.subplots(figsize=(10, 4))
@@ -169,6 +178,22 @@ def figures(records, drift_tables):
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
     fig.savefig(FIGURES_DIR / "monitoring_performance.png", dpi=150)
+    plt.close(fig)
+    # 1b. target and business-impact drift
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 3.8))
+    a1.bar(names, [100 * r["fraud_rate"] for r in nat], color="#8172b2")
+    a1.axhline(100 * ref_rate, ls="--", c="k", label=f"validation reference {100 * ref_rate:.3f}%")
+    a1.set_title("Target drift: fraud rate per batch (%)")
+    a1.legend(fontsize=8)
+    a2.bar(names, [r["cost_per_1000_tx"] for r in nat], color="#c44e52")
+    a2.axhline(ref_cost, ls="--", c="k", label=f"validation reference {ref_cost:.1f}")
+    a2.set_title("Business impact: cost per 1,000 transactions (EUR)")
+    a2.legend(fontsize=8)
+    for ax in (a1, a2):
+        ax.tick_params(axis="x", rotation=25)
+        ax.grid(axis="y", alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(FIGURES_DIR / "monitoring_target_and_cost.png", dpi=150)
     plt.close(fig)
     # 2. PSI heatmap
     mat = pd.DataFrame({b: t.set_index("feature")["psi"] for b, t in drift_tables.items()})
@@ -209,6 +234,7 @@ def main() -> int:
 
     ref = pd.read_parquet(PROCESSED_DIR / f"{params['monitoring']['reference']}.parquet")
     ref_feat = add_features(ref)
+    baseline["fraud_rate"] = float(ref["Class"].mean())
     X_ref, _ = make_xy(ref, params)
     ref_scores = predict_proba(model, X_ref)
 
@@ -231,7 +257,8 @@ def main() -> int:
     write_json(MON_DIR / "drift_calibration.json",
                drift_calibration(train_feat, ref_feat, {b: add_features(batches[b]) for b in NATURAL}, params))
     write_log(records, baseline, params)
-    figures(records, drift_tables)
+    vb = meta["validation_baseline"]
+    figures(records, drift_tables, baseline["fraud_rate"], 1000 * vb["total_cost"] / vb["n"])
 
     setup_mlflow(params)
     with mlflow.start_run(run_name=f"monitoring_v{version}"):
