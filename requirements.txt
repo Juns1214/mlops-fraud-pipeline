@@ -11,6 +11,7 @@ joblib==1.4.2
 
 # MLOps tools
 mlflow==2.19.0          # experiment tracking + model registry
+sqlalchemy==2.0.59      # mlflow 2.19 is incompatible with sqlalchemy 2.1
 pandera==0.26.1         # data validation
 evidently==0.7.23       # drift reports (HTML evidence)
 shap==0.48.0            # explainability / audit support
