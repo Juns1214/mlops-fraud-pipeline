@@ -14,8 +14,8 @@ whose parameters changed. Reviewers can see every assumption in one place.
 **Brief link:** requirement 5 (reproducible), section 9 (reproducibility instructions).
 
 ## 1. Data fetch – `src/fetch_data.py`
-**What:** Puts `creditcard.csv` in `data/raw/`. It tries the Kaggle CLI, then the OpenML
-mirror of the same ULB dataset. It checks that 284,807 rows and 492 frauds are present.
+**What:** Puts `creditcard.csv` in `data/raw/`. It downloads from Zenodo record 7395559 (byte-identical to the Kaggle file, verified by MD5), then falls back to the Kaggle CLI.
+It checks that 284,807 rows and 492 frauds are present.
 **Why:** A teammate or the CI server can get the data without manual steps.
 
 ## 2. Data validation – `src/validate.py` (Pandera)

@@ -65,7 +65,7 @@ pip install -r requirements.txt
 
 **Get the data** (284,807 rows, 150 MB) – one of:
 ```bash
-python -m src.fetch_data          # tries Kaggle CLI, then the OpenML mirror (no account needed)
+python -m src.fetch_data          # Zenodo copy (identical to Kaggle, no account needed), then Kaggle CLI
 ```
 or download `creditcard.csv` from https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
 and put it in `data/raw/`.

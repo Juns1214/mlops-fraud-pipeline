@@ -34,7 +34,7 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Fetch dataset (OpenML mirror, no Kaggle account needed)
+      - name: Fetch dataset (Zenodo copy of the Kaggle file, checksum-verified)
         run: python -m src.fetch_data
       - name: Reproduce every stage
         run: dvc repro --force
