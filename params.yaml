@@ -62,6 +62,14 @@ threshold:
 monitoring:
   psi_bins: 10
   psi_drift: 0.20                # PSI > 0.20 => feature counted as drifted (rule of thumb)
+  # Reference distribution = validation slice: the most recent data on which
+  # the champion's performance was verified. Against the day-1 training data,
+  # even healthy day-2 windows show 35-45% "drifted" features because the PCA
+  # components follow time-of-day patterns (see reports/monitoring/drift_calibration.json).
+  reference: valid
+  # `hour` is a calendar feature: a 3-hour batch always differs from a 24-hour
+  # reference, so it is excluded from drift monitoring.
+  exclude_from_drift: [hour]
   ks_alpha: 0.01                 # KS p-value reported for reference only (over-sensitive at large n)
   key_features: [log_amount]     # business-critical feature(s): drift => warning on its own
   min_frauds_for_performance: 10 # fewer labelled frauds => performance rules not evaluated
@@ -69,8 +77,9 @@ monitoring:
 trigger:
   pr_auc_drop_pct: 20            # performance alert if PR-AUC falls > 20% below validation baseline
   recall_floor: 0.60             # performance alert if recall < 0.60 at the operating threshold
-  drift_warning_share: 0.30      # warning if >= 30% of monitored features drift
+  drift_warning_share: 0.30      # warning if >= 30% of monitored features drift (natural level ~10-14%)
   drift_retrain_share: 0.50      # retrain if  > 50% of monitored features drift
+  prediction_psi_warning: 0.25   # warning if the fraud-score distribution shifts
 
 retrain:
   holdout_frac: 0.5              # newest half of a triggering batch is held out for the promotion gate
