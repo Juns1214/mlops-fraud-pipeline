@@ -1,0 +1,23 @@
+{
+  "note": "Share of monitored features with PSI > psi_drift under normal conditions.",
+  "valid_halves_vs_train": [
+    0.4482758620689655,
+    0.3793103448275862
+  ],
+  "natural_batches_vs_train": {
+    "prod_1": 0.3793103448275862,
+    "prod_2": 0.3448275862068966,
+    "prod_3": 0.41379310344827586,
+    "prod_4": 0.41379310344827586
+  },
+  "natural_batches_vs_valid_reference": {
+    "prod_1": 0.10344827586206896,
+    "prod_2": 0.10344827586206896,
+    "prod_3": 0.13793103448275862,
+    "prod_4": 0.13793103448275862
+  },
+  "chosen_thresholds": {
+    "warning": 0.3,
+    "retrain": 0.5
+  }
+}

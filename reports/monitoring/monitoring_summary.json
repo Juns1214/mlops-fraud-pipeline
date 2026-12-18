@@ -1,0 +1,500 @@
+{
+  "baseline": {
+    "model": "xgboost",
+    "version": 1,
+    "threshold": 0.16,
+    "pr_auc": 0.8227606312067715
+  },
+  "batches": [
+    {
+      "batch": "prod_1",
+      "kind": "natural",
+      "rows": 24920,
+      "model_version": 1,
+      "threshold": 0.16,
+      "validation_passed": true,
+      "drift_share": 0.10344827586206896,
+      "drifted_features": [
+        "V12",
+        "V13",
+        "V14"
+      ],
+      "key_feature_psi": {
+        "log_amount": 0.023947158921499637
+      },
+      "prediction_psi": 0.06871238464456293,
+      "alert_rate": 0.002046548956661316,
+      "mean_score": 0.0018732278840616345,
+      "labels_available": true,
+      "fraud_rate": 0.001043338683788122,
+      "frauds": 26,
+      "pr_auc": 0.7336421403296616,
+      "roc_auc": 0.9762145342405646,
+      "precision": 0.39215686274509803,
+      "recall": 0.7692307692307693,
+      "f1": 0.5194805194805195,
+      "fpr": 0.0012452799871454968,
+      "fnr": 0.23076923076923078,
+      "tp": 20,
+      "fp": 31,
+      "fn": 6,
+      "alerts": 51,
+      "missed_fraud_amount": 2316.59,
+      "review_cost": 255.0,
+      "total_cost": 2571.59,
+      "cost_per_1000_tx": 103.1938202247191,
+      "pr_auc_ci90": [
+        0.5824635959322565,
+        0.8795219152458277
+      ],
+      "decision": {
+        "status": "OK",
+        "reason_codes": [
+          "WITHIN_THRESHOLDS"
+        ],
+        "reasons": [
+          "all evaluated signals within thresholds"
+        ],
+        "action": "Continue serving the champion.",
+        "retrain_candidate": false
+      },
+      "evidently_html": "reports/monitoring/evidently/prod_1.html"
+    },
+    {
+      "batch": "prod_2",
+      "kind": "natural",
+      "rows": 24921,
+      "model_version": 1,
+      "threshold": 0.16,
+      "validation_passed": true,
+      "drift_share": 0.10344827586206896,
+      "drifted_features": [
+        "V12",
+        "V13",
+        "V14"
+      ],
+      "key_feature_psi": {
+        "log_amount": 0.017519428940808185
+      },
+      "prediction_psi": 0.07858439856098498,
+      "alert_rate": 0.002367481240720677,
+      "mean_score": 0.00207466259598732,
+      "labels_available": true,
+      "fraud_rate": 0.0013241844227759722,
+      "frauds": 33,
+      "pr_auc": 0.8202222935814766,
+      "roc_auc": 0.9880117471727886,
+      "precision": 0.4745762711864407,
+      "recall": 0.8484848484848485,
+      "f1": 0.6086956521739131,
+      "fpr": 0.0012455801992928318,
+      "fnr": 0.15151515151515152,
+      "tp": 28,
+      "fp": 31,
+      "fn": 5,
+      "alerts": 59,
+      "missed_fraud_amount": 35.65,
+      "review_cost": 295.0,
+      "total_cost": 330.65,
+      "cost_per_1000_tx": 13.267926648208338,
+      "pr_auc_ci90": [
+        0.7048771674923971,
+        0.9161467737929837
+      ],
+      "decision": {
+        "status": "OK",
+        "reason_codes": [
+          "WITHIN_THRESHOLDS"
+        ],
+        "reasons": [
+          "all evaluated signals within thresholds"
+        ],
+        "action": "Continue serving the champion.",
+        "retrain_candidate": false
+      },
+      "evidently_html": "reports/monitoring/evidently/prod_2.html"
+    },
+    {
+      "batch": "prod_3",
+      "kind": "natural",
+      "rows": 24921,
+      "model_version": 1,
+      "threshold": 0.16,
+      "validation_passed": true,
+      "drift_share": 0.13793103448275862,
+      "drifted_features": [
+        "V9",
+        "V12",
+        "V13",
+        "V14"
+      ],
+      "key_feature_psi": {
+        "log_amount": 0.0023197174309754352
+      },
+      "prediction_psi": 0.052394242757216256,
+      "alert_rate": 0.0021267204365795914,
+      "mean_score": 0.0021121762692928314,
+      "labels_available": true,
+      "fraud_rate": 0.0017655792303679627,
+      "frauds": 44,
+      "pr_auc": 0.8302225534249245,
+      "roc_auc": 0.9723265740168904,
+      "precision": 0.6792452830188679,
+      "recall": 0.8181818181818182,
+      "f1": 0.7422680412371134,
+      "fpr": 0.0006833621417373477,
+      "fnr": 0.18181818181818182,
+      "tp": 36,
+      "fp": 17,
+      "fn": 8,
+      "alerts": 53,
+      "missed_fraud_amount": 1679.7,
+      "review_cost": 265.0,
+      "total_cost": 1944.7,
+      "cost_per_1000_tx": 78.03458930219493,
+      "pr_auc_ci90": [
+        0.7345959557303235,
+        0.9271143809743153
+      ],
+      "decision": {
+        "status": "OK",
+        "reason_codes": [
+          "WITHIN_THRESHOLDS"
+        ],
+        "reasons": [
+          "all evaluated signals within thresholds"
+        ],
+        "action": "Continue serving the champion.",
+        "retrain_candidate": false
+      },
+      "evidently_html": "reports/monitoring/evidently/prod_3.html"
+    },
+    {
+      "batch": "prod_4",
+      "kind": "natural",
+      "rows": 24921,
+      "model_version": 1,
+      "threshold": 0.16,
+      "validation_passed": true,
+      "drift_share": 0.13793103448275862,
+      "drifted_features": [
+        "V9",
+        "V12",
+        "V13",
+        "V14"
+      ],
+      "key_feature_psi": {
+        "log_amount": 0.017572553430668426
+      },
+      "prediction_psi": 0.010633078122286874,
+      "alert_rate": 0.0016451988282974199,
+      "mean_score": 0.0014620911097154021,
+      "labels_available": true,
+      "fraud_rate": 0.0008426628144938004,
+      "frauds": 21,
+      "pr_auc": 0.6338736593460086,
+      "roc_auc": 0.9705737234652897,
+      "precision": 0.36585365853658536,
+      "recall": 0.7142857142857143,
+      "f1": 0.4838709677419355,
+      "fpr": 0.0010441767068273093,
+      "fnr": 0.2857142857142857,
+      "tp": 15,
+      "fp": 26,
+      "fn": 6,
+      "alerts": 41,
+      "missed_fraud_amount": 710.09,
+      "review_cost": 205.0,
+      "total_cost": 915.09,
+      "cost_per_1000_tx": 36.719634043577706,
+      "pr_auc_ci90": [
+        0.4592144796725081,
+        0.7938267724234545
+      ],
+      "decision": {
+        "status": "PERFORMANCE_ALERT",
+        "reason_codes": [
+          "PR_AUC_DROP"
+        ],
+        "reasons": [
+          "PR-AUC 0.634 is 23% below baseline 0.823 (> 20%)"
+        ],
+        "action": "Model review: train a challenger on recent labelled data; a person decides on promotion.",
+        "retrain_candidate": true
+      },
+      "evidently_html": "reports/monitoring/evidently/prod_4.html"
+    },
+    {
+      "batch": "scn_normal",
+      "kind": "simulated",
+      "rows": 24920,
+      "model_version": 1,
+      "threshold": 0.16,
+      "validation_passed": true,
+      "drift_share": 0.10344827586206896,
+      "drifted_features": [
+        "V12",
+        "V13",
+        "V14"
+      ],
+      "key_feature_psi": {
+        "log_amount": 0.023947158921499637
+      },
+      "prediction_psi": 0.06871238464456293,
+      "alert_rate": 0.002046548956661316,
+      "mean_score": 0.0018732278840616345,
+      "labels_available": true,
+      "fraud_rate": 0.001043338683788122,
+      "frauds": 26,
+      "pr_auc": 0.7336421403296616,
+      "roc_auc": 0.9762145342405646,
+      "precision": 0.39215686274509803,
+      "recall": 0.7692307692307693,
+      "f1": 0.5194805194805195,
+      "fpr": 0.0012452799871454968,
+      "fnr": 0.23076923076923078,
+      "tp": 20,
+      "fp": 31,
+      "fn": 6,
+      "alerts": 51,
+      "missed_fraud_amount": 2316.59,
+      "review_cost": 255.0,
+      "total_cost": 2571.59,
+      "cost_per_1000_tx": 103.1938202247191,
+      "pr_auc_ci90": [
+        0.5824635959322565,
+        0.8795219152458277
+      ],
+      "decision": {
+        "status": "OK",
+        "reason_codes": [
+          "WITHIN_THRESHOLDS"
+        ],
+        "reasons": [
+          "all evaluated signals within thresholds"
+        ],
+        "action": "Continue serving the champion.",
+        "retrain_candidate": false
+      },
+      "evidently_html": "reports/monitoring/evidently/scn_normal.html"
+    },
+    {
+      "batch": "scn_amount_shift",
+      "kind": "simulated",
+      "rows": 24920,
+      "model_version": 1,
+      "threshold": 0.16,
+      "validation_passed": true,
+      "drift_share": 0.13793103448275862,
+      "drifted_features": [
+        "V12",
+        "V13",
+        "V14",
+        "log_amount"
+      ],
+      "key_feature_psi": {
+        "log_amount": 0.6152894972927819
+      },
+      "prediction_psi": 0.07450678142481877,
+      "alert_rate": 0.0021268057784911715,
+      "mean_score": 0.001903581083752215,
+      "labels_available": true,
+      "fraud_rate": 0.001043338683788122,
+      "frauds": 26,
+      "pr_auc": 0.75788860065866,
+      "roc_auc": 0.9759209818862747,
+      "precision": 0.37735849056603776,
+      "recall": 0.7692307692307693,
+      "f1": 0.5063291139240507,
+      "fpr": 0.0013256206314774645,
+      "fnr": 0.23076923076923078,
+      "tp": 20,
+      "fp": 33,
+      "fn": 6,
+      "alerts": 53,
+      "missed_fraud_amount": 6949.77,
+      "review_cost": 265.0,
+      "total_cost": 7214.77,
+      "cost_per_1000_tx": 289.5172552166934,
+      "pr_auc_ci90": [
+        0.6195097712872432,
+        0.8901008307975757
+      ],
+      "decision": {
+        "status": "DRIFT_WARNING",
+        "reason_codes": [
+          "KEY_FEATURE_DRIFT"
+        ],
+        "reasons": [
+          "key feature log_amount PSI 0.62 > 0.2"
+        ],
+        "action": "Continue serving; notify the ML team and watch the next batch closely.",
+        "retrain_candidate": false
+      },
+      "evidently_html": "reports/monitoring/evidently/scn_amount_shift.html"
+    },
+    {
+      "batch": "scn_concept_drift",
+      "kind": "simulated",
+      "rows": 24920,
+      "model_version": 1,
+      "threshold": 0.16,
+      "validation_passed": true,
+      "drift_share": 0.10344827586206896,
+      "drifted_features": [
+        "V12",
+        "V13",
+        "V14"
+      ],
+      "key_feature_psi": {
+        "log_amount": 0.023947158921499637
+      },
+      "prediction_psi": 0.06869167992370494,
+      "alert_rate": 0.001243980738362761,
+      "mean_score": 0.0011052065528929234,
+      "labels_available": true,
+      "fraud_rate": 0.001043338683788122,
+      "frauds": 26,
+      "pr_auc": 0.06015088515971414,
+      "roc_auc": 0.9476263974637076,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0012452799871454968,
+      "fnr": 1.0,
+      "tp": 0,
+      "fp": 31,
+      "fn": 26,
+      "alerts": 31,
+      "missed_fraud_amount": 5967.31,
+      "review_cost": 155.0,
+      "total_cost": 6122.31,
+      "cost_per_1000_tx": 245.67857142857142,
+      "pr_auc_ci90": [
+        0.03653362658210746,
+        0.10219322159844393
+      ],
+      "decision": {
+        "status": "PERFORMANCE_ALERT",
+        "reason_codes": [
+          "PR_AUC_DROP",
+          "RECALL_BELOW_FLOOR"
+        ],
+        "reasons": [
+          "PR-AUC 0.060 is 93% below baseline 0.823 (> 20%)",
+          "recall 0.00 < floor 0.6"
+        ],
+        "action": "Model review: train a challenger on recent labelled data; a person decides on promotion.",
+        "retrain_candidate": true
+      },
+      "evidently_html": "reports/monitoring/evidently/scn_concept_drift.html"
+    },
+    {
+      "batch": "scn_covariate_shift",
+      "kind": "simulated",
+      "rows": 24920,
+      "model_version": 1,
+      "threshold": 0.16,
+      "validation_passed": true,
+      "drift_share": 0.6206896551724138,
+      "drifted_features": [
+        "V2",
+        "V5",
+        "V7",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V28"
+      ],
+      "key_feature_psi": {
+        "log_amount": 0.023947158921499637
+      },
+      "prediction_psi": 0.2544975575454505,
+      "alert_rate": 0.0010834670947030497,
+      "mean_score": 0.0010729279601946473,
+      "labels_available": true,
+      "fraud_rate": 0.001043338683788122,
+      "frauds": 26,
+      "pr_auc": 0.6985071739371073,
+      "roc_auc": 0.9719024046572853,
+      "precision": 0.7037037037037037,
+      "recall": 0.7307692307692307,
+      "f1": 0.7169811320754716,
+      "fpr": 0.0003213625773278702,
+      "fnr": 0.2692307692307692,
+      "tp": 19,
+      "fp": 8,
+      "fn": 7,
+      "alerts": 27,
+      "missed_fraud_amount": 2317.59,
+      "review_cost": 135.0,
+      "total_cost": 2452.59,
+      "cost_per_1000_tx": 98.4185393258427,
+      "pr_auc_ci90": [
+        0.5433710608791237,
+        0.8460312999128021
+      ],
+      "decision": {
+        "status": "RETRAIN",
+        "reason_codes": [
+          "FEATURE_DRIFT_RETRAIN",
+          "PREDICTION_DRIFT"
+        ],
+        "reasons": [
+          "62% of monitored features drifted (> 50%)",
+          "score distribution PSI 0.25 > 0.25"
+        ],
+        "action": "Train a challenger on recent labelled data; promote only if it passes the gate and is approved.",
+        "retrain_candidate": true
+      },
+      "evidently_html": "reports/monitoring/evidently/scn_covariate_shift.html"
+    },
+    {
+      "batch": "scn_bad_quality",
+      "kind": "simulated",
+      "rows": 24920,
+      "model_version": 1,
+      "threshold": 0.16,
+      "validation_passed": false,
+      "validation_summary": [
+        {
+          "column": "Amount",
+          "check": "in_range(0, 50000.0)",
+          "n_failures": 15
+        },
+        {
+          "column": "V10",
+          "check": "in_range(-150.0, 150.0)",
+          "n_failures": 15
+        },
+        {
+          "column": "V5",
+          "check": "not_nullable",
+          "n_failures": 20
+        }
+      ],
+      "decision": {
+        "status": "QUARANTINE",
+        "reason_codes": [
+          "DATA_VALIDATION_FAILED"
+        ],
+        "reasons": [
+          "data validation failed: 3 schema error group(s)"
+        ],
+        "action": "Batch blocked before inference; return to data engineering for correction.",
+        "retrain_candidate": false
+      }
+    }
+  ]
+}

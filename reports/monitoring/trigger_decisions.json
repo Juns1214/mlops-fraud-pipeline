@@ -1,0 +1,132 @@
+[
+  {
+    "batch": "prod_1",
+    "kind": "natural",
+    "expected": null,
+    "status": "OK",
+    "reason_codes": [
+      "WITHIN_THRESHOLDS"
+    ],
+    "reasons": [
+      "all evaluated signals within thresholds"
+    ],
+    "action": "Continue serving the champion.",
+    "retrain_candidate": false
+  },
+  {
+    "batch": "prod_2",
+    "kind": "natural",
+    "expected": null,
+    "status": "OK",
+    "reason_codes": [
+      "WITHIN_THRESHOLDS"
+    ],
+    "reasons": [
+      "all evaluated signals within thresholds"
+    ],
+    "action": "Continue serving the champion.",
+    "retrain_candidate": false
+  },
+  {
+    "batch": "prod_3",
+    "kind": "natural",
+    "expected": null,
+    "status": "OK",
+    "reason_codes": [
+      "WITHIN_THRESHOLDS"
+    ],
+    "reasons": [
+      "all evaluated signals within thresholds"
+    ],
+    "action": "Continue serving the champion.",
+    "retrain_candidate": false
+  },
+  {
+    "batch": "prod_4",
+    "kind": "natural",
+    "expected": null,
+    "status": "PERFORMANCE_ALERT",
+    "reason_codes": [
+      "PR_AUC_DROP"
+    ],
+    "reasons": [
+      "PR-AUC 0.634 is 23% below baseline 0.823 (> 20%)"
+    ],
+    "action": "Model review: train a challenger on recent labelled data; a person decides on promotion.",
+    "retrain_candidate": true
+  },
+  {
+    "batch": "scn_normal",
+    "kind": "simulated",
+    "expected": "OK",
+    "status": "OK",
+    "reason_codes": [
+      "WITHIN_THRESHOLDS"
+    ],
+    "reasons": [
+      "all evaluated signals within thresholds"
+    ],
+    "action": "Continue serving the champion.",
+    "retrain_candidate": false
+  },
+  {
+    "batch": "scn_amount_shift",
+    "kind": "simulated",
+    "expected": "DRIFT_WARNING",
+    "status": "DRIFT_WARNING",
+    "reason_codes": [
+      "KEY_FEATURE_DRIFT"
+    ],
+    "reasons": [
+      "key feature log_amount PSI 0.62 > 0.2"
+    ],
+    "action": "Continue serving; notify the ML team and watch the next batch closely.",
+    "retrain_candidate": false
+  },
+  {
+    "batch": "scn_concept_drift",
+    "kind": "simulated",
+    "expected": "PERFORMANCE_ALERT",
+    "status": "PERFORMANCE_ALERT",
+    "reason_codes": [
+      "PR_AUC_DROP",
+      "RECALL_BELOW_FLOOR"
+    ],
+    "reasons": [
+      "PR-AUC 0.060 is 93% below baseline 0.823 (> 20%)",
+      "recall 0.00 < floor 0.6"
+    ],
+    "action": "Model review: train a challenger on recent labelled data; a person decides on promotion.",
+    "retrain_candidate": true
+  },
+  {
+    "batch": "scn_covariate_shift",
+    "kind": "simulated",
+    "expected": "RETRAIN",
+    "status": "RETRAIN",
+    "reason_codes": [
+      "FEATURE_DRIFT_RETRAIN",
+      "PREDICTION_DRIFT"
+    ],
+    "reasons": [
+      "62% of monitored features drifted (> 50%)",
+      "score distribution PSI 0.25 > 0.25"
+    ],
+    "action": "Train a challenger on recent labelled data; promote only if it passes the gate and is approved.",
+    "retrain_candidate": true
+  },
+  {
+    "batch": "scn_bad_quality",
+    "kind": "simulated",
+    "expected": "QUARANTINE",
+    "status": "QUARANTINE",
+    "reason_codes": [
+      "DATA_VALIDATION_FAILED"
+    ],
+    "reasons": [
+      "data validation failed: 3 schema error group(s)"
+    ],
+    "action": "Batch blocked before inference; return to data engineering for correction.",
+    "retrain_candidate": false
+  }
+]

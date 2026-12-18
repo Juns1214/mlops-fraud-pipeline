@@ -51,3 +51,23 @@ def classification_metrics(y_true, prob, threshold: float, amount=None, review_c
     if amount is not None:
         out.update(business_cost(y_true, y_pred, amount, review_cost))
     return out
+
+
+def bootstrap_pr_auc_ci(y_true, prob, n_boot: int = 300, alpha: float = 0.10, seed: int = 0):
+    """Percentile bootstrap interval for PR-AUC.
+
+    With only 20-40 frauds per batch, PR-AUC is noisy; the interval shows how
+    much a single batch's value can move by chance.
+    """
+    y_true = np.asarray(y_true).astype(int)
+    prob = np.asarray(prob, dtype=float)
+    rng = np.random.default_rng(seed)
+    vals = []
+    for _ in range(n_boot):
+        idx = rng.integers(0, len(y_true), len(y_true))
+        if y_true[idx].sum() == 0:
+            continue
+        vals.append(average_precision_score(y_true[idx], prob[idx]))
+    if not vals:
+        return None, None
+    return float(np.quantile(vals, alpha / 2)), float(np.quantile(vals, 1 - alpha / 2))

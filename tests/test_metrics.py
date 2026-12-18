@@ -47,3 +47,13 @@ def test_threshold_fallback_when_floor_impossible():
     t = pd.DataFrame({"threshold": [0.2, 0.5], "recall": [0.5, 0.4], "precision": [0.1, 0.2],
                       "f1": [0.2, 0.3], "total_cost": [10, 5]})
     assert select_threshold(t, 0.9)["rule"] == "fallback_max_recall"
+
+
+def test_bootstrap_interval_contains_point_estimate():
+    from sklearn.metrics import average_precision_score
+    from src.metrics import bootstrap_pr_auc_ci
+    rng = np.random.default_rng(0)
+    y = (rng.random(3000) < 0.02).astype(int)
+    p = np.clip(y * 0.6 + rng.random(3000) * 0.5, 0, 1)
+    lo, hi = bootstrap_pr_auc_ci(y, p, n_boot=200)
+    assert lo <= average_precision_score(y, p) <= hi
