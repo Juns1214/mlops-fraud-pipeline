@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-19T06:26:55+00:00",
-  "git_commit": "75558df",
+  "generated_utc": "2026-12-19T09:06:34+00:00",
+  "git_commit": "291caf5",
   "python": "3.10.12",
   "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
   "data": {
@@ -10,8 +10,8 @@
     "rows": 284807,
     "frauds": 492
   },
-  "params_sha256": "f582e9a84d2bad6d14f6886c118d9dc8c8f7a5abaccd99ce3ec46bade22f42a6",
-  "dvc_lock_sha256": "5bbf7b9f6bf97ac89975d6346627d394d852e1b73963310094625d49f77b6c02",
+  "params_sha256": "a878f2f3e6753670d6701988f7a8f9ef80bc0bdc5231ec700eff57e527eb5f23",
+  "dvc_lock_sha256": "cfe7828a3507b7aa590297dcb6be573e21394814294356b628103d796f670c5b",
   "champion": {
     "model_family": "xgboost",
     "version": 1,
