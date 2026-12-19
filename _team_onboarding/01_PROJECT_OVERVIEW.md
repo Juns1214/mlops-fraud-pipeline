@@ -29,7 +29,7 @@ changes and the model stops working. Our job was to turn the notebook into that 
 
 | | Before (gpreda notebook) | After (our repository) |
 |---|---|---|
-| How it runs | Cells run by hand, top to bottom | `dvc repro` runs 12 stages in order and skips unchanged ones |
+| How it runs | Cells run by hand, top to bottom | `dvc repro` runs 10 stages in order and skips unchanged ones |
 | Data checks | None | Pandera schema + dataset checks on raw data and every batch |
 | Split | Shuffled random split (trains on "future" data) | Time-ordered: train → validation → 4 production batches |
 | Features | Raw `Time` used as a feature | `Time` → hour of day; `Amount` → log(1 + Amount) |
