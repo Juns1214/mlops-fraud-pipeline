@@ -1,0 +1,114 @@
+# 4. Run it yourself (Windows)
+
+About 30 minutes in total, most of it waiting. Running it once makes the reproducibility section
+and the demo much easier to write and explain.
+
+## Before you start
+- **Python 3.11 or 3.13** from https://www.python.org/downloads/ (tick *Add python.exe to PATH* during installation).
+- **Git** from https://git-scm.com/download/win.
+- **Access to the repository:** Juns adds you as a collaborator on GitHub; accept the email invitation.
+- About 2 GB of free disk space.
+
+## Step 1 – Download the repository
+Open **PowerShell** and run:
+```powershell
+cd $HOME\Downloads
+git clone https://github.com/Juns1214/mlops-fraud-pipeline.git
+cd mlops-fraud-pipeline
+```
+A GitHub sign-in window may appear the first time. ✅ You should now see folders such as `src`, `tests` and `reports`.
+
+## Step 2 – Create a virtual environment and install the packages
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+- If PowerShell says *running scripts is disabled*, run
+  `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, answer `Y`, then activate again.
+- The install takes 5–10 minutes.
+- ✅ Your prompt now starts with `(.venv)`.
+
+## Step 3 – Run the tests (1 minute)
+```powershell
+python -m pytest
+```
+✅ Expected: `62 passed`. These tests use small made-up data, so they work before the real data is downloaded.
+
+## Step 4 – Download the data (1–2 minutes)
+```powershell
+python -m src.fetch_data
+```
+✅ Expected last line: `creditcard.csv: 284,807 rows, 492 frauds -> OK`
+
+## Step 5 – Run the whole pipeline (about 10 minutes)
+```powershell
+dvc repro
+```
+You will see each stage start (`Running stage 'validate'`, `'ingest'`, `'train'`, …). Lines to look for:
+```
+Raw data validation PASSED: 284,807 rows, 0 schema error group(s)
+xgboost              val PR-AUC 0.8228  threshold 0.16  recall 0.879  precision 0.617
+Champion: xgboost -> registered as version 1 (alias 'champion')
+prod_4               PERFORMANCE_ALERT
+scn_amount_shift     DRIFT_WARNING       (as expected)
+scn_concept_drift    PERFORMANCE_ALERT   (as expected)
+scn_covariate_shift  RETRAIN             (as expected)
+scn_bad_quality      QUARANTINE          (as expected)
+scn_concept_drift    v3  holdout PR-AUC champion 0.057 -> challenger 0.864  gate PASSED
+Manifest: ... dependencies match pins: True
+```
+- `dvc dag` prints the pipeline as a diagram (useful for a slide).
+- Running `dvc repro` a second time prints *"Data and pipelines are up to date"*: nothing changed, so nothing reruns. That is DVC doing its job.
+- No DVC? `python run_pipeline.py` runs the same stages.
+
+## Step 6 – Look at the experiments in MLflow (screenshots)
+```powershell
+mlflow ui --backend-store-uri sqlite:///mlflow.db
+```
+Open http://127.0.0.1:5000 in your browser. Then:
+1. **Experiments → `nordlys-fraud-detection`:** three training runs (`logistic_regression`, `random_forest`, `xgboost`), three `challenger_*` runs and a `monitoring_v1` run.
+2. Tick the three training runs → **Compare**: look at `val_op_total_cost` and `val_default_pr_auc`.
+3. Click the `xgboost` run: **Parameters**, **Metrics** and **Artifacts** (threshold figure, confusion matrix, `model` folder).
+4. **Models → `nordlys-fraud-detector`:** versions 1–4; aliases `champion` (v1) and `challenger` (v3).
+5. Also look at the experiments `imbalance-handling` and `baseline-notebook-replica`.
+
+Stop MLflow with `Ctrl + C` when finished.
+
+## Step 7 – Look at the drift report
+Open `reports\monitoring\evidently\scn_covariate_shift.html` in your browser (double-click it).
+It shows, feature by feature, which distributions shifted in the covariate-shift scenario.
+
+## Step 8 – See validation block a bad batch
+```powershell
+python -m src.inference --input data/scenarios/scn_bad_quality.parquet --output bad.csv
+```
+✅ Expected: `Batch REJECTED by data validation: ...` listing the Amount, V10 and V5 problems.
+
+Score a good batch for comparison:
+```powershell
+python -m src.inference --input data/batches/prod_1.parquet --output scored.csv
+```
+✅ Expected: `Scored 24,920 rows with v1 @ 0.16: 51 sent for review`
+
+## Step 9 – Promote and roll back (the human-approval step)
+```powershell
+python -m src.promote             # shows the pending request, changes nothing
+python -m src.promote --approve   # v3 becomes champion; v1 becomes previous-champion
+python -m src.promote --rollback  # back to v1
+```
+Refresh the MLflow **Models** page after each command to see the aliases move.
+
+## Step 10 – See CI and scheduled monitoring on GitHub
+Repository → **Actions**:
+- **CI:** one run per push, with four green jobs (tests on Python 3.11, tests on Python 3.13, full pipeline rerun, Docker).
+- **Scheduled monitoring:** click **Run workflow** → wait about 10 minutes → open the run → **Summary** shows the overall status, alerts and the trigger table.
+
+## If something goes wrong
+| Problem | Fix |
+|---|---|
+| `python` not found | Reinstall Python and tick *Add python.exe to PATH* |
+| `dvc` not found | The virtual environment is not active: run `.venv\Scripts\Activate.ps1` |
+| Download fails in step 4 | Download `creditcard.csv` from Kaggle and put it in `data\raw\` |
+| MLflow page empty | Run `mlflow ui` from inside the `mlops-fraud-pipeline` folder |
+| Numbers differ slightly | Only training times should differ; anything else, tell Juns |
