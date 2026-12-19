@@ -172,7 +172,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 **Example sentences**
 > Logistic regression achieved the highest validation PR-AUC (0.833); however, the difference from XGBoost (0.823) is small relative to the uncertainty expected from only 99 validation frauds, and XGBoost produced the lowest business cost at its operating threshold (€5,478). XGBoost was therefore registered as the champion.
 
-> Consistent with Elkan's (2001) argument that rebalancing training data has little effect compared with making cost-based decisions, undersampling raised recall at the default threshold but reduced precision to 0.42, which suggests that it mainly shifted the decision boundary.
+> Elkan (2001) argues that changing the class balance of the training data has little effect on standard decision-tree and Bayesian learners, and recommends learning from the data as given and then making cost-based decisions. The results are consistent with this view: undersampling raised recall at the default threshold to 0.88 but reduced precision to 0.42, which suggests that it mainly shifted the decision boundary.
 
 ---
 
