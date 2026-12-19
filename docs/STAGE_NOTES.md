@@ -199,4 +199,9 @@ registry without code changes.
 - `.github/workflows/ci.yml`: on every push, tests run on Python 3.11 and 3.13, the full pipeline
   reruns from scratch, the results are checked against the committed evidence, and the Docker
   image is built and tested.
+- `reports/run_manifest.json`: written at the end of every run with the data SHA-256, params hash,
+  git commit, Python version and the installed version of every pinned package.
+- `.github/workflows/monitoring.yml`: weekly scheduled run (plus a manual button) that rebuilds the
+  pipeline and publishes the monitoring decision on the run page.
+- `docs/MODEL_CARD.md`: intended use, performance, limitations and monitoring of the champion.
 - Seeds are fixed. Rerunning `dvc repro` gave identical validation metrics.

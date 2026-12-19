@@ -6,7 +6,9 @@ Read in this order:
 1. this file – what to write in each section and which evidence to use;
 2. [`STAGE_NOTES.md`](STAGE_NOTES.md) – plain-English explanation of every stage, with the numbers;
 3. [`../README.md`](../README.md) – results tables and the trigger rule;
-4. [`../reports/monitoring/trigger_log.md`](../reports/monitoring/trigger_log.md) – the decision table.
+4. [`../reports/monitoring/trigger_log.md`](../reports/monitoring/trigger_log.md) – the decision table;
+5. [`MODEL_CARD.md`](MODEL_CARD.md) – one-page governance summary of the model (useful for sections 6, 8 and 9);
+6. [`REFLECTION_TEMPLATE.md`](REFLECTION_TEMPLATE.md) – structure for each member's reflection.
 
 Everything quoted below is in the repository, so every number in the report can be traced
 to a file. If the pipeline is rerun, `tests/test_evidence.py` checks that the key claims still hold.
@@ -25,7 +27,7 @@ to a file. If the pipeline is rerun, `tests/test_evidence.py` checks that the ke
 | 6 | Model development and experiment tracking | 650 | 3 model runs + 5 imbalance strategies (×3 seeds); time split; champion chosen by cost, not PR-AUC (explain why); imbalance choice justified with the comparison table. MLflow screenshots. No AutoML. | `reports/experiment_comparison.json`, `reports/imbalance_comparison.json`, `pr_curves_validation.png`, `imbalance_comparison.png`, MLflow screenshots |
 | 7 | Systematic testing and validation | 650 | Pandera checks and the quarantined bad batch; 54 pytest tests (validation, ingestion, metrics, threshold, trigger, retraining, inference, evidence consistency); CI on 2 Python versions; threshold analysis (0.16 vs 0.5, cost curve). | `tests/`, `threshold_tradeoff_xgboost.png`, `confusion_val_xgboost.png`, CI screenshot |
 | 8 | Monitoring, drift and retraining trigger | 900 | Batch simulation; drift reference choice (the 38–45% vs 10–14% finding); results table; trigger rule and justification; challenger and gate results; risks (see section 4 below). | `trigger_log.md`, `drift_calibration.json`, `monitoring_*.png`, `retraining_summary.json`, Evidently HTML |
-| 9 | Reproducibility and deployment readiness | 400 | How someone reruns it (README quick start); DVC lock; Docker; CI; what is still prototype-level (local MLflow, no serving API, labels assumed available). | README §3, §8 |
+| 9 | Reproducibility and deployment readiness | 400 | How someone reruns it (README quick start); DVC lock; run manifest (data hash, package versions, commit); Docker; CI on every push; weekly scheduled monitoring run; model card; what is still prototype-level (local MLflow, no serving API, labels assumed available). | README §3, §8, `reports/run_manifest.json`, `docs/MODEL_CARD.md`, Actions screenshots |
 | 10 | Conclusion | 250 | What was reorganised, key lessons, future work. | – |
 | – | AI use declaration | – | Separate section with sample prompts **and** outputs (required by the brief). | `docs/AI_USE_LOG.md` |
 
@@ -55,7 +57,8 @@ Run `mlflow ui --backend-store-uri sqlite:///mlflow.db` after the pipeline, then
 4. **Model Registry** – `nordlys-fraud-detector` showing version 1 (champion) plus one version per challenger, and the `champion` / `challenger` aliases.
 5. **After promotion** (`python -m src.promote --approve`) – aliases moved; `previous-champion` on v1.
 6. **Evidently report** – open `reports/monitoring/evidently/scn_covariate_shift.html` in a browser.
-7. **GitHub Actions** – a green CI run with the three jobs (tests, pipeline, docker).
+7. **GitHub Actions** – a green CI run with the four jobs (two test jobs, pipeline, docker), and one
+   *Scheduled monitoring* run page showing the status summary (trigger it with **Run workflow**).
 8. **Terminal** – output of `dvc repro` / `dvc dag` and `python -m pytest`.
 
 ## 4. Discussion points the brief explicitly asks for (section 13)
@@ -66,6 +69,7 @@ Run `mlflow ui --backend-store-uri sqlite:///mlflow.db` after the pipeline, then
 | Retraining on poor-quality data | `scn_bad_quality` was quarantined before scoring. | Validation runs on every batch; quarantined batches never reach retraining. |
 | Delayed fraud labels | Labels assumed available here. | Rules work without labels (drift, prediction drift); performance rules report `LABELS_PENDING`; minimum of 10 labelled frauds. |
 | Overreacting to short-term variation | prod_4 raised PERFORMANCE_ALERT (PR-AUC 0.634, 90% CI 0.46–0.79, 21 frauds), but its challenger was worse (0.496 vs 0.524) and was rejected. | Trigger → challenger → gate → human approval; no automatic swap. |
+| Same data for model selection and threshold | Validation metrics may be slightly optimistic. | Production batches are never used for any choice, so they give the unbiased estimate; a separate calibration slice would leave ~50 frauds per decision (see model card §7). |
 | Operational cost of frequent retraining | 3 alarms → only 1 challenger worth promoting. | Retraining is gated; the PR-AUC rule is 20% (not 10%) because per-batch PR-AUC is noisy. |
 | Drift that does not hurt the model | `scn_covariate_shift`: 62% of features drifted, yet the champion kept PR-AUC 0.835 on the holdout. | The gate stops a pointless model swap; worth saying that drift ≠ degradation. |
 

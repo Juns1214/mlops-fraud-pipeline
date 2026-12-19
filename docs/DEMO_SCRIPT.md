@@ -13,6 +13,6 @@ Do **not** run training live; show its results instead.
 | 4:30–5:30 | C | Terminal: `python -m src.inference --input data/scenarios/scn_bad_quality.parquet --output x.csv` | Data validation rejects a corrupted batch before scoring (Pandera). |
 | 5:30–7:30 | C | `trigger_log.md`, `monitoring_drift_share.png`, Evidently HTML | Five scenarios produce exactly the expected decisions. Drift reference choice (38–45% vs 10–14%). prod_4 is a real alarm with a wide confidence interval. |
 | 7:30–9:00 | A | `retraining_summary.json`, then `python -m src.promote --approve`, then refresh the MLflow registry | Only the concept-drift challenger passed the gate; a person approves; aliases move; `--rollback` exists. |
-| 9:00–10:00 | B | GitHub Actions green run, limitations slide | CI reruns everything on every push; limitations: two days of data, synthetic scenarios, label delay, local MLflow. |
+| 9:00–10:00 | B | GitHub Actions: green CI run + a *Scheduled monitoring* run page, limitations slide | CI reruns everything on every push; a weekly scheduled run publishes the monitoring decision; limitations: two days of data, synthetic scenarios, shared validation slice, label delay, local MLflow. |
 
 **Backup if something fails live:** screenshots of every step in the slides.

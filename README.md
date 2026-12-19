@@ -41,7 +41,7 @@ workflow for a fictional digital payment provider, **Nordlys Pay**.
 | **Evidently** | Human-readable HTML drift reports | Rich per-feature visual evidence for reviewers |
 | **SHAP** | Explainability for audit | Global and local reasons for fraud scores |
 | **pytest** | Unit tests and evidence-consistency checks | 50+ fast tests on synthetic data |
-| **GitHub Actions** | CI: tests on Python 3.11 & 3.13, full `dvc repro` rerun, Docker build | Proof that another person (machine) can rerun the work |
+| **GitHub Actions** | CI on every push (tests on Python 3.11 & 3.13, full `dvc repro` rerun, Docker build) and a weekly scheduled monitoring run | Proof that another person (machine) can rerun the work; simulates batches arriving regularly |
 | **Docker** | Pinned runtime | Same environment everywhere; built and tested in CI, so Docker Desktop is optional locally |
 
 **No AutoML** is used: models and hyperparameters are set explicitly in `params.yaml`.
@@ -84,6 +84,8 @@ mlflow ui --backend-store-uri sqlite:///mlflow.db     # open http://127.0.0.1:50
 - `reports/monitoring/trigger_log.md` – decision for every batch
 - `reports/retraining/retraining_summary.json` – challengers and gate results
 - `reports/figures/` – all figures used in the report
+- `reports/run_manifest.json` – exactly which data, settings, code and package versions produced the results
+- `docs/MODEL_CARD.md` – intended use, performance and limitations of the champion
 
 **Promote (human step) and roll back:**
 ```bash
@@ -112,6 +114,7 @@ python -m src.inference --input new_transactions.csv --output scored.csv
 | simulate_scenarios | `python -m src.simulate_batches` | `data/scenarios/scn_*.parquet` |
 | monitor | `python -m src.monitor` | `reports/monitoring/*` (summary, decisions, log, drift tables, Evidently HTML) |
 | retrain | `python -m src.retrain` | challenger versions in MLflow, `reports/retraining/retraining_summary.json` |
+| manifest | `python -m src.manifest` | `reports/run_manifest.json` (data SHA-256, params hash, git commit, package versions) |
 | *(manual)* promote | `python -m src.promote --approve` | alias change + `reports/retraining/promotion_log.json` |
 
 All settings live in [`params.yaml`](params.yaml).
@@ -197,6 +200,12 @@ RETRAIN and PERFORMANCE_ALERT start challenger training. The challenger is promo
 (1) is at least as good as the champion on the newest, unseen part of the triggering batch and
 (2) loses at most 5% PR-AUC on the validation slice (no forgetting), **and** a person approves.
 
+### Scheduled monitoring
+
+`.github/workflows/monitoring.yml` reruns the pipeline every Monday (and on demand from the
+**Actions → Scheduled monitoring → Run workflow** button). The run page shows the most severe
+status, any batch alerts, the scenario self-test and whether a challenger is waiting for approval.
+
 ## 8. Limitations
 
 - The dataset covers only **two days** in September 2013; time-based batches simulate operations
@@ -204,6 +213,9 @@ RETRAIN and PERFORMANCE_ALERT start challenger training. The challenger is promo
 - Drift scenarios are **synthetic** modifications of prod_1 (clearly labelled `scn_`).
   The Fraud Detection Handbook simulated dataset linked in the brief was not used because it has a
   different schema (no V1–V28); see `notebooks/README.md`.
+- Model selection and threshold calibration share the validation slice, so validation metrics may be
+  slightly optimistic; the production batches give the unbiased estimate. A separate calibration slice
+  was not used because it would leave only about 50 frauds for each decision.
 - With 20–45 frauds per batch, per-batch PR-AUC and recall are noisy (prod_4's alert sits inside a
   wide confidence interval).
 - Labels are assumed to arrive with each batch; in practice chargeback labels can take weeks.
@@ -222,7 +234,7 @@ RETRAIN and PERFORMANCE_ALERT start challenger training. The challenger is promo
 ├── tests/                   # pytest suite
 ├── notebooks/               # original gpreda notebook + acknowledgement
 ├── reports/                 # generated evidence (JSON, figures, logs)
-└── docs/                    # handover pack for the report and demo
+└── docs/                    # handover pack, model card, demo script, reflection template, AI log
 ```
 
 ## 10. Acknowledgements and AI use
