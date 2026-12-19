@@ -3,11 +3,12 @@
 **Style:** APA 7. **Rule:** cite a source only for the claim listed in the evidence table, and
 paraphrase rather than quote. Direct quotes need a page or section number (given below).
 Every entry was checked on 19 December 2026 against the source itself; the column
-**Read** says whether the full text or only the abstract was checked.
+**Read** says whether the full text or only the abstract was checked. The full texts of
+Breck et al. (2017), Dal Pozzolo et al. (2015), Gama et al. (2014) and Mitchell et al. (2019)
+are in the `Paper` folder outside the repository (not committed, for copyright reasons).
 
 Tiers: **Core** = cite (each supports a key argument) · **Method/tool** = cite where that method
-or tool is named · **Optional** = only if there is space. 17 references in total; the report
-does not need all of them.
+or tool is named. 17 references in total; the report does not need all of them.
 
 ---
 
@@ -15,7 +16,7 @@ does not need all of them.
 
 **Core**
 
-Breck, E., Cai, S., Nielsen, E., Salib, M., & Sculley, D. (2017). The ML test score: A rubric for ML production readiness and technical debt reduction. In *Proceedings of the 2017 IEEE International Conference on Big Data*. IEEE. https://research.google/pubs/pub46555/ *(page numbers and DOI not yet verified – see 6.3)*
+Breck, E., Cai, S., Nielsen, E., Salib, M., & Sculley, D. (2017). The ML test score: A rubric for ML production readiness and technical debt reduction. In *2017 IEEE International Conference on Big Data (Big Data)* (pp. 1123–1132). IEEE. https://doi.org/10.1109/BigData.2017.8258038
 
 Dal Pozzolo, A., Caelen, O., Johnson, R. A., & Bontempi, G. (2015). Calibrating probability with undersampling for unbalanced classification. In *2015 IEEE Symposium Series on Computational Intelligence* (pp. 159–166). IEEE. https://doi.org/10.1109/SSCI.2015.33
 
@@ -47,11 +48,10 @@ Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. In *P
 
 Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. In *Advances in Neural Information Processing Systems 30* (pp. 4765–4774). https://papers.nips.cc/paper/7062-a-unified-approach-to-interpreting-model-predictions
 
+Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E., Raji, I. D., & Gebru, T. (2019). Model cards for model reporting. In *Proceedings of the Conference on Fairness, Accountability, and Transparency* (pp. 220–229). ACM. https://doi.org/10.1145/3287560.3287596
+
 Zaharia, M., Chen, A., Davidson, A., Ghodsi, A., Hong, S. A., Konwinski, A., Murching, S., Nykodym, T., Ogilvie, P., Parkhe, M., Xie, F., & Zumar, C. (2018). Accelerating the machine learning lifecycle with MLflow. *IEEE Data Engineering Bulletin, 41*(4), 39–45.
 
-**Optional**
-
-Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E., Raji, I. D., & Gebru, T. (2019). Model cards for model reporting. In *Proceedings of the Conference on Fairness, Accountability, and Transparency*. ACM. https://doi.org/10.1145/3287560.3287596 *(page numbers not yet verified – see 6.3)*
 
 ---
 
@@ -69,32 +69,33 @@ Each row: the claim the report can make, where exactly the source supports it, a
 | E4 | Most of a real-world ML system is not the model code | Sculley et al. (2015), §5 "ML-System Anti-Patterns", Fig. 1 caption, p. 2506 (PDF p. 4) | "Only a small fraction of real-world ML systems is composed of the ML code" | 1 | Full |
 | E5 | A manually set decision threshold can become invalid when the model is retrained (why each challenger gets its own threshold) | Sculley et al. (2015), §7 "Dealing with Changes in the External World", p. 2509 (PDF p. 7) | "Thus if a model updates on new data, the old manually set threshold may be invalid." | 8 | Full |
 | E6 | (Optional) Changing one input or setting changes the whole system's behaviour | Sculley et al. (2015), §2, p. 2504 (PDF p. 2) | "CACE principle: Changing Anything Changes Everything" | 5 | Full |
-| E7 | Data expectations should be encoded in a schema and checked automatically | Breck et al. (2017), §II, test "Data 1" | "It is useful to encode intuitions about the data in a schema so they can be automatically checked." | 7 | Full |
-| E8 | Production-ready ML needs reproducible training, rollback, schema checks on serving data and monitoring for quality regression | Breck et al. (2017): §IV "Infra 1", "Infra 7"; §V "Monitor 2", "Monitor 7" | Infra 1: "training twice on the same data should produce two identical models"; Infra 7: "Models can be quickly and safely rolled back to a previous serving version"; Monitor 2: "alert when they diverge significantly" | 7, 8, 9 | Full |
+| E7 | Data expectations should be encoded in a schema and checked automatically | Breck et al. (2017), §II "Tests for features and data", test "Data 1" (p. 2 of the authors' PDF; proceedings pp. 1123–1132 – cite the test ID) | "It is useful to encode intuitions about the data in a schema so they can be automatically checked." | 7 | Full (PDF in `Paper`) |
+| E8 | Production-ready ML needs reproducible training, rollback, schema checks on serving data and monitoring for quality regression | Breck et al. (2017): §IV "Tests for ML infrastructure" – "Infra 1", "Infra 7"; §V "Monitoring tests for ML" – "Monitor 2", "Monitor 7" (pp. 4–7 of the authors' PDF – cite the test IDs) | Infra 1: "training twice on the same data should produce two identical models"; Infra 7: "Models can be quickly and safely rolled back to a previous serving version"; Monitor 2: "alert when they diverge significantly" | 7, 8, 9 | Full (PDF in `Paper`) |
 | E9 | ROC plots can be misleading on imbalanced data; precision-recall plots are more informative | Saito & Rehmsmeier (2015), Abstract; Conclusion; Fig. 5 | Abstract: "the visual interpretability of ROC plots in the context of imbalanced datasets can be deceptive"; Fig. 5 caption: "PRC is changed but the other plots are unchanged between balanced and imbalanced data." | 3, 7 | Full |
 | E10 | In fraud detection most of the ROC curve is irrelevant because the false-positive rate must stay very low; average precision is more useful | Le Borgne et al. (2022), Ch. 4 "Performance metrics", §3.1 and §3.2 (Threshold-free metrics) | "due to the imbalanced nature of the problem, 99.9% of what is represented on the ROC curve has little relevance"; "This property makes the AP more interesting than the AUC ROC in a fraud detection problem" | 7 | Full |
 | E11 | Fraud models should be validated in time order; the most recent transactions cannot be used for training because labels arrive late | Le Borgne et al. (2022), Ch. 5 "Model validation and model selection", §2 "Validation strategies" (intro and §2.4) | "the most recent transactions usually cannot be used for training"; "The prequential validation offers the most robust way to perform model selection" | 2, 8 | Full |
 | E12 | Dataset facts; the curators recommend AUPRC and say confusion-matrix accuracy is not meaningful | Machine Learning Group – ULB (n.d.), Kaggle dataset page, "About Dataset" → Content | "492 frauds out of 284,807 transactions … 0.172% of all transactions"; "we recommend measuring the accuracy using the Area Under the Precision-Recall Curve (AUPRC)" | 2 | Full (page) |
 | E13 | Changing the class balance of the training data has little effect on standard learners; better to learn from the data as given and make cost-based decisions | Elkan (2001), Abstract, p. 973 | "changing the balance of negative and positive training examples has little effect on the classifiers produced by standard Bayesian and decision tree learning methods" | 6 | Abstract |
-| E14 | Undersampling changes the class priors and biases predicted probabilities; it keeps the ranking but affects calibration and accuracy. Also the paper Kaggle asks users to cite for the dataset | Dal Pozzolo et al. (2015), Abstract | "undersampling one class modifies the priors of the training set and consequently biases the posterior probabilities of a classifier" | 2, 6 | Abstract |
-| E15 | Real drift (change in p(y∣X)) differs from virtual drift (change in p(X)); real drift is detected through feedback about performance; labels can arrive with delay | Gama et al. (2014), §2.1 "Setting and definitions"; §3.5 "Discussion" | §2.1: "Real concept drift refers to changes in p(y∣X)"; "virtual drift refers to change in the data distribution p(X)"; §3.5: "feedback can come with an uncontrollable delay" | 8 | Full (author preprint; page numbers differ from the journal, so cite by section) |
+| E14 | Undersampling changes the class priors and biases predicted probabilities; it does not change the ranking, but the classification threshold has to be adjusted | Dal Pozzolo et al. (2015): Abstract (p. 159); §IV "Classification threshold with unbiased probabilities" (p. 162) | "undersampling one class modifies the priors of the training set and consequently biases the posterior probabilities of a classifier"; "the bias due to undersampling does not affect the ranking order" | 6 | Full (PDF in `Paper`) |
+| E14b | This paper introduced our dataset: European card transactions from September 2013, two days, 492 frauds out of 284,807 | Dal Pozzolo et al. (2015), §VI "Experimental results" (p. 164) | "492 frauds out of 284,807 transactions" | 2 | Full (PDF in `Paper`) |
+| E15 | Real drift (change in p(y∣X)) differs from virtual drift (change in p(X)); drift detection monitors performance indicators or raw data against a baseline; labels can arrive with delay | Gama et al. (2014): §2.1 "Setting and definitions" (pp. 44:4–44:5); §3.2 "Change detection" (p. 44:15); §3.5 "Discussion" (p. 44:25) | "Real concept drift refers to changes in p(y∣X)" (p. 44:4); "virtual drift refers to change in the data distribution p(X)" (p. 44:5); "feedback can come with an uncontrollable delay or be unreliable, biased, or costly" (p. 44:25) | 8 | Full (published PDF in `Paper`) |
 | E16 | PSI rule of thumb: < 0.10 little shift, 0.10–0.25 moderate, > 0.25 significant; these benchmarks ignore sample size and the number of bins, so thresholds should be calibrated; 10 or 20 bins are common | Yurdakul (2018): Abstract; Ch. 1; §4.1 (p. 27); §4.2 (p. 31) | Abstract: "PSI > 0.25 means 'significant shift, action required'"; §4.2: benchmarks "are either too liberal (when N=100) or too conservative (when N=400 or 1600)" | 8 | Full (page numbers taken from the table of contents – check if quoting) |
 | E17 | MLflow addresses experimentation, reproducibility and deployment; a tracking run records parameters, code version, metrics and artefacts | Zaharia et al. (2018), Abstract (p. 39); §3.1 "MLflow Tracking" (p. 41) | "MLflow covers three key challenges: experimentation, reproducibility, and model deployment"; "parameters, code versions, metrics and arbitrary output files called artifacts" | 5, 6 | Full |
 | E18 | Pandera validates dataframes against schemas defined in code | Bantilan (2020), "Core Features – DataFrameSchemas as Contracts", p. 118 | "Schemas are callable objects that are initialized with validation rules." | 5, 7 | Full |
-| E19 | Model cards document intended use, evaluation and limitations of a trained model | Mitchell et al. (2019), Abstract | "Model cards are short documents accompanying trained machine learning models that provide benchmarked evaluation in a variety of conditions" | 9 | Abstract |
+| E19 | Model cards document intended use, evaluation and limitations of a trained model; recommended sections include intended use, metrics, evaluation data, quantitative analyses, and caveats and recommendations | Mitchell et al. (2019): Abstract (p. 220); §4 "Model card sections" and Fig. 1 (p. 222) | "Model cards are short documents accompanying trained machine learning models that provide benchmarked evaluation in a variety of conditions" (p. 220) | 9 | Full (PDF in `Paper`) |
 | E20 | SHAP assigns each feature an importance value for an individual prediction | Lundberg & Lee (2017), Abstract | "SHAP assigns each feature an importance value for a particular prediction." | 6 | Abstract |
 | E21 | XGBoost is a scalable tree-boosting system (cite when naming the model) | Chen & Guestrin (2016), Abstract | "Tree boosting is a highly effective and widely used machine learning method." | 6 | Abstract |
 | E22 | SMOTE creates synthetic minority-class examples (cite when naming SMOTE) | Chawla et al. (2002), Abstract | "Our method of over-sampling the minority class involves creating synthetic minority class examples." | 6 | Abstract |
 | E23 | The original notebook used a shuffled split and computed ROC-AUC from hard predictions (0.8529 for Random Forest) | Preda (2021), Version 34: In[25] (`train_test_split` with `shuffle=True`), In[28] (`clf.predict`), Out[31] (`0.8528641975628091`) | `roc_auc_score(valid_df[target].values, preds)` → `0.8528641975628091` | 3 | Full (notebook) |
 
-## 6.3 Items to check before submission (could not be fully verified here)
+## 6.3 Items to check before submission
 
-| Item | What is missing | How to get it |
+Resolved on 19 December 2026 from the downloaded papers: Breck et al. (2017) pages and DOI,
+Mitchell et al. (2019) pages, Dal Pozzolo et al. (2015) full text, Gama et al. (2014) journal pages.
+
+| Item | What is still open | How to get it |
 |---|---|---|
-| Breck et al. (2017) | Proceedings page numbers and DOI | IEEE Xplore through the Sunway library (search the exact title) |
-| Mitchell et al. (2019) | Page numbers in the FAT* proceedings | ACM Digital Library page for DOI 10.1145/3287560.3287596 |
-| Dal Pozzolo et al. (2015) | Full text (only the abstract was read) | IEEE Xplore through the library – only needed if the report says more than the abstract claim in E14 |
-| Gama et al. (2014) | Journal page numbers for direct quotes | ACM Digital Library – only needed for a direct quote; paraphrases can cite the section |
+| Breck et al. (2017) | Our PDF is the authors' copy, so its page numbers differ from the proceedings | Cite by test ID (e.g. "test Data 1"); only a direct quote would need the IEEE Xplore version |
 | Yurdakul (2018) | Exact page for a direct quote | Open PDF on ScholarWorks – only needed for a direct quote |
 
 If a detail cannot be verified, leave it out rather than guess (APA 7 allows a conference paper

@@ -89,10 +89,10 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 - Limitations: two days only; anonymised features; 2013 data; synthetic scenarios needed for long-term drift.
 
 **Evidence:** `reports/validation/raw_validation.json`, `reports/ingestion_summary.json`.
-**Cite:** Machine Learning Group – ULB (n.d.) [E12]; Dal Pozzolo et al. (2015) [E14] for the dataset; Le Borgne et al. (2022) [E11] for the temporal nature of transactions.
+**Cite:** Dal Pozzolo et al. (2015) [E14b] – the paper that released the dataset; Machine Learning Group – ULB (n.d.) [E12]; Le Borgne et al. (2022) [E11] for the temporal nature of transactions.
 
 **Example sentences**
-> The dataset contains 284,807 card transactions recorded over two days, of which only 492 (0.172 percent) are fraudulent (Machine Learning Group – ULB, n.d.).
+> The dataset contains 284,807 card transactions recorded over two days in September 2013, of which only 492 (0.172 percent) are fraudulent (Dal Pozzolo et al., 2015).
 
 > A classifier that labelled every transaction as legitimate would therefore exceed 99.8 percent accuracy while detecting no fraud, which is why accuracy is not reported in this project.
 
@@ -167,7 +167,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 - SHAP: top features, audit value, limitation of anonymised features (Figure 10 optional).
 
 **Evidence:** `reports/experiment_comparison.json`, `reports/imbalance_comparison.json`, `reports/champion.json`, `reports/explainability.json`, MLflow UI.
-**Cite:** Chen and Guestrin (2016) [E21]; Chawla et al. (2002) [E22]; Elkan (2001) [E13]; Dal Pozzolo et al. (2015) [E14]; Zaharia et al. (2018) [E17]; Lundberg and Lee (2017) [E20].
+**Cite:** Chen and Guestrin (2016) [E21]; Chawla et al. (2002) [E22]; Elkan (2001) [E13]; Dal Pozzolo et al. (2015) [E14] – undersampling keeps the ranking but shifts probabilities, so the threshold must be adjusted, which matches our result; Zaharia et al. (2018) [E17]; Lundberg and Lee (2017) [E20].
 
 **Example sentences**
 > Logistic regression achieved the highest validation PR-AUC (0.833); however, the difference from XGBoost (0.823) is small relative to the uncertainty expected from only 99 validation frauds, and XGBoost produced the lowest business cost at its operating threshold (€5,478). XGBoost was therefore registered as the champion.
