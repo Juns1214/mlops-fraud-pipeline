@@ -25,6 +25,7 @@ STAGES = [
     ("simulate_scenarios", "src.simulate_batches"),
     ("monitor", "src.monitor"),
     ("retrain", "src.retrain"),
+    ("manifest", "src.manifest"),
 ]
 
 

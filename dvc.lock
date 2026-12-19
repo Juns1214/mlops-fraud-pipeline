@@ -506,3 +506,37 @@ stages:
       md5: 2d6791862e64704c6b8ed448213fb638
       size: 4147
       isexec: true
+  manifest:
+    cmd: python -m src.manifest
+    deps:
+    - path: models
+      hash: md5
+      md5: 4ed1dfe286e1f90e8a6c75c3e73ce638.dir
+      size: 579073
+      nfiles: 2
+    - path: params.yaml
+      hash: md5
+      md5: ee6fe6a30e161f77ed4524121692f26f
+      size: 5894
+      isexec: true
+    - path: reports/retraining/retraining_summary.json
+      hash: md5
+      md5: e95bec4b078b8bd58bdc46566b78b8ed
+      size: 3022
+      isexec: true
+    - path: requirements.txt
+      hash: md5
+      md5: 431405a9b323cc4639a7856a59c1e37b
+      size: 757
+      isexec: true
+    - path: src/manifest.py
+      hash: md5
+      md5: 9b153f031757efd6f6a271899522894c
+      size: 2779
+      isexec: true
+    outs:
+    - path: reports/run_manifest.json
+      hash: md5
+      md5: f63f69e02dfeef3243600564369d6ef3
+      size: 2545
+      isexec: true

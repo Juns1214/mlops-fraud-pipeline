@@ -151,3 +151,15 @@ stages:
     outs:
       - reports/retraining/retraining_summary.json:
           cache: false
+
+  manifest:
+    cmd: python -m src.manifest
+    deps:
+      - reports/retraining/retraining_summary.json
+      - models
+      - requirements.txt
+      - params.yaml
+      - src/manifest.py
+    outs:
+      - reports/run_manifest.json:
+          cache: false

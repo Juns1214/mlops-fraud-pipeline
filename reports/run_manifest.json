@@ -1,0 +1,114 @@
+{
+  "generated_utc": "2026-12-19T06:26:55+00:00",
+  "git_commit": "75558df",
+  "python": "3.10.12",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "data": {
+    "path": "data/raw/creditcard.csv",
+    "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+    "matches_expected_kaggle_file": true,
+    "rows": 284807,
+    "frauds": 492
+  },
+  "params_sha256": "f582e9a84d2bad6d14f6886c118d9dc8c8f7a5abaccd99ce3ec46bade22f42a6",
+  "dvc_lock_sha256": "5bbf7b9f6bf97ac89975d6346627d394d852e1b73963310094625d49f77b6c02",
+  "champion": {
+    "model_family": "xgboost",
+    "version": 1,
+    "run_id": "1e6ba8feed9346aaa1eea19c4f4dfe5b",
+    "operating_threshold": 0.16
+  },
+  "dependencies": {
+    "numpy": {
+      "pinned": "2.1.3",
+      "installed": "2.1.3",
+      "match": true
+    },
+    "pandas": {
+      "pinned": "2.2.3",
+      "installed": "2.2.3",
+      "match": true
+    },
+    "pyarrow": {
+      "pinned": "18.1.0",
+      "installed": "18.1.0",
+      "match": true
+    },
+    "scikit-learn": {
+      "pinned": "1.5.2",
+      "installed": "1.5.2",
+      "match": true
+    },
+    "xgboost": {
+      "pinned": "2.1.3",
+      "installed": "2.1.3",
+      "match": true
+    },
+    "imbalanced-learn": {
+      "pinned": "0.13.0",
+      "installed": "0.13.0",
+      "match": true
+    },
+    "scipy": {
+      "pinned": "1.14.1",
+      "installed": "1.14.1",
+      "match": true
+    },
+    "matplotlib": {
+      "pinned": "3.9.2",
+      "installed": "3.9.2",
+      "match": true
+    },
+    "pyyaml": {
+      "pinned": "6.0.2",
+      "installed": "6.0.2",
+      "match": true
+    },
+    "joblib": {
+      "pinned": "1.4.2",
+      "installed": "1.4.2",
+      "match": true
+    },
+    "mlflow": {
+      "pinned": "2.19.0",
+      "installed": "2.19.0",
+      "match": true
+    },
+    "sqlalchemy": {
+      "pinned": "2.0.59",
+      "installed": "2.0.59",
+      "match": true
+    },
+    "pandera": {
+      "pinned": "0.26.1",
+      "installed": "0.26.1",
+      "match": true
+    },
+    "evidently": {
+      "pinned": "0.7.23",
+      "installed": "0.7.23",
+      "match": true
+    },
+    "shap": {
+      "pinned": "0.48.0",
+      "installed": "0.48.0",
+      "match": true
+    },
+    "dvc": {
+      "pinned": "3.58.0",
+      "installed": "3.58.0",
+      "match": true
+    },
+    "pathspec": {
+      "pinned": "0.12.1",
+      "installed": "0.12.1",
+      "match": true
+    },
+    "pytest": {
+      "pinned": "8.3.4",
+      "installed": "8.3.4",
+      "match": true
+    }
+  },
+  "all_dependencies_match_pins": true
+}
