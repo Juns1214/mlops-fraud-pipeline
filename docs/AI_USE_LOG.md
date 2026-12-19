@@ -9,7 +9,7 @@ outputs and state what was checked or changed by the team.
 | Tool | Claude (Anthropic), used through the Claude app with file and code access |
 | Used for | Planning the pipeline structure, drafting code and documentation, debugging library-version conflicts |
 | Not used for | AutoML or automatic model search (forbidden by the brief); final wording of the report |
-| Verification | Every script was run end to end; 54 unit tests; results cross-checked against the original notebook (RandomForest ROC-AUC 0.8529 reproduced exactly) |
+| Verification | Every script was run end to end; 62 automated tests; results cross-checked against the original notebook (RandomForest ROC-AUC 0.8529 reproduced exactly) |
 
 ---
 

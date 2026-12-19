@@ -132,7 +132,7 @@ All settings live in [`params.yaml`](params.yaml).
 **Baseline replica** (`reports/baseline_replica.json`): the notebook's RandomForest gives ROC-AUC
 **0.853** because it is computed from hard 0/1 predictions; the same model scored from probabilities
 gives 0.910 (PR-AUC 0.753). With this project's time-based split and features it gives ROC-AUC
-0.971 / PR-AUC 0.817.
+0.970 / PR-AUC 0.817.
 
 **Experiments (validation slice, 99 frauds):**
 
@@ -234,7 +234,7 @@ status, any batch alerts, the scenario self-test and whether a challenger is wai
 ├── tests/                   # pytest suite
 ├── notebooks/               # original gpreda notebook + acknowledgement
 ├── reports/                 # generated evidence (JSON, figures, logs)
-└── docs/                    # handover pack, model card, demo script, reflection template, AI log
+└── docs/                    # model card, AI-use log, before/after workflow diagrams
 ```
 
 ## 10. Acknowledgements and AI use

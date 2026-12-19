@@ -92,7 +92,7 @@ retrain:
 
 scenarios:
   # Synthetic shifts applied to a copy of prod_1 to test that each trigger fires
-  # as expected (clearly labelled simulation; see docs/STAGE_NOTES.md).
+  # as expected (clearly labelled simulation; see src/simulate_batches.py).
   base_batch: prod_1
   amount_scale: 3.0              # S1: Amount x3          -> drift warning expected
   concept_shrink: 0.75           # S2: fraud rows pulled 75% toward legitimate mean -> performance alert

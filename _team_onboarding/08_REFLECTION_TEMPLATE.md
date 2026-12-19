@@ -1,4 +1,4 @@
-# Individual reflection – template (500–800 words)
+# 8. Individual reflection – template (500–800 words)
 
 Each member writes their own reflection. Delete the prompts in italics before submitting.
 The rubric (10%, shared with the demo) rewards **specific contribution evidence** and
@@ -13,7 +13,7 @@ interpreted, commits under your GitHub account, parts of the demo you present.*
 
 ## 2. What I learned about MLOps (≈ 250 words)
 *Pick two or three ideas and explain them in your own words, using our project. For example:*
-- *why a time-based split gave different results from the notebook's random split (0.853 vs 0.971 ROC-AUC);*
+- *why a time-based split gave different results from the notebook's random split (0.853 vs 0.970 ROC-AUC);*
 - *why accuracy is meaningless at 0.17% fraud, and what PR-AUC and the cost-based threshold show instead;*
 - *why drift was measured against the validation slice (38–45% "drift" vs 10–14% natural level);*
 - *why the trigger starts a review rather than an automatic model swap (prod_4 and covariate-shift challengers were rejected).*
