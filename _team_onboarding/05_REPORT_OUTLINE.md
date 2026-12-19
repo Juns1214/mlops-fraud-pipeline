@@ -70,7 +70,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 - Aim of this report and a one-line roadmap of the sections.
 - State early that the focus is the workflow, not maximum accuracy, and that no AutoML was used.
 
-**Cite:** Sculley et al. (2015) [E4]; Kreuzberger et al. (2023) [E1].
+**Cite:** Sculley et al. (2015) [E4]; Kreuzberger et al. (2023) [E1]; Paleyes et al. (2022) [E24] – a recent survey showing deployment problems arise at every stage, which is why the project reorganises the whole workflow rather than only the model.
 
 **Example sentences**
 > Machine learning models that perform well in an experimental notebook do not necessarily perform reliably in operation, because the surrounding data, monitoring and deployment processes often account for most of the system (Sculley et al., 2015).
@@ -214,7 +214,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 | Drift that does not hurt the model | covariate shift: 62% drifted, holdout PR-AUC unchanged | the gate prevents a pointless model swap |
 
 **Evidence:** `reports/monitoring/trigger_log.md`, `drift_calibration.json`, `monitoring_summary.json`, `reports/retraining/retraining_summary.json`, `reports/monitoring/evidently/scn_covariate_shift.html`.
-**Cite:** Gama et al. (2014) [E15]; Yurdakul (2018) [E16]; Kreuzberger et al. (2023) [E3]; Sculley et al. (2015) [E5]; Breck et al. (2017) [E8]; Le Borgne et al. (2022) [E11].
+**Cite:** Gama et al. (2014) [E15]; Yurdakul (2018) [E16]; Kreuzberger et al. (2023) [E3]; Sculley et al. (2015) [E5]; Breck et al. (2017) [E8]; Le Borgne et al. (2022) [E11]. Shankar et al. (2024) [E25] – practitioners face delayed labels and alert fatigue, which supports the minimum-label rule and the separate warning tier; Paleyes et al. (2022) [E24] – production monitoring is still an open problem.
 
 **Example sentences**
 > Gama et al. (2014) distinguish real concept drift, a change in the relationship between inputs and the target, from virtual drift, a change in the input distribution alone. The concept-drift scenario illustrates why this distinction matters: only 10 percent of features drifted, yet recall fell to zero.
@@ -234,7 +234,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 - Prototype limitations: local MLflow (SQLite), no serving API, labels assumed available, two-day data, synthetic scenarios, shared validation slice.
 
 **Evidence:** `reports/run_manifest.json`, `.github/workflows/`, `Dockerfile`, `docs/MODEL_CARD.md`.
-**Cite:** Kreuzberger et al. (2023) [E2]; Breck et al. (2017) [E8]; Mitchell et al. (2019) [E19].
+**Cite:** Kreuzberger et al. (2023) [E2]; Breck et al. (2017) [E8]; Mitchell et al. (2019) [E19]. Shankar et al. (2024) [E25] – engineers manually supervise promotion and keep fallback versions, matching `promote --approve` and the `previous-champion` alias.
 
 **Example sentence**
 > A complete rerun on a separate GitHub Actions machine, starting from an empty environment, reproduced every reported metric; only training durations differed, which suggests that the workflow meets the requirement that another team member can reproduce it from the repository instructions.

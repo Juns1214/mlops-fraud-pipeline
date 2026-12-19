@@ -8,7 +8,7 @@ Breck et al. (2017), Dal Pozzolo et al. (2015), Gama et al. (2014) and Mitchell 
 are in the `Paper` folder outside the repository (not committed, for copyright reasons).
 
 Tiers: **Core** = cite (each supports a key argument) · **Method/tool** = cite where that method
-or tool is named. 17 references in total; the report does not need all of them.
+or tool is named. 19 references in total; the report does not need all of them.
 
 ---
 
@@ -30,11 +30,15 @@ Le Borgne, Y.-A., Siblini, W., Lebichot, B., & Bontempi, G. (2022). *Reproducibl
 
 Machine Learning Group – ULB. (n.d.). *Credit card fraud detection* [Data set]. Kaggle. Retrieved December 19, 2026, from https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
 
+Paleyes, A., Urma, R.-G., & Lawrence, N. D. (2022). Challenges in deploying machine learning: A survey of case studies. *ACM Computing Surveys, 55*(6), 1–29. https://doi.org/10.1145/3533378
+
 Preda, G. (2021, April 1). *Credit card fraud detection predictive models* (Version 34) [Kaggle notebook]. Kaggle. https://www.kaggle.com/code/gpreda/credit-card-fraud-detection-predictive-models
 
 Saito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. *PLOS ONE, 10*(3), Article e0118432. https://doi.org/10.1371/journal.pone.0118432
 
 Sculley, D., Holt, G., Golovin, D., Davydov, E., Phillips, T., Ebner, D., Chaudhary, V., Young, M., Crespo, J.-F., & Dennison, D. (2015). Hidden technical debt in machine learning systems. In *Advances in Neural Information Processing Systems 28* (pp. 2503–2511). https://proceedings.neurips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html
+
+Shankar, S., Garcia, R., Hellerstein, J. M., & Parameswaran, A. G. (2024). "We have no idea how models will behave in production until production": How engineers operationalize machine learning. *Proceedings of the ACM on Human-Computer Interaction, 8*(CSCW1), 1–34. https://doi.org/10.1145/3653697
 
 Yurdakul, B. (2018). *Statistical properties of population stability index* [Doctoral dissertation, Western Michigan University]. ScholarWorks at WMU. https://scholarworks.wmich.edu/dissertations/3208
 
@@ -87,6 +91,8 @@ Each row: the claim the report can make, where exactly the source supports it, a
 | E21 | XGBoost is a scalable tree-boosting system (cite when naming the model) | Chen & Guestrin (2016), Abstract | "Tree boosting is a highly effective and widely used machine learning method." | 6 | Abstract |
 | E22 | SMOTE creates synthetic minority-class examples (cite when naming SMOTE) | Chawla et al. (2002), Abstract | "Our method of over-sampling the minority class involves creating synthetic minority class examples." | 6 | Abstract |
 | E23 | The original notebook used a shuffled split and computed ROC-AUC from hard predictions (0.8529 for Random Forest) | Preda (2021), Version 34: In[25] (`train_test_split` with `shuffle=True`), In[28] (`clf.predict`), Out[31] (`0.8528641975628091`) | `roc_auc_score(valid_df[target].values, preds)` → `0.8528641975628091` | 3 | Full (notebook) |
+| E24 | Deployment problems appear at every stage of the ML workflow, not only in modelling; monitoring evolving inputs and performance is still an open problem; data validation belongs inside the pipeline; data needs its own version control (e.g. DVC) | Paleyes et al. (2022): §1 "Introduction"; §5.3 "Test-based verification"; §6.2 "Monitoring"; §6.3 "Updating"; §8.2 "Holistic approaches"; Table 1 lists every issue by workflow stage | "practitioners face challenges at each stage of the machine learning deployment workflow" (§1); "Monitoring of evolving input data, prediction bias and overall performance of ML models is an open problem" (§6.2) | 1, 3, 8 | Full (open arXiv v3, the accepted version; its page numbers differ from the journal, so cite by section) |
+| E25 | Practitioners keep a human in the loop for promotion, live with delayed labels, suffer alert fatigue from false alarms, and keep fallback model versions to revert to – the same choices as our gated promotion, minimum-label rule, tiered alerts and `previous-champion` alias | Shankar et al. (2024): §4.1.3 (delayed labels); §4.3 "Evaluation and deployment" (manual promotion); §4.4.1 (alert fatigue); §4.4.2 (fallback models) | "MLEs personally reviewed validation metrics and manually supervised the promotion from one stage to the next" (§4.3); "ground-truth labels for live predictions often arrived after a delay" (§4.1.3); "An excess of false-positive alerts led to fatigue and silencing of alerts" (§4.4.1) | 8, 9 | Full (open arXiv 2403.16795, the version published in PACM HCI; cite by section) |
 
 ## 6.3 Items to check before submission
 
@@ -105,5 +111,10 @@ reference without page numbers when they are not available).
 - Tool documentation (DVC, Evidently, GitHub Actions, Docker): name them in the text with a link in
   the README; add a software reference only if the lecturer asks for one.
 - Blog posts and Medium articles: not peer reviewed.
+- Cherif et al. (2023), *Credit card fraud detection in the era of disruptive technologies: A systematic
+  review* (J. King Saud Univ. – Comput. Inf. Sci., 35(1), 145–174): checked on 20 December 2026 as a
+  possible recent fraud source, but only the abstract could be read and it surveys model types rather
+  than anything our pipeline does; Dal Pozzolo et al. (2015) and Le Borgne et al. (2022) already cover
+  the fraud background more directly.
 - The public sample repositories in the brief: we did not copy from them; if the report mentions
   them, cite them as GitHub repositories with their URLs.
