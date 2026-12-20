@@ -6,13 +6,18 @@ below), the **numbers**, and the **evidence file** to cite. Decision numbers (D1
 to file 3, where the reasoning behind each choice is explained.
 
 **The eight requirements in the brief (section 4):**
-R1 new batches arrive regularly · R2 fraud patterns change · R3 fraud is rare ·
-R4 false negatives and false positives cost differently · R5 reproducible ·
-R6 data-quality checks before training or inference · R7 experiments tracked ·
-R8 retraining decisions justified.
+R1 new batches arrive regularly  
+R2 fraud patterns change  
+R3 fraud is rare  
+R4 false negatives and false positives cost differently  
+R5 reproducible  
+R6 data-quality checks before training or inference  
+R7 experiments tracked  
+R8 retraining decisions justified  
 
 ```
-fetch_data → validate → ingest → train ─┬→ explain
+fetch_data → validate → ingest → train ─┬→ cost_sensitivity
+                          │             ├→ explain
                           │             ├→ imbalance
                           │             └→ baseline_replica
                           └→ simulate_scenarios → monitor → retrain → manifest
@@ -24,18 +29,21 @@ fetch_data → validate → ingest → train ─┬→ explain
 
 ## Stage 0 – Configuration: `params.yaml`
 **What:** One file holds every setting: split sizes, model hyperparameters, the €5 review cost,
-drift and trigger thresholds, scenario settings.
+drift and trigger thresholds, scenario settings.  
+
 **Why:** Behaviour changes without code changes, and DVC reruns only the stages whose settings
-changed. A reviewer sees every assumption in one place.
+changed. A reviewer sees every assumption in one place.  
+
 **Requirement:** R5.
 
 ## Stage 1 – Get the data: `src/fetch_data.py`
-**What:** Downloads `creditcard.csv` (284,807 rows, 150 MB) from Zenodo record 7395559 and checks
-its MD5 checksum, which is identical to the Kaggle file. Falls back to the Kaggle command-line
-tool. Then checks that there are 284,807 rows and 492 frauds.
+**What:** For automated and credential-free reproduction, the pipeline downloads a byte-identical copy of the Kaggle file from Zenodo (record 7395559), verified by its MD5 checksum. Falls back to the Kaggle command-line
+tool. Then checks that there are 284,807 rows and 492 frauds.  
+
 **Why:** Anyone, including the GitHub Actions server, can get the exact same data without a
 Kaggle login. An earlier attempt used an OpenML copy, but it has no `Time` column, so it could
-not support the time-based split (D15).
+not support the time-based split (D15).  
+
 **Requirement:** R5.
 
 ## Stage 2 – Data validation: `src/validate.py` (Pandera)
@@ -53,10 +61,12 @@ not support the time-based split (D15).
 | Fraud rate | between 0.03% and 2% | 0.173% |
 
 The same checks (labels optional) run on **every production batch**. A batch that fails is
-**quarantined**: it is not scored and goes back to data engineering.
+**quarantined**: it is not scored and goes back to data engineering.  
+
 **Why:** R6. Bad data should stop the pipeline, not quietly produce bad predictions. The
 bounds are wide on purpose: they catch corrupted values (a unit or sign error) without
-rejecting genuine outliers (D5).
+rejecting genuine outliers (D5).  
+
 **Evidence:** `reports/validation/raw_validation.json`; scenario `scn_bad_quality` (20 missing
 values, 15 negative amounts, 15 impossible V10 values) → QUARANTINE; 10 unit tests in
 `tests/test_validate.py`, one per kind of defect.
@@ -73,19 +83,75 @@ values, 15 negative amounts, 15 impossible V10 values) → QUARANTINE; 10 unit t
 | prod_3 | 24,921 | 44 | 0.177% | 41.2–44.3 | production-like batch |
 | prod_4 | 24,921 | 21 | 0.084% | 44.3–48.0 | production-like batch |
 
+Data were split in time order by row share (50 percent training, 15 percent validation, 35 percent as four equal production batches) rather than by fixed clock windows, so that each production batch contains a comparable number of transactions
+
+## Test batches and drift scenarios
+
+### Where is the test set?
+
+`prod_1`–`prod_4` are four held-out, time-ordered test batches. They are not used to train the model, choose the winning model, or select its threshold.
+
+The champion model scores each batch first. We then use that batch’s fraud labels to measure performance, as if the labels had arrived later in a real fraud-detection workflow. This gives us four out-of-time tests instead of one test set.
+
+The results also show performance changing over time: `prod_4` reaches **0.634 PR-AUC** and raises a `PERFORMANCE_ALERT`.
+
+### Did we create the data ourselves?
+
+We used two types of batches:
+
+1. **Natural batches (`prod_1`–`prod_4`)**  
+   These are real later transactions from the dataset. We did not alter them. They show how monitoring behaves on naturally occurring changes. Most batches were OK; `prod_4` raised the performance alert.
+
+2. **Controlled drift scenarios (`simulate_scenarios`)**  
+   We copied a real batch and deliberately changed it to test the monitoring system. Scenarios include larger transaction amounts (`amount_shift`), changed fraud patterns (`concept_drift`), and corrupted data that should be quarantined. Each scenario produced its expected alert or quarantine result.
+
+We need both types: natural batches show how the system behaves on real data, while controlled scenarios confirm that it reacts when specific problems are introduced.
+
+For the report, call these **“production-like batches replayed in time order”** and **“controlled, labelled drift injections.”** The dataset covers only about two days, so this demonstrates short-term changes, not seasonal or long-term drift.  
+
 **Why:** R1 and brief section 10. The notebook shuffled the data, so its model trained on
 transactions from the "future". A time split copies reality: learn from the past, score what
 comes next (D3). The production batches are **never used for any choice**, so they give the
-honest test result.
+honest test result.  
+
 **Evidence:** `reports/ingestion_summary.json`; tests that the split keeps every row and is in
 time order.
 
 ## Stage 4 – Feature processing: `src/features.py`
-**What:** Adds `log_amount = log(1 + Amount)` and `hour` (hour of day from `Time`); drops raw
-`Time`. Model inputs: V1–V28, `log_amount`, `hour` (30 features). The same function is used for
-training, scoring and monitoring.
-**Why:** Raw `Time` counts seconds since the file started, which means nothing for a new batch
-(D4). One shared function prevents training/serving skew.
+## Features and scaling
+
+### Features used by the models
+
+The shared feature function:
+
+- Keeps `V1`–`V28`.
+- Creates `log_amount = log(1 + Amount)`.
+- Creates `hour` from `Time`, then drops raw `Time`.
+
+It is used for training, scoring, and monitoring, so the same feature definitions are applied throughout.
+
+### Why these changes?
+
+**`V1`–`V28`:** These are principal components created by the dataset owners from the original card features to protect customer confidentiality. They are combinations of the original features, not direct business measurements. PCA centres them around zero, but their spreads differ, so they are not necessarily all on the same scale.
+
+**`log_amount`:** Transaction amounts range from very small to very large values. The log transformation compresses the large amounts so they have less influence on the model.
+
+**`hour`:** Raw `Time` is the number of seconds since the dataset began, so its original values do not make sense for a new batch. We keep an hour-cycle feature and drop raw `Time`. This is relative to the dataset start, not necessarily the actual clock hour.
+
+### How scaling works
+
+Scaling is model-specific:
+
+- **Logistic Regression:** Its scikit-learn pipeline applies `StandardScaler` before the model. The scaler learns its statistics from the training data only and is saved with the model. Validation, production-like, and scenario batches use those same training statistics; the scaler is not refitted on new data.
+- **Random Forest and XGBoost:** These tree models do not need feature scaling. The XGBoost champion receives the features directly, without standardisation.
+
+### Drift monitoring
+
+Drift checks use the unscaled feature values. If every new batch were scaled using its own statistics, shifts in that batch could be hidden. Comparing each batch with the validation reference lets the monitoring checks detect changes.
+
+### Explainability limitation
+
+Because `V1`–`V28` are anonymised principal components, their business meaning is unknown. SHAP can show which components influenced a prediction, but it cannot tell us what real-world customer or transaction behaviour those components represent.
 
 ## Stage 5 – Training and tracking: `src/train.py` (MLflow)
 **What:** Trains three models on the training slice. Each is one MLflow run that records its
@@ -100,8 +166,10 @@ confusion matrix), the model file, the git commit and the data hash.
 
 The champion is chosen by **lowest validation business cost**, not by PR-AUC: the three PR-AUC
 values differ by about 0.01, which is within noise when validation holds only 99 frauds (D7).
-It is registered as `nordlys-fraud-detector` version 1 with the alias `champion`.
-**Requirement:** R7, R3; brief section 9 (baseline + at least two runs).
+It is registered as `nordlys-fraud-detector` version 1 with the alias `champion`.  
+
+**Requirement:** R7, R3; brief section 9 (baseline + at least two runs).  
+
 **Evidence:** `reports/experiment_comparison.json`, `reports/champion.json`,
 `reports/figures/pr_curves_validation.png`, `threshold_tradeoff_*.png`, `confusion_val_*.png`,
 MLflow UI.
@@ -109,12 +177,15 @@ MLflow UI.
 ## Stage 6 – Threshold selection: `src/threshold.py`
 **What:** Tries every threshold from 0.01 to 0.99. For each:
 `cost = (amount of fraud missed) + (€5 × number of alerts)`. Picks the cheapest threshold that
-still catches at least 70% of validation fraud.
+still catches at least 70% of validation fraud.  
+
 **Why:** R4. A missed fraud loses its full amount; a false alarm costs an analyst's time; 0.5 is
-arbitrary (D8, D9).
+arbitrary (D8, D9).  
+
 **Result (XGBoost):** threshold **0.16** → recall 0.879, precision 0.617, 141 alerts, cost €5,478
 (missed fraud €4,773 + reviews €705). At 0.5 the same model costs €5,947 (recall 0.838,
-precision 0.741, 112 alerts).
+precision 0.741, 112 alerts).  
+
 **Worth discussing:** the cost curve drops sharply at 0.16 because one large fraud is caught just
 below it. The threshold is therefore sensitive to single high-value frauds
 (`threshold_tradeoff_xgboost.png`).
@@ -123,16 +194,20 @@ below it. The threshold is therefore sensitive to single high-value frauds
 **What:** Keeps the champion model and re-chooses the threshold with the same rule at three
 review costs: €1, €2.50 and €5 per alert (`cost_sensitivity.review_costs` in `params.yaml`). For
 each it reports the threshold, recall, precision, alerts, cost, and the extra cost of simply keeping
-the deployed 0.16.
+the deployed 0.16.  
+
 **Why:** €5 is an assumption (D8). Bahnsen et al. (2013) use the same cost rule with €2.50 as their
-main value and test €1–€5, so this repeats their check on our data.
+main value and test €1–€5, so this repeats their check on our data.  
+
 **Result** (`reports/cost_sensitivity.md`, `reports/figures/cost_sensitivity.png`): the threshold
 stays at **0.16** at €1, €2.50 and €5 (recall 0.879, precision 0.617, 141 alerts). Only the total
 changes: €4,914, €5,125 and €5,478. Keeping 0.16 therefore costs nothing extra under any of the
-three assumptions.
+three assumptions.  
+
 **Worth discussing:** missed fraud (€4,773) is far larger than review cost (€141–€705), so within
 the range tested by Bahnsen et al. the alert cost is too small to move the threshold. The decision
-is robust to the €5 assumption; only the reported cost figure depends on it.
+is robust to the €5 assumption; only the reported cost figure depends on it.  
+
 **Limitation:** the champion model is not re-selected at each cost; only the threshold is.
 
 ## Stage 7 – Imbalance handling: `src/imbalance.py`
@@ -148,13 +223,16 @@ run in the experiment `imbalance-handling`.
 | Random undersampling to 1:10 | 2,959 | 0.825 ± 0.010 | 0.852 | 0.532 | 5,724 ± 146 |
 | SMOTE to 1:10 | 156,347 | 0.817 ± 0.002 | 0.835 | 0.715 | 5,395 |
 
-(Recall, precision and cost at each strategy's own cost-based threshold.)
+(Recall, precision and cost at each strategy's own cost-based threshold.)  
+
 **Result:** mild class weighting has the best PR-AUC and the highest recall among the low-cost
 options. SMOTE is about 1% cheaper only because it catches fewer frauds. Undersampling trains on
 2,959 rows and is the least stable. At the default 0.5 cut-off, undersampling gives recall 0.88
 but precision 0.42: resampling mostly **moves the decision boundary**, which the cost-based
-threshold already does explicitly (D10).
-**Why:** R3; the lecturer said any balancing method must be reported and justified.
+threshold already does explicitly (D10).  
+
+**Why:** R3; the lecturer said any balancing method must be reported and justified.  
+
 **Evidence:** `reports/imbalance_comparison.json` / `.csv`, `reports/figures/imbalance_comparison.png`.
 
 ## Stage 8 – Baseline replica: `src/baseline_replica.py`
@@ -166,16 +244,21 @@ threshold already does explicitly (D10).
 | B. Same model, scored from probabilities | 0.910 | 0.753 | 0.706 |
 | C. Our time split and features | 0.970 | 0.817 | 0.848 |
 
-Setup A reproduces the notebook's published 0.8529 exactly, which shows the replica is faithful.
-**Why:** It gives the "weaknesses of the original workflow" section numbers instead of opinions (D2).
+Setup A reproduces the notebook's published 0.8529 exactly, which shows the replica is faithful.  
+
+**Why:** It gives the "weaknesses of the original workflow" section numbers instead of opinions (D2).  
+
 **Evidence:** `reports/baseline_replica.json`; MLflow experiment `baseline-notebook-replica`.
 
 ## Stage 9 – Explainability: `src/explain.py` (SHAP)
 **What:** SHAP values for all 99 validation frauds plus 2,000 legitimate transactions. Top 10
 features: V14, V4, V12, V22, hour, V10, V8, log_amount, V11, V21. Also a "why was this flagged"
-chart for the highest-scoring transaction.
-**Why:** Audit support: a fraud team must be able to explain why a payment was stopped.
-Limitation: V1–V28 are anonymised, so SHAP shows *which* inputs mattered, not a business reason.
+chart for the highest-scoring transaction.  
+
+**Why:** Audit support: a fraud team must be able to explain why a payment was stopped.  
+
+Limitation: V1–V28 are anonymised, so SHAP shows *which* inputs mattered, not a business reason.  
+
 **Evidence:** `reports/figures/shap_summary.png`, `shap_local_top_alert.png`, `reports/explainability.json`.
 
 ## Stage 10 – Scenario simulation: `src/simulate_batches.py`
@@ -226,17 +309,23 @@ excluded from drift monitoring.
 How to read it:
 - **prod_4** is a real alarm on natural data: night hours, only 21 frauds, and a wide
   confidence interval (0.46–0.79). This is the "short-term variation" risk the brief asks about.
+  
 - **Concept drift is invisible to drift statistics** (10% drifted, the same as normal) but
   obvious from labels (recall 0). This is why performance monitoring is needed alongside drift.
+
+  
 - **The Amount ×3 scenario nearly triples cost per 1,000 transactions** although only a warning
   fires: business-cost monitoring catches what the drift share misses.
+
+  
 - Fraud rate in natural batches is 0.36–0.76× the reference, yet performance stays acceptable,
   so fraud rate is reported but does not trigger anything on its own.
 
-**Requirement:** R1, R2, R6, R8; brief sections 9.7 and 12.
+**Requirement:** R1, R2, R6, R8; brief sections 9.7 and 12.  
+
 **Evidence:** `reports/monitoring/trigger_log.md` (main table), `monitoring_summary.json`,
 `trigger_decisions.json`, `drift_calibration.json`, `drift_tables/*.csv`,
-`evidently/scn_covariate_shift.html`, `reports/figures/monitoring_*.png`.
+`evidently/scn_covariate_shift.html`, `reports/figures/monitoring_*.png`.  
 
 ## Stage 12 – Retraining trigger: `src/trigger.py`
 
@@ -252,7 +341,8 @@ How to read it:
 | Label guard | performance rules need ≥ 10 labelled frauds | – | no decisions from a handful of labels |
 
 Severity order: QUARANTINE > RETRAIN > PERFORMANCE_ALERT > DRIFT_WARNING > OK.
-RETRAIN and PERFORMANCE_ALERT start a challenger; nothing is replaced automatically (D14).
+RETRAIN and PERFORMANCE_ALERT start a challenger; nothing is replaced automatically (D14).  
+
 **Evidence:** 10 unit tests in `tests/test_trigger.py`, including "too few labelled frauds" and
 "labels pending".
 
@@ -274,7 +364,8 @@ RETRAIN and PERFORMANCE_ALERT start a challenger; nothing is replaced automatica
 **How to read this:** the trigger starts a **review**, not an automatic swap. Two of three alarms
 did not justify a new model: prod_4 was short-term variation with few labels, and the covariate
 shift did not actually hurt XGBoost (drift is not the same as degradation). Only real concept
-drift produced a better model.
+drift produced a better model.  
+
 **Evidence:** `reports/retraining/retraining_summary.json`; MLflow registry versions; tests in
 `tests/test_retrain.py`.
 
@@ -282,14 +373,16 @@ drift produced a better model.
 **What:** A person runs `python -m src.promote --approve`. The `champion` alias moves to the
 challenger, the old model becomes `previous-champion`, and the decision is logged with user,
 time and reason (`reports/retraining/promotion_log.json`). `--rollback` undoes it. Scoring picks
-up the new model from the registry with no code change.
+up the new model from the registry with no code change.  
+
 **Why:** Human-in-the-loop governance for a financial decision system; rollback is a standard
 production-readiness test (D14).
 
 ## Stage 15 – Run manifest: `src/manifest.py`
 **What:** The last stage writes `reports/run_manifest.json`: data SHA-256 (matches the Kaggle file),
 `params.yaml` hash, `dvc.lock` hash, git commit, Python version, platform, and the installed vs
-pinned version of every package (all match).
+pinned version of every package (all match).  
+
 **Why:** R5. Proof of exactly what produced the evidence.
 
 ## Reproducibility and automation layer
@@ -304,6 +397,6 @@ pinned version of every package (all match).
   self-test and the trigger table on the run page.
 - **Model card** (`docs/MODEL_CARD.md`): intended use, out-of-scope use, data, performance,
   limitations, monitoring.
-- **Tests:** 62 automated tests (validation, ingestion, metrics, threshold, imbalance, training,
+- **Tests:** 64 automated tests (validation, ingestion, metrics, threshold, cost sensitivity, imbalance training,
   inference, drift, trigger, retraining, manifest, status report, evidence consistency).
 - A clean rerun on GitHub's servers reproduced every number in `reports/` (only training times differed).
