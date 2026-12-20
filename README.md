@@ -109,6 +109,7 @@ python -m src.inference --input new_transactions.csv --output scored.csv
 | ingest | `python -m src.ingest` | `data/processed/{train,valid}.parquet`, `data/batches/prod_1..4.parquet` |
 | imbalance | `python -m src.imbalance` | `reports/imbalance_comparison.json`, figure, MLflow experiment `imbalance-handling` |
 | train | `python -m src.train` | MLflow runs, registered `nordlys-fraud-detector` v1 `@champion`, `models/` |
+| cost_sensitivity | `python -m src.cost_sensitivity` | `reports/cost_sensitivity.{json,md}`, `reports/figures/cost_sensitivity.png` (threshold re-chosen at €1 / €2.50 / €5 per alert) |
 | baseline_replica | `python -m src.baseline_replica` | `reports/baseline_replica.json` |
 | explain | `python -m src.explain` | SHAP figures, `reports/explainability.json` |
 | simulate_scenarios | `python -m src.simulate_batches` | `data/scenarios/scn_*.parquet` |

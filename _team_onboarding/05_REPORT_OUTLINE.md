@@ -38,6 +38,7 @@ duties. **Juns checks every number against `reports/` before submission.**
 | Fig. 7 | Target and cost drift per batch | `reports/figures/monitoring_target_and_cost.png` | 8 | recommended |
 | Fig. 8 | MLflow Model Registry with aliases (screenshot) | take from MLflow UI | 6 | essential |
 | Fig. 9 | GitHub Actions: green CI run or scheduled-monitoring summary (screenshot) | GitHub | 9 | recommended |
+| Fig. 4b | Threshold and cost at €1 / €2.50 / €5 per alert | `reports/figures/cost_sensitivity.png` (or the table in `reports/cost_sensitivity.md`) | 7 | recommended |
 | Fig. 10 | SHAP summary | `reports/figures/shap_summary.png` | 6 or appendix | optional |
 | Table 1 | Requirement → stage → tool → evidence | build from README §1 | 4 or 5 | essential |
 | Table 2 | MLOps principles (Kreuzberger et al.) → our implementation | 5.5 below | 5 | essential |
@@ -137,7 +138,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
   | Principle (Kreuzberger et al., 2023) | Our implementation |
   |---|---|
   | P1 CI/CD automation | GitHub Actions: tests on 2 Python versions, full rerun, Docker build on every push |
-  | P2 Workflow orchestration | DVC pipeline (`dvc.yaml`, 10 stages) |
+  | P2 Workflow orchestration | DVC pipeline (`dvc.yaml`, 11 stages) |
   | P3 Reproducibility | fixed seeds, pinned packages, run manifest; clean rerun gave identical results |
   | P4 Versioning | Git (code), `dvc.lock` (data/output hashes), MLflow Model Registry (models) |
   | P5 Collaboration | shared GitHub repository, documented stages |
@@ -182,10 +183,11 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 - Automated tests: 62 pytest tests covering validation, split, metrics, threshold, imbalance, training reproducibility, inference, drift, trigger, retraining, manifest and evidence consistency; run on Python 3.11 and 3.13 on every push.
 - Metrics suitable for imbalance: PR-AUC, recall, precision, F1, FPR, FNR, confusion matrix, cost; why PR-AUC over ROC-AUC.
 - **Threshold analysis, Figure 4 (D8, D9):** cost model, recall floor, 0.16 vs 0.5 (recall 0.879 vs 0.838; cost €5,478 vs €5,947); sensitivity to a single high-value fraud.
+- **Cost-assumption check, Figure 4b (D8):** the cost rule follows Bahnsen et al. (2013); €5 is the upper end of the €1–€5 range they tested. Report the threshold and total cost at €1, €2.50 and €5 from `reports/cost_sensitivity.md`, and whether keeping 0.16 would be costly under the other values.
 - Validation slice used for both selection and threshold: stated limitation (D17).
 
 **Evidence:** `tests/`, `reports/validation/raw_validation.json`, `reports/thresholds/threshold_table_xgboost.csv`, Figure 4.
-**Cite:** Breck et al. (2017) [E7, E8]; Saito and Rehmsmeier (2015) [E9]; Le Borgne et al. (2022) [E10]; Elkan (2001) [E13].
+**Cite:** Breck et al. (2017) [E7, E8]; Saito and Rehmsmeier (2015) [E9]; Le Borgne et al. (2022) [E10]; Elkan (2001) [E13]; Bahnsen et al. (2013) [E26] – same cost matrix, €2.50 main value, €1–€5 tested.
 
 **Example sentences**
 > Following Breck et al. (2017), expectations about the data were encoded as a schema that is checked automatically, both on the raw file and on every incoming batch.

@@ -8,13 +8,15 @@ Breck et al. (2017), Dal Pozzolo et al. (2015), Gama et al. (2014) and Mitchell 
 are in the `Paper` folder outside the repository (not committed, for copyright reasons).
 
 Tiers: **Core** = cite (each supports a key argument) · **Method/tool** = cite where that method
-or tool is named. 19 references in total; the report does not need all of them.
+or tool is named. 20 references in total; the report does not need all of them.
 
 ---
 
 ## 6.1 Reference list (APA 7)
 
 **Core**
+
+Bahnsen, A. C., Stojanovic, A., Aouada, D., & Ottersten, B. (2013). Cost sensitive credit card fraud detection using Bayes minimum risk. In *2013 12th International Conference on Machine Learning and Applications* (pp. 333–338). IEEE. https://doi.org/10.1109/ICMLA.2013.68
 
 Breck, E., Cai, S., Nielsen, E., Salib, M., & Sculley, D. (2017). The ML test score: A rubric for ML production readiness and technical debt reduction. In *2017 IEEE International Conference on Big Data (Big Data)* (pp. 1123–1132). IEEE. https://doi.org/10.1109/BigData.2017.8258038
 
@@ -93,6 +95,7 @@ Each row: the claim the report can make, where exactly the source supports it, a
 | E23 | The original notebook used a shuffled split and computed ROC-AUC from hard predictions (0.8529 for Random Forest) | Preda (2021), Version 34: In[25] (`train_test_split` with `shuffle=True`), In[28] (`clf.predict`), Out[31] (`0.8528641975628091`) | `roc_auc_score(valid_df[target].values, preds)` → `0.8528641975628091` | 3 | Full (notebook) |
 | E24 | Deployment problems appear at every stage of the ML workflow, not only in modelling; monitoring evolving inputs and performance is still an open problem; data validation belongs inside the pipeline; data needs its own version control (e.g. DVC) | Paleyes et al. (2022): §1 "Introduction"; §5.3 "Test-based verification"; §6.2 "Monitoring"; §6.3 "Updating"; §8.2 "Holistic approaches"; Table 1 lists every issue by workflow stage | "practitioners face challenges at each stage of the machine learning deployment workflow" (§1); "Monitoring of evolving input data, prediction bias and overall performance of ML models is an open problem" (§6.2) | 1, 3, 8 | Full (open arXiv v3, the accepted version; its page numbers differ from the journal, so cite by section) |
 | E25 | Practitioners keep a human in the loop for promotion, live with delayed labels, suffer alert fatigue from false alarms, and keep fallback model versions to revert to – the same choices as our gated promotion, minimum-label rule, tiered alerts and `previous-champion` alias | Shankar et al. (2024): §4.1.3 (delayed labels); §4.3 "Evaluation and deployment" (manual promotion); §4.4.1 (alert fatigue); §4.4.2 (fallback models) | "MLEs personally reviewed validation metrics and manually supervised the promotion from one stage to the next" (§4.3); "ground-truth labels for live predictions often arrived after a delay" (§4.1.3); "An excess of false-positive alerts led to fatigue and silencing of alerts" (§4.4.1) | 8, 9 | Full (open arXiv 2403.16795, the version published in PACM HCI; cite by section) |
+| E26 | Credit card fraud cost model: a missed fraud costs the transaction amount and every alert (true or false) costs a fixed administrative cost for analysing it and contacting the cardholder; main value €2.50, sensitivity tested from €1 to €5 | Bahnsen et al. (2013): §II (cost matrix, Table III); §V (Ca = €2.50); §V.E and Table VI (Ca from €1 to €5) | "the administrative cost Ca related to analysing the transaction and contacting the card holder" (§II); "assuming the Ca parameter is equal to 2.50 Euros" (§V) | 6, 7 | Full (authors' accepted copy on ORBilu, University of Luxembourg; its data are proprietary, so only the cost design is borrowed) |
 
 ## 6.3 Items to check before submission
 

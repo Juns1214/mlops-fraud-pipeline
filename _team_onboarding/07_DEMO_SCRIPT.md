@@ -60,7 +60,7 @@ about 10 minutes.
 dvc dag
 dvc repro
 ```
-> "Here is the pipeline as DVC sees it: ten stages, each with defined inputs and outputs. If I run `dvc repro` now, DVC checks the hashes and reports that nothing has changed, so nothing reruns. If someone changes a setting in `params.yaml`, only the affected stages rerun. Every setting – split sizes, the review cost, the drift thresholds – lives in that one file."
+> "Here is the pipeline as DVC sees it: eleven stages, each with defined inputs and outputs. If I run `dvc repro` now, DVC checks the hashes and reports that nothing has changed, so nothing reruns. If someone changes a setting in `params.yaml`, only the affected stages rerun. Every setting – split sizes, the review cost, the drift thresholds – lives in that one file."
 
 **Hand-over:**
 > "[Speaker 2] will now show how we check the data and choose the model."

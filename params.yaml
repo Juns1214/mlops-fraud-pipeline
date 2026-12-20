@@ -59,6 +59,11 @@ threshold:
   grid_step: 0.01
   min_recall: 0.70               # threshold must also keep validation recall >= this
 
+cost_sensitivity:
+  # Review costs to test (EUR). Bahnsen et al. (2013) use 2.50 as their main value
+  # and test 1.00-5.00; 5.0 is the value used to choose the deployed threshold.
+  review_costs: [1.0, 2.5, 5.0]
+
 monitoring:
   psi_bins: 10
   psi_drift: 0.20                # PSI > 0.20 => feature counted as drifted (rule of thumb)

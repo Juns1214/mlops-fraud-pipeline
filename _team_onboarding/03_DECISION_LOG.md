@@ -47,6 +47,8 @@ and an explained trade-off scores better than a choice with no reason given.
 ### D8 ★ Cost model
 - **Chosen:** a missed fraud costs its transaction amount; every alert (true or false) costs €5 of analyst review.
 - **Why:** Uses the information the dataset itself suggests (the Kaggle description says `Amount` "can be used for example-dependant cost-sensitive learning"). €5 is an assumption, stated openly; the same rule is used for the champion and every challenger.
+- **Support:** the same cost matrix (missed fraud = transaction amount, every alert = fixed administrative cost) is used by Bahnsen et al. (2013), who take €2.50 as their main value and test €1–€5. Our €5 is the upper, more conservative end of that range.
+- **Checked:** the `cost_sensitivity` stage re-chooses the threshold at €1, €2.50 and €5 and shows how much it would cost to keep 0.16 under each assumption (`reports/cost_sensitivity.md`).
 
 ### D9 ★ Threshold rule: minimum cost with recall ≥ 70%
 - **Why:** Pure cost minimisation could, in principle, accept missing many small frauds. The recall floor keeps detection meaningful. Result: 0.16 instead of 0.5.

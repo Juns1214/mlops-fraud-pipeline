@@ -53,6 +53,28 @@ stages:
       - reports/figures/pr_curves_validation.png:
           cache: false
 
+  cost_sensitivity:
+    cmd: python -m src.cost_sensitivity
+    deps:
+      - data/processed/valid.parquet
+      - models
+      - src/cost_sensitivity.py
+      - src/threshold.py
+      - src/metrics.py
+      - src/features.py
+    params:
+      - features
+      - threshold
+      - cost_sensitivity
+    outs:
+      - reports/cost_sensitivity.md:
+          cache: false
+      - reports/figures/cost_sensitivity.png:
+          cache: false
+    metrics:
+      - reports/cost_sensitivity.json:
+          cache: false
+
   imbalance:
     cmd: python -m src.imbalance
     deps:

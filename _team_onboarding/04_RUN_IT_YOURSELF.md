@@ -33,7 +33,7 @@ pip install -r requirements.txt
 ```powershell
 python -m pytest
 ```
-✅ Expected: `62 passed`. These tests use small made-up data, so they work before the real data is downloaded.
+✅ Expected: `64 passed`. These tests use small made-up data, so they work before the real data is downloaded.
 
 ## Step 4 – Download the data (1–2 minutes)
 ```powershell

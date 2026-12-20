@@ -119,6 +119,18 @@ precision 0.741, 112 alerts).
 below it. The threshold is therefore sensitive to single high-value frauds
 (`threshold_tradeoff_xgboost.png`).
 
+## Stage 6b – Cost sensitivity: `src/cost_sensitivity.py`
+**What:** Keeps the champion model and re-chooses the threshold with the same rule at three
+review costs: €1, €2.50 and €5 per alert (`cost_sensitivity.review_costs` in `params.yaml`). For
+each it reports the threshold, recall, precision, alerts, cost, and the extra cost of simply keeping
+the deployed 0.16.
+**Why:** €5 is an assumption (D8). Bahnsen et al. (2013) use the same cost rule with €2.50 as their
+main value and test €1–€5, so this repeats their check on our data.
+**Result:** see `reports/cost_sensitivity.md` and `reports/figures/cost_sensitivity.png`.
+**Worth discussing:** if the threshold barely moves, the €5 choice is not critical; if it moves,
+the report should say the deployed threshold depends on the organisation's real review cost.
+**Limitation:** the champion model is not re-selected at each cost; only the threshold is.
+
 ## Stage 7 – Imbalance handling: `src/imbalance.py`
 **What:** Compares five ways of handling 0.19% fraud on XGBoost, each with 3 random seeds, all
 on the same time split. Resampling touches the training slice only. Each strategy is an MLflow
