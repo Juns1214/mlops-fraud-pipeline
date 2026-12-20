@@ -24,7 +24,7 @@
 | 5 | [`05_REPORT_OUTLINE.md`](05_REPORT_OUTLINE.md) | Section-by-section report plan: word budget, points to make, evidence, figures/tables, example sentences, which references to cite, and who writes what |
 | 6 | [`06_REFERENCES_AND_EVIDENCE.md`](06_REFERENCES_AND_EVIDENCE.md) | APA 7 reference list and an evidence table showing exactly where each cited claim appears in its source |
 | 7 | [`07_DEMO_SCRIPT.md`](07_DEMO_SCRIPT.md) | 8–10 minute presentation plan |
-| 8 | [`08_REFLECTION_TEMPLATE.md`](08_REFLECTION_TEMPLATE.md) | Structure for each member's 500–800 word reflection |
+| 8 | [`08a_REFLECTION_PIPELINE_LEAD.md`](08a_REFLECTION_PIPELINE_LEAD.md), [`08b_REFLECTION_DATA_VALIDATION.md`](08b_REFLECTION_DATA_VALIDATION.md), [`08c_REFLECTION_MONITORING_GOVERNANCE.md`](08c_REFLECTION_MONITORING_GOVERNANCE.md) | One reflection template per role, with hands-on tasks for each writer to do before writing |
 | 9 | [`09_GLOSSARY.md`](09_GLOSSARY.md) | Plain-English meaning of every technical term used in the project |
 
 ## Ground rules for the report

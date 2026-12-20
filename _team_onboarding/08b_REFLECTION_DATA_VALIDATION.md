@@ -1,0 +1,49 @@
+# 8b. Individual reflection – Data and validation (Writer A) (500–800 words)
+
+**Role:** data side of the pipeline – data validation, time-based split, baseline replica,
+reproducing the pipeline on a second machine; report sections 1–5 and the AI declaration;
+demo part 2 (3:15–6:15).
+
+Write in the first person, in your own words. Delete the italic prompts before submitting.
+Every claim must be true: only describe what you actually did.
+
+## Before you write: hands-on tasks (≈ 1–1.5 hours)
+Do these on your own laptop so you have real experience to write about. Keep notes and
+screenshots as you go.
+
+1. **Run the project yourself** with `04_RUN_IT_YOURSELF.md`: `python -m pytest -q`
+   (expect 64 passed), then `dvc repro`. Note anything that went wrong and how you fixed it.
+2. **Check the data-quality evidence:** open `reports/validation/raw_validation.json` and
+   `reports/ingestion_summary.json`, and confirm the numbers in report Table 1 match.
+3. **See a bad batch get stopped:**
+   `python -m src.inference --input data/scenarios/scn_bad_quality.parquet --output bad_scored.csv`
+   and read why it is quarantined. Delete `bad_scored.csv` afterwards.
+4. **Check the notebook's weakness:** compare the notebook's printed ROC-AUC (0.8529) with
+   `reports/baseline_replica.json` (A 0.853 → B 0.910 → C 0.970).
+5. **Compare runs in MLflow:** `mlflow ui --backend-store-uri sqlite:///mlflow.db`, open
+   http://127.0.0.1:5000 and compare the three model runs.
+
+**Name / student ID:** _
+**Role in the group:** Data and validation; report sections 1–5
+
+## 1. My contribution (≈ 200 words)
+*What you did, with evidence: the report sections you wrote (1–5, AI declaration), the tables
+you built (Tables 1–4), checking the validation and split numbers, reproducing the pipeline on
+your own laptop, the design discussions you took part in (e.g. time-based split, validation
+rules), and your demo part (bad-batch quarantine, MLflow comparison, registry).*
+
+## 2. What I learned about MLOps (≈ 250 words)
+*Two or three ideas, explained through what you saw in tasks 1–5, for example:*
+- *why a shuffled split overstated nothing yet still misled: the notebook's 0.853 came from
+  scoring 0/1 labels, and a time split is the realistic test;*
+- *why data validation must run before both training and scoring, and what quarantine means;*
+- *what it took to rerun someone else's pipeline on a second machine, and what made it possible.*
+
+## 3. Challenges and how they were handled (≈ 200 words)
+*Real difficulties, for example: setting up the environment, understanding DVC and MLflow,
+anonymised PCA features that cannot be explained in business terms, keeping report numbers
+consistent with `reports/`.*
+
+## 4. What I would do differently (≈ 100 words)
+*For example: stricter validation rules learned from production data, a longer dataset, earlier
+involvement in the code.*
