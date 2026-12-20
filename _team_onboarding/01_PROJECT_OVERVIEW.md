@@ -64,8 +64,8 @@ Diagrams: `docs/figures/workflow_before.png` and `docs/figures/workflow_after.pn
 | Member | Role |
 |---|---|
 | Chong Jun Wei (Juns) | Code, pipeline, repository, screenshots, numerical checks of the report |
-| Report writer A | Report sections 1–5 + AI declaration compilation + reference list formatting |
-| Report writer B | Report sections 6–10 + figure/table numbering |
+| Report writer A | Report sections 1–5 |
+| Report writer B | Report sections 6–10 |
 | Everyone | Demo (see file 7), own reflection, own AI-use entries |
 
 The split is explained in file 5, section 5.0.
