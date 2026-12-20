@@ -63,9 +63,9 @@ It also used a shuffled data split. We use a time-ordered split so the model is 
 
 | Member | Role |
 |---|---|
-| Chong Jun Wei (Juns) | Code, pipeline, repository, screenshots, numerical checks of the report |
-| Report writer A | Report sections 1–5 |
-| Report writer B | Report sections 6–10 |
+| Chong Jun Wei (Juns) | Repository, DVC, MLflow tracking and registry, training and cost-based threshold, CI/CD, Docker, integrating and pushing; report sections 4, 5, 9 |
+| Writer A | Data side: validation, time split, features, imbalance comparison, baseline replica, SHAP; report sections 1, 2, 3, 6 and the AI declaration |
+| Writer B | Monitoring side: drift scenarios, drift monitoring, trigger, challenger gate, promotion/rollback, scheduled monitoring; report sections 7, 8, 10 |
 | Everyone | Demo (see file 7), own reflection, own AI-use entries |
 
 The split is explained in file 5, section 5.0.

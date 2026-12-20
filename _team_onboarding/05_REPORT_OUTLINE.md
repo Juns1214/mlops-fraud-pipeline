@@ -13,17 +13,17 @@ piece of evidence matters rather than only listing numbers.
 
 ---
 
-## 5.0 Split between the two writers
+## 5.0 Split between the three members
 
-| Writer | Sections | Words | Also responsible for |
-|---|---|---:|---|
-| **A** | 1 Introduction · 2 Dataset · 3 Original workflow · 4 Requirements · 5 Reorganised workflow | ~2,250 | Compiling the AI declaration; formatting the reference list; Figures 1–2 |
-| **B** | 6 Model development · 7 Testing and validation · 8 Monitoring and retraining · 9 Reproducibility · 10 Conclusion | ~2,550 | Numbering figures and tables; screenshots (with Juns) |
+| Member | Pipeline area | Report sections | Words | Also responsible for |
+|---|---|---|---:|---|
+| **Juns** | Repository, DVC pipeline, `params.yaml`, model training with MLflow tracking and the Model Registry, cost-based threshold and cost sensitivity, CI/CD (GitHub Actions), Docker, run manifest; integrating and pushing everyone's work | 4 Requirements · 5 Reorganised workflow · 9 Reproducibility | ~1,450 | Screenshots; checking every number against `reports/` before submission |
+| **Writer A** | Data side: data download, Pandera validation, time-based split, features, imbalance comparison, baseline replica of the notebook, SHAP explainability | 1 Introduction · 2 Dataset · 3 Original workflow · 6 Model development | ~1,850 | Compiling the AI declaration; formatting the reference list |
+| **Writer B** | Monitoring side: drift scenarios, drift monitoring (PSI/KS, Evidently), retraining trigger, challenger gate, promotion and rollback, scheduled monitoring workflow | 7 Testing and validation · 8 Monitoring and retraining · 10 Conclusion | ~1,800 | Numbering figures and tables in order |
 
-Why this split: A covers the "why" and the architecture (rubric: workflow reorganisation 20%,
-tools 20%); B covers the "how" and the evidence (testing/monitoring 20%, implementation 15%,
-reproducibility 15%). Section 8 is the longest and most technical, so B has slightly fewer other
-duties. **Juns checks every number against `reports/` before submission.**
+Why this split: everyone writes about the part of the pipeline closest to their own work, plus
+one or two framing sections, so each member contributes to both the pipeline and the report.
+Section 8 is the longest and most technical, so Writer B has the fewest other duties.
 
 ## 5.0b Suggested figures and tables (keep numbering consistent)
 
@@ -119,7 +119,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 
 ---
 
-## 4 New requirements and constraints (Writer A, ~350 words)
+## 4 New requirements and constraints (Juns, ~350 words)
 **Points**
 - The eight requirements (R1–R8) and why the notebook cannot meet each one.
 - **Table 3**: requirement → pipeline stage → tool → evidence file (start from README §1 and add the evidence column).
@@ -132,7 +132,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 
 ---
 
-## 5 Reorganised MLOps workflow (Writer A, ~700 words)
+## 5 Reorganised MLOps workflow (Juns, ~700 words)
 **Points**
 - **Figure 2** and a walk through the stages (file 2 order). Emphasise the two paths: training (validate → ingest → train → threshold → register) and production (batch → validate → score → monitor → trigger → challenger → gate → human approval).
 - **Table 4 – principles of Kreuzberger et al. (2023) mapped to our implementation:**
@@ -161,7 +161,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 
 ---
 
-## 6 Model development and experiment tracking (Writer B, ~650 words)
+## 6 Model development and experiment tracking (Writer A, ~650 words)
 **Points**
 - Three models (D6), all hyperparameters fixed in `params.yaml`; no AutoML.
 - **Table 5** and **Figure 3**. Champion chosen by cost, not PR-AUC (D7), and why: PR-AUC differences of about 0.01 with 99 frauds are within noise.
@@ -234,7 +234,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 
 ---
 
-## 9 Reproducibility and deployment readiness (Writer B, ~400 words)
+## 9 Reproducibility and deployment readiness (Juns, ~400 words)
 **Points**
 - How another person reruns it (README quick start; file 4 of this folder).
 - Evidence that it works elsewhere: GitHub Actions rebuilt everything from scratch on another machine and reproduced every number (only training times differed); **Figure 9**.

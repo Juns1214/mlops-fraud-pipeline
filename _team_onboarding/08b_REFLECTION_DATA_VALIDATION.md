@@ -1,52 +1,34 @@
-# 8b. Individual reflection – Data and validation (Writer A) (500–800 words)
+# 8b. Individual reflection – Writer A: data, validation and baseline (500–800 words)
 
-**Role:** data-side review and reproduction – took part in the design discussions on data
-validation and the time-based split, reproduced the pipeline on a second machine, verified the
-data-quality, split and baseline-replica results, wrote report sections 1–5 and compiled the AI
-declaration; demo part 2 (3:15–6:15).
+**Pipeline area:** data download, Pandera validation, time-based split, feature processing,
+imbalance comparison, baseline replica of the original notebook, SHAP explainability.
+**Report:** sections 1, 2, 3 and 6, and compiling the AI declaration. **Demo:** part 2 (3:15–6:15).
 
-Write in the first person, in your own words. Delete the italic prompts before submitting.
-Every claim must be true: only describe what you actually did.
-
-## Before you write: hands-on tasks (≈ 1–1.5 hours)
-Do these on your own laptop so you have real experience to write about. Keep notes and
-screenshots as you go.
-
-1. **Run the project yourself** with `04_RUN_IT_YOURSELF.md`: `python -m pytest -q`
-   (expect 64 passed), then `dvc repro`. Note anything that went wrong and how you fixed it.
-2. **Check the data-quality evidence:** open `reports/validation/raw_validation.json` and
-   `reports/ingestion_summary.json`, and confirm the numbers in report Table 1 match.
-3. **See a bad batch get stopped:**
-   `python -m src.inference --input data/scenarios/scn_bad_quality.parquet --output bad_scored.csv`
-   and read why it is quarantined. Delete `bad_scored.csv` afterwards.
-4. **Check the notebook's weakness:** compare the notebook's printed ROC-AUC (0.8529) with
-   `reports/baseline_replica.json` (A 0.853 → B 0.910 → C 0.970).
-5. **Compare runs in MLflow:** `mlflow ui --backend-store-uri sqlite:///mlflow.db`, open
-   http://127.0.0.1:5000 and compare the three model runs.
+Write in the first person, in your own words, and describe only what you actually did.
+Delete the italic prompts before submitting. The rubric rewards **specific contribution
+evidence** and **genuine learning**: name files, figures, report sections and decisions.
 
 **Name / student ID:** _
-**Role in the group:** Data-side review and reproduction; report sections 1–5
+**Role in the group:** Data, validation and baseline
 
 ## 1. My contribution (≈ 200 words)
-*What you did, with evidence: the report sections you wrote (1–5, AI declaration), the tables
-you built (Tables 1–4), reproducing the pipeline on your own laptop and checking the validation,
-split and replica numbers against `reports/`, your input in the design discussions (e.g. which
-validation rules matter), and your demo part (bad-batch quarantine, MLflow comparison, registry).*
+*What you did and where the evidence is: validation rules and quarantine
+(`reports/validation/raw_validation.json`), the time split (Table 1), the baseline replica
+(Table 2), the imbalance comparison (Table 6, Figure 4), SHAP; report sections 1, 2, 3 and 6;
+the AI declaration; demo part 2 (bad-batch quarantine, MLflow comparison, registry).*
 
 ## 2. What I learned about MLOps (≈ 250 words)
-*Two or three ideas, explained through what you saw in tasks 1–5, for example:*
-- *what it took to rerun the pipeline on a second machine, and which parts made it possible
-  (pinned packages, DVC, the data checksum) – the reproducibility principle in practice;*
-- *why data validation must run before both training and scoring, as you saw when the bad batch
-  was quarantined instead of scored;*
-- *what you learned from turning pipeline outputs into report evidence, e.g. why Tables 5 and 6
-  differ (one seed vs three) and why consistency between code and report matters.*
+*Two or three ideas from your area, for example:*
+- *auditing the notebook: its 0.853 ROC-AUC was computed from 0/1 labels (0.910 from probabilities),
+  and a time split is the realistic test (0.970, PR-AUC 0.817);*
+- *why validation must run before both training and scoring, and why a bad batch is quarantined;*
+- *why resampling mostly moves the decision boundary, and why mild class weighting was kept.*
 
 ## 3. Challenges and how they were handled (≈ 200 words)
-*Real difficulties, for example: setting up the environment, understanding DVC and MLflow,
-anonymised PCA features that cannot be explained in business terms, keeping report numbers
-consistent with `reports/`.*
+*For example: anonymised PCA features that cannot be explained in business terms, choosing
+validation bounds that catch corruption without rejecting real outliers, noisy comparisons
+with only 99 validation frauds.*
 
 ## 4. What I would do differently (≈ 100 words)
-*For example: stricter validation rules learned from production data, a longer dataset, earlier
-involvement in the code.*
+*For example: a longer dataset such as the Fraud Detection Handbook simulation, a separate
+calibration slice, stricter validation rules learned from production data.*
