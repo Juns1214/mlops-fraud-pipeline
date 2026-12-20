@@ -11,6 +11,7 @@ and an explained trade-off scores better than a choice with no reason given.
 
 ### D1 ★ Which notebook is the "original workflow"
 - **Options:** Janio Bachmann (most voted, ~15k votes); **Gabriel Preda "Credit Card Fraud Detection Predictive Models"** (2nd most voted, ~4.6k votes, Gold medal); joparga3 (LR only); the DataCamp Colab notes linked in the brief.
+- Direct link: https://www.kaggle.com/code/gpreda/credit-card-fraud-detection-predictive-models  
 - **Chosen:** Preda (Version 34, 1 April 2021).
 - **Why:** One clean linear flow that maps easily onto pipeline stages; uses tree models that suit a laptop CPU; its weaknesses match the brief's requirements one to one (random split, ROC-AUC only, raw `Time`, fixed 0.5, no tracking or monitoring). Janio Bachmann was already used by a public sample repository; the Colab notes run on small sample CSVs with outdated library calls.
 - **Evidence:** `notebooks/README.md`, `notebooks/baseline_gpreda_original.ipynb` (unchanged copy).
