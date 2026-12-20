@@ -1,8 +1,8 @@
 {
-  "generated_utc": "2026-12-19T09:06:34+00:00",
-  "git_commit": "291caf5",
-  "python": "3.10.12",
-  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "generated_utc": "2026-12-20T15:06:24+00:00",
+  "git_commit": "9933a54",
+  "python": "3.13.3",
+  "platform": "Windows-11-10.0.26300-SP0",
   "data": {
     "path": "data/raw/creditcard.csv",
     "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
@@ -10,8 +10,8 @@
     "rows": 284807,
     "frauds": 492
   },
-  "params_sha256": "a878f2f3e6753670d6701988f7a8f9ef80bc0bdc5231ec700eff57e527eb5f23",
-  "dvc_lock_sha256": "cfe7828a3507b7aa590297dcb6be573e21394814294356b628103d796f670c5b",
+  "params_sha256": "473668605981c8a90a2a1c92541918ceedb010547ece0005434336afc2198bb5",
+  "dvc_lock_sha256": "027698e4aaed716189d1aa4313d394c41e834611eab70596e95ef701bb41ede0",
   "champion": {
     "model_family": "xgboost",
     "version": 1,

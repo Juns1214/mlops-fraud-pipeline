@@ -516,27 +516,107 @@ stages:
       nfiles: 2
     - path: params.yaml
       hash: md5
-      md5: aaaca25aca2f1b966270e9d16e4d47d8
-      size: 5898
-      isexec: true
+      md5: 6ce93a356bd64f468285a5a7f552c95c
+      size: 6112
     - path: reports/retraining/retraining_summary.json
       hash: md5
       md5: e95bec4b078b8bd58bdc46566b78b8ed
       size: 3022
-      isexec: true
     - path: requirements.txt
       hash: md5
       md5: 431405a9b323cc4639a7856a59c1e37b
       size: 757
-      isexec: true
     - path: src/manifest.py
       hash: md5
       md5: 9b153f031757efd6f6a271899522894c
       size: 2779
-      isexec: true
     outs:
     - path: reports/run_manifest.json
       hash: md5
-      md5: 6f00395235d548a9cff0689b1712b30e
-      size: 2545
-      isexec: true
+      md5: 67b2f2eecb5de6a056e55ebcd6021107
+      size: 2637
+  cost_sensitivity:
+    cmd: python -m src.cost_sensitivity
+    deps:
+    - path: data/processed/valid.parquet
+      hash: md5
+      md5: edbf5cb2b54a694a4e8809b7bd60f4d7
+      size: 12059073
+    - path: models
+      hash: md5
+      md5: 4ed1dfe286e1f90e8a6c75c3e73ce638.dir
+      size: 579073
+      nfiles: 2
+    - path: src/cost_sensitivity.py
+      hash: md5
+      md5: 0de9180a3aa4aea822bd74bc92d2f2b0
+      size: 5791
+    - path: src/features.py
+      hash: md5
+      md5: d4dfd3f21f95654122c2b5330e5bcf90
+      size: 1149
+    - path: src/metrics.py
+      hash: md5
+      md5: 93c769a700e554c130779d53248a5ce1
+      size: 2987
+    - path: src/threshold.py
+      hash: md5
+      md5: 690c4976f2def9771a94c5cbe452537c
+      size: 1846
+    params:
+      params.yaml:
+        cost_sensitivity:
+          review_costs:
+          - 1.0
+          - 2.5
+          - 5.0
+        features:
+          pca_features:
+          - V1
+          - V2
+          - V3
+          - V4
+          - V5
+          - V6
+          - V7
+          - V8
+          - V9
+          - V10
+          - V11
+          - V12
+          - V13
+          - V14
+          - V15
+          - V16
+          - V17
+          - V18
+          - V19
+          - V20
+          - V21
+          - V22
+          - V23
+          - V24
+          - V25
+          - V26
+          - V27
+          - V28
+          engineered:
+          - log_amount
+          - hour
+        threshold:
+          review_cost: 5.0
+          grid_step: 0.01
+          min_recall: 0.7
+    outs:
+    - path: reports/cost_sensitivity.json
+      hash: md5
+      md5: 48b7da03e00bc90cd400bed1d0341d00
+      size: 1370
+    - path: reports/cost_sensitivity.md
+      hash: md5
+      md5: bcd57b8b68ffe87bb643c88cd38cdfa6
+      size: 697
+    - path: reports/figures/cost_sensitivity.png
+      hash: md5
+      md5: bcf9dee252801bd07f1c0a56bdcf743f
+      size: 72800

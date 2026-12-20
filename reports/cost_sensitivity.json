@@ -1,0 +1,46 @@
+{
+  "model": "xgboost",
+  "deployed_threshold": 0.16,
+  "configured_review_cost_eur": 5.0,
+  "rows": [
+    {
+      "review_cost_eur": 1.0,
+      "threshold": 0.16,
+      "rule": "min_cost_with_recall_floor",
+      "recall": 0.8787878787878788,
+      "precision": 0.6170212765957447,
+      "alerts": 141,
+      "missed_fraud_eur": 4772.63,
+      "review_eur": 141.0,
+      "total_cost_eur": 4913.63,
+      "total_cost_at_deployed_threshold_eur": 4913.63,
+      "extra_cost_of_keeping_deployed_eur": 0.0
+    },
+    {
+      "review_cost_eur": 2.5,
+      "threshold": 0.16,
+      "rule": "min_cost_with_recall_floor",
+      "recall": 0.8787878787878788,
+      "precision": 0.6170212765957447,
+      "alerts": 141,
+      "missed_fraud_eur": 4772.63,
+      "review_eur": 352.5,
+      "total_cost_eur": 5125.13,
+      "total_cost_at_deployed_threshold_eur": 5125.13,
+      "extra_cost_of_keeping_deployed_eur": 0.0
+    },
+    {
+      "review_cost_eur": 5.0,
+      "threshold": 0.16,
+      "rule": "min_cost_with_recall_floor",
+      "recall": 0.8787878787878788,
+      "precision": 0.6170212765957447,
+      "alerts": 141,
+      "missed_fraud_eur": 4772.63,
+      "review_eur": 705.0,
+      "total_cost_eur": 5477.63,
+      "total_cost_at_deployed_threshold_eur": 5477.63,
+      "extra_cost_of_keeping_deployed_eur": 0.0
+    }
+  ]
+}
