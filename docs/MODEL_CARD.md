@@ -34,7 +34,7 @@ The score ranks transactions; a person makes the final decision.
 |---|---|
 | Source | ULB Credit Card Fraud Detection (Kaggle `mlg-ulb/creditcardfraud`; identical copy on Zenodo 7395559) |
 | Size | 284,807 transactions, 492 frauds (0.173%), two days |
-| Split | Time-ordered: train 0–23.5 h (269 frauds), validation 23.5–35.2 h (99), production batches 35.2–48 h (124) |
+| Split | Time-ordered: train 0–23.5 h (269 frauds), validation 23.5–35.1 h (99), production batches 35.1–48 h (124) |
 | Validation | Pandera schema and dataset checks on the raw file and on every batch (`reports/validation/raw_validation.json`) |
 | Known issues | 0.38% exact duplicate rows (kept); V1–V28 are anonymised PCA components |
 
@@ -44,7 +44,7 @@ The score ranks transactions; a person makes the final decision.
 recall 0.879, precision 0.617, false-positive rate 0.13%, 141 alerts, cost €5,478
 (missed fraud €4,773 + reviews €705).
 
-**Production-like batches (never used for any choice – the unbiased estimate):**
+**Production-like batches (not used to train, choose or threshold the model – an out-of-time estimate):**
 
 | Batch | Rows | Frauds | PR-AUC (90% CI) | Recall | Precision | Alerts |
 |---|---:|---:|---|---:|---:|---:|
@@ -76,9 +76,11 @@ anonymised, explanations show *which* inputs drove a score, not a business reaso
 
 - Two days of data only; synthetic scenarios stand in for long-term drift.
 - Model selection and threshold calibration share the validation slice, so validation metrics
-  may be slightly optimistic; the production batches give the unbiased estimate. A separate
+  may be slightly optimistic; the production batches are not used to train, choose or threshold the model, so they give an out-of-time estimate; their natural drift level was, however, used to set the drift trigger levels. A separate
   calibration slice was not used because it would leave only about 50 frauds for each decision.
 - The threshold is sensitive to single high-value frauds (step in the validation cost curve at 0.16).
+- The €5 review cost is an assumption; the threshold stays at 0.16 from €1 to €5 per alert, but the
+  reported cost figures depend on it (`reports/cost_sensitivity.md`).
 - With 20–45 frauds per batch, per-batch metrics are noisy (see confidence intervals).
 - `hour` is learned from one day of training data.
 - Labels are assumed to be available with each batch; real chargeback labels arrive with delay.

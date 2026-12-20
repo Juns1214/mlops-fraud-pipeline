@@ -13,7 +13,7 @@ outputs and state what was checked or changed by the team.
 
 ---
 
-## Entries – Chong Jun Wei (coding)
+## Entries – Chong Jun Wei (platform, tracking and integration)
 
 ### 1. Understanding the brief
 **Prompt (verbatim):**
@@ -65,14 +65,24 @@ simulated dataset was not used.
 class weighting kept: best PR-AUC 0.830), a target-drift and cost-per-1,000 figure, and a note
 on the simulated dataset.
 
+### 6. Testing the review-cost assumption
+**Prompt (verbatim):**
+> both and help me to update it for run i can run on my side so less token waste in your site
+
+**Output (summary):** Located a published source for the cost rule (Bahnsen et al., 2013: missed
+fraud = transaction amount, each alert = fixed administrative cost, €2.50 main value, €1–€5
+tested) and added a `cost_sensitivity` pipeline stage with two tests.
+**Team decision / follow-up:** kept €5 as a conservative value; ran the stage locally – the
+threshold stays at 0.16 at €1, €2.50 and €5, and only the total cost changes (€4,914–€5,478).
+
 _(add further prompts here)_
 
 ---
 
-## Entries – [Member 2] (report)
+## Entries – [Writer A] (data, validation and baseline)
 
 _(prompt / output summary / what you changed)_
 
-## Entries – [Member 3] (report)
+## Entries – [Writer B] (monitoring, trigger and governance)
 
 _(prompt / output summary / what you changed)_

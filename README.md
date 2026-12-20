@@ -125,8 +125,8 @@ All settings live in [`params.yaml`](params.yaml).
 | Slice | Rows | Frauds | Hours | Use |
 |---|---:|---:|---|---|
 | train | 142,403 | 269 | 0.0 – 23.5 | fit models (day 1) |
-| valid | 42,721 | 99 | 23.5 – 35.2 | model selection, threshold, drift reference |
-| prod_1 – prod_4 | ~24,920 each | 26 / 33 / 44 / 21 | 35.2 – 48.0 | production-like batches |
+| valid | 42,721 | 99 | 23.5 – 35.1 | model selection, threshold, drift reference |
+| prod_1 – prod_4 | ~24,920 each | 26 / 33 / 44 / 21 | 35.1 – 48.0 | production-like batches |
 
 ## 6. Key results (current run)
 
@@ -145,6 +145,10 @@ gives 0.910 (PR-AUC 0.753). With this project's time-based split and features it
 
 The champion is chosen by lowest validation business cost; PR-AUC differences of about 0.01 are within
 noise with ~100 validation frauds.
+
+**Cost assumption** (`reports/cost_sensitivity.md`): re-choosing the threshold at €1, €2.50 and €5
+per alert (the range tested by Bahnsen et al., 2013) gives 0.16 every time; only the total cost
+changes (€4,914 / €5,125 / €5,478).
 
 **Imbalance handling** (`reports/imbalance_comparison.json`, XGBoost, mean of 3 seeds, validation):
 
@@ -215,7 +219,7 @@ status, any batch alerts, the scenario self-test and whether a challenger is wai
   The Fraud Detection Handbook simulated dataset linked in the brief was not used because it has a
   different schema (no V1–V28); see `notebooks/README.md`.
 - Model selection and threshold calibration share the validation slice, so validation metrics may be
-  slightly optimistic; the production batches give the unbiased estimate. A separate calibration slice
+  slightly optimistic; the production batches are not used to train, choose or threshold the model, so they give an out-of-time estimate; their natural drift level was, however, used to set the drift trigger levels. A separate calibration slice
   was not used because it would leave only about 50 frauds for each decision.
 - With 20–45 frauds per batch, per-batch PR-AUC and recall are noisy (prod_4's alert sits inside a
   wide confidence interval).

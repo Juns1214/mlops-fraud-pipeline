@@ -77,8 +77,8 @@ values, 15 negative amounts, 15 impossible V10 values) → QUARANTINE; 10 unit t
 | Slice | Rows | Frauds | Fraud rate | Hours | Used for |
 |---|---:|---:|---:|---|---|
 | train | 142,403 | 269 | 0.189% | 0.0–23.5 | fitting models (all of day 1) |
-| valid | 42,721 | 99 | 0.232% | 23.5–35.2 | model choice, threshold, drift reference |
-| prod_1 | 24,920 | 26 | 0.104% | 35.2–38.3 | production-like batch |
+| valid | 42,721 | 99 | 0.232% | 23.5–35.1 | model choice, threshold, drift reference |
+| prod_1 | 24,920 | 26 | 0.104% | 35.1–38.3 | production-like batch |
 | prod_2 | 24,921 | 33 | 0.132% | 38.3–41.2 | production-like batch |
 | prod_3 | 24,921 | 44 | 0.177% | 41.2–44.3 | production-like batch |
 | prod_4 | 24,921 | 21 | 0.084% | 44.3–48.0 | production-like batch |

@@ -117,7 +117,7 @@ python -m src.promote --approve
 > "Approving the challenger moves the 'champion' alias to the new version and keeps the old one as 'previous-champion', so a rollback is one command."
 
 **[GitHub Actions tab – Scheduled monitoring summary]**
-> "For reproducibility, every package is pinned and every run writes a manifest with the data fingerprint, settings and package versions. On every push, GitHub Actions runs our 62 tests on two Python versions, rebuilds the whole pipeline from scratch on a clean machine and builds a Docker image. It reproduced every number in our report. A scheduled run every Monday repeats the monitoring and publishes the decision here."
+> "For reproducibility, every package is pinned and every run writes a manifest with the data fingerprint, settings and package versions. On every push, GitHub Actions runs our 64 tests on two Python versions, rebuilds the whole pipeline from scratch on a clean machine and builds a Docker image. It reproduced every number in our report. A scheduled run every Monday repeats the monitoring and publishes the decision here."
 
 **[Slide 8 – Limitations and lessons]**
 > "Our limitations: the data covers only two days, so long-term drift is simulated; we assume fraud labels arrive with each batch, which is not true in practice; and model selection and the threshold share one validation slice, so validation results may be slightly optimistic – the production batches give the honest estimate. Our three lessons: the original evaluation was wrong, not just incomplete; drift statistics need the right reference and must be combined with performance monitoring; and a retraining trigger should start a review, not an automatic swap. Thank you – we are happy to take questions."
@@ -135,7 +135,7 @@ python -m src.promote --approve
 | Why is the PR-AUC rule 20%, not the 10% in the brief? | One batch's PR-AUC is noisy (prod_4: 0.46–0.79), so 10% would fire on chance | Speaker 3 |
 | Why didn't you use the simulated dataset in the brief? | Different columns (no V1–V28), so our model cannot score it; listed as future work | Speaker 1 |
 | What happens when labels are delayed? | Drift and score monitoring still run without labels; performance rules wait for at least 10 labelled frauds | Speaker 3 |
-| Is the €5 review cost realistic? | It is an assumption, stated openly in `params.yaml`; changing it reruns only the affected stages | Speaker 2 |
+| Is the €5 review cost realistic? | It is an assumption, stated openly in `params.yaml`. We re-chose the threshold at €1, €2.50 and €5 (the range in Bahnsen et al., 2013) and it stayed at 0.16; only the cost figure changes | Speaker 2 |
 | How do we know it is reproducible? | A clean rerun on GitHub's servers gave identical results; the run manifest records versions and hashes | Juns |
 | Did you use AutoML or copy the sample repositories? | No AutoML; every model is configured by hand. We read the samples for ideas but wrote our own code | Juns |
 
