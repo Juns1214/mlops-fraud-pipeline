@@ -45,9 +45,9 @@ Diagrams: `docs/figures/workflow_before.png` and `docs/figures/workflow_after.pn
 
 ## 1.4 Headline results (all from `reports/`)
 
-- **The notebook's evaluation was wrong, not just incomplete.** Its Random Forest scores
-  ROC-AUC 0.853 as written; scored from probabilities it is 0.910; with our time split and
-  features it is 0.970 (PR-AUC 0.817).
+- **Fix the original notebook's evaluation** The original notebook calculated ROC-AUC from hard fraud/not-fraud decisions instead of probability scores. This understated the Random Forest’s ROC-AUC: 0.853 instead of 0.910.
+
+It also used a shuffled data split. We use a time-ordered split so the model is tested on later transactions, closer to real use. With our split and updated features, Random Forest scores 0.970 ROC-AUC and 0.817 PR-AUC. Several things changed, so we can’t attribute the improvement to the split alone.
 - **Champion model:** XGBoost, chosen by lowest validation business cost (€5,478), operating
   threshold 0.16, recall 0.879 and precision 0.617 on validation.
 - **Imbalance:** mild class weighting (each fraud counts ×10) gave the best PR-AUC (0.830).
