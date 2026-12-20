@@ -14,8 +14,8 @@ evidence** and **genuine learning**: name files, figures, report sections and de
 
 ## 1. My contribution (≈ 200 words)
 *What you did and where the evidence is: `dvc.yaml` and the DVC stages, MLflow runs and registry
-aliases, the threshold and cost-sensitivity results, the CI and scheduled-monitoring workflows,
-the Dockerfile, the commit history; report sections 4, 5 and 9 (Tables 3–4, Figure 2); demo part 1.*
+aliases, the threshold implementation and cost-sensitivity results, the CI workflow and the automation
+that runs the scheduled monitoring job, the Dockerfile, the commit history; report sections 4, 5 and 9 (Tables 3–4, Figure 2); demo part 1.*
 
 ## 2. What I learned about MLOps (≈ 250 words)
 *Two or three ideas from your area, for example:*
