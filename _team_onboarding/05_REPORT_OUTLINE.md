@@ -32,18 +32,18 @@ duties. **Juns checks every number against `reports/` before submission.**
 | Fig. 1 | Original notebook workflow | `docs/figures/workflow_before.png` | 3 | essential |
 | Fig. 2 | Reorganised MLOps workflow | `docs/figures/workflow_after.png` | 5 | essential |
 | Fig. 3 | PR curves of the three models | `reports/figures/pr_curves_validation.png` | 6 | essential |
-| Fig. 4 | Threshold trade-off and cost (XGBoost) | `reports/figures/threshold_tradeoff_xgboost.png` | 7 | essential |
-| Fig. 5 | Imbalance strategies | `reports/figures/imbalance_comparison.png` | 6 | essential |
-| Fig. 6 | Drift share per batch with warning/retrain lines | `reports/figures/monitoring_drift_share.png` | 8 | essential |
-| Fig. 7 | Target and cost drift per batch | `reports/figures/monitoring_target_and_cost.png` | 8 | recommended |
-| Fig. 8 | MLflow Model Registry with aliases (screenshot) | take from MLflow UI | 6 | essential |
-| Fig. 9 | GitHub Actions: green CI run or scheduled-monitoring summary (screenshot) | GitHub | 9 | recommended |
-| Fig. 4b | Threshold and cost at €1 / €2.50 / €5 per alert | `reports/figures/cost_sensitivity.png` (or the table in `reports/cost_sensitivity.md`) | 7 | recommended |
-| Fig. 10 | SHAP summary | `reports/figures/shap_summary.png` | 6 or appendix | optional |
-| Table 1 | Requirement → stage → tool → evidence | build from README §1 | 4 or 5 | essential |
-| Table 2 | MLOps principles (Kreuzberger et al.) → our implementation | 5.5 below | 5 | essential |
-| Table 3 | Time-based split | `reports/ingestion_summary.json` | 2 | essential |
-| Table 4 | Baseline replica A/B/C | `reports/baseline_replica.json` | 3 | essential |
+| Fig. 4 | Imbalance strategies | `reports/figures/imbalance_comparison.png` | 6 | essential |
+| Fig. 5 | MLflow Model Registry with aliases (screenshot) | take from MLflow UI | 6 | essential |
+| Fig. 6 | Threshold trade-off and cost (XGBoost) | `reports/figures/threshold_tradeoff_xgboost.png` | 7 | essential |
+| Fig. 7 | Threshold and cost at €1 / €2.50 / €5 per alert | `reports/figures/cost_sensitivity.png` (or the table in `reports/cost_sensitivity.md`) | 7 | recommended |
+| Fig. 8 | Drift share per batch with warning/retrain lines | `reports/figures/monitoring_drift_share.png` | 8 | essential |
+| Fig. 9 | Target and cost drift per batch | `reports/figures/monitoring_target_and_cost.png` | 8 | recommended |
+| Fig. 10 | GitHub Actions: green CI run or scheduled-monitoring summary (screenshot) | GitHub | 9 | recommended |
+| Fig. A1 | SHAP summary | `reports/figures/shap_summary.png` | appendix (mentioned in 6) | optional |
+| Table 1 | Time-based split | `reports/ingestion_summary.json` | 2 | essential |
+| Table 2 | Baseline replica A/B/C | `reports/baseline_replica.json` | 3 | essential |
+| Table 3 | Requirement → stage → tool → evidence | build from README §1 | 4 | essential |
+| Table 4 | MLOps principles (Kreuzberger et al.) → our implementation | 5.5 below | 5 | essential |
 | Table 5 | Model comparison | `reports/experiment_comparison.json` | 6 | essential |
 | Table 6 | Imbalance comparison | `reports/imbalance_comparison.json` | 6 | essential |
 | Table 7 | Validation checks and results | file 2, stage 2 | 7 | essential |
@@ -51,7 +51,9 @@ duties. **Juns checks every number against `reports/` before submission.**
 | Table 9 | Trigger rules and justification | file 2, stage 12 | 8 | essential |
 | Table 10 | Challenger and gate results | `reports/retraining/retraining_summary.json` | 8 | essential |
 
-If space is tight, move Fig. 7, Fig. 10 and Table 7 to an appendix.
+Numbers follow the order in which each figure and table is first mentioned in the text. If one is
+dropped or moved to an appendix, renumber the rest so there are no gaps (appendix items: A1, A2, …).
+If space is tight, move Fig. 9 and Table 7 to the appendix as well.
 
 ---
 
@@ -86,7 +88,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 - Why accuracy is meaningless: predicting "legitimate" for every transaction is about 99.8% accurate but catches no fraud. The dataset's own curators recommend AUPRC.
 - Problem framing: binary classification of each transaction; a score is turned into an analyst review decision.
 - Validation results on the raw file (all checks passed; 0.38% duplicates kept and reported).
-- **Table 3** (time-based split) and why it is time-based (detail in Section 7/8).
+- **Table 1** (time-based split) and why it is time-based (detail in Section 7/8).
 - Limitations: two days only; anonymised features; 2013 data; synthetic scenarios needed for long-term drift.
 
 **Evidence:** `reports/validation/raw_validation.json`, `reports/ingestion_summary.json`.
@@ -105,7 +107,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 - **Figure 1** and a short description of its steps (load → EDA → shuffled 64/16/20 split → five models → ROC-AUC printed).
 - What it does well: thorough EDA, several model families, identifies XGBoost/LightGBM as strong.
 - Weaknesses, each tied to a requirement: no validation (R6), random split (R1/R2), raw `Time`, ROC-AUC only and from hard labels (R3), fixed 0.5 (R4), nothing tracked or saved (R7), no environment pinning (R5), no monitoring or retraining (R2/R8).
-- **Table 4** (replica): 0.853 as written → 0.910 from probabilities → 0.970 with our split and features. Explain that A reproduces the published value exactly, so the replica is faithful.
+- **Table 2** (replica): 0.853 as written → 0.910 from probabilities → 0.970 with our split and features. Explain that A reproduces the published value exactly, so the replica is faithful.
 
 **Evidence:** `notebooks/README.md`, `reports/baseline_replica.json`.
 **Cite:** Preda (2021) [E23]; Saito and Rehmsmeier (2015) [E9] for why ROC alone can mislead.
@@ -120,20 +122,20 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 ## 4 New requirements and constraints (Writer A, ~350 words)
 **Points**
 - The eight requirements (R1–R8) and why the notebook cannot meet each one.
-- **Table 1**: requirement → pipeline stage → tool → evidence file (start from README §1 and add the evidence column).
+- **Table 3**: requirement → pipeline stage → tool → evidence file (start from README §1 and add the evidence column).
 - Constraints: two-day dataset, CPU-only laptop, no AutoML, no paid cloud, group of three.
 
 **Cite:** none needed beyond the brief; optionally Breck et al. (2017) [E7/E8] for production-readiness tests.
 
 **Example sentence**
-> Table 1 maps each requirement to the stage that addresses it and to the file that evidences it, so that every claim in the following sections can be traced to an output of the pipeline.
+> Table 3 maps each requirement to the stage that addresses it and to the file that evidences it, so that every claim in the following sections can be traced to an output of the pipeline.
 
 ---
 
 ## 5 Reorganised MLOps workflow (Writer A, ~700 words)
 **Points**
 - **Figure 2** and a walk through the stages (file 2 order). Emphasise the two paths: training (validate → ingest → train → threshold → register) and production (batch → validate → score → monitor → trigger → challenger → gate → human approval).
-- **Table 2 – principles of Kreuzberger et al. (2023) mapped to our implementation:**
+- **Table 4 – principles of Kreuzberger et al. (2023) mapped to our implementation:**
 
   | Principle (Kreuzberger et al., 2023) | Our implementation |
   |---|---|
@@ -163,9 +165,11 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 **Points**
 - Three models (D6), all hyperparameters fixed in `params.yaml`; no AutoML.
 - **Table 5** and **Figure 3**. Champion chosen by cost, not PR-AUC (D7), and why: PR-AUC differences of about 0.01 with 99 frauds are within noise.
-- **Imbalance handling, Table 6 and Figure 5 (D10):** five strategies, three seeds; mild weighting chosen; resampling mainly shifts the decision boundary. This directly answers the lecturer's request to report and justify the balancing method.
-- MLflow: what each run records (parameters, metrics, figures, model, git commit, data hash); Model Registry versions and aliases; **Figure 8** screenshot.
-- SHAP: top features, audit value, limitation of anonymised features (Figure 10 optional).
+- **Imbalance handling, Table 6 and Figure 4 (D10):** five strategies, three seeds; mild weighting chosen; resampling mainly shifts the decision boundary.
+- **Keep Tables 5 and 6 consistent:** both use the same setting, mild class weighting (`scale_pos_weight = 10` in `params.yaml`). Table 5 shows the single registered champion run (seed 42): PR-AUC 0.823, threshold 0.16, cost €5,478 (`reports/champion.json`). Table 6 shows the mean ± SD over seeds 42, 7 and 2024, with the threshold re-chosen for each seed: PR-AUC 0.830 ± 0.006, cost €5,453 ± 32 (`reports/imbalance_comparison.json`). The difference is seed variation, not a different model; add a table note saying so.
+  > The registered champion is the seed-42 run of the mild-weighting configuration; Table 6 reports the same configuration averaged over three seeds, which explains the small difference from Table 5. This directly answers the lecturer's request to report and justify the balancing method.
+- MLflow: what each run records (parameters, metrics, figures, model, git commit, data hash); Model Registry versions and aliases; **Figure 5** screenshot.
+- SHAP: top features, audit value, limitation of anonymised features (appendix Figure A1, optional).
 
 **Evidence:** `reports/experiment_comparison.json`, `reports/imbalance_comparison.json`, `reports/champion.json`, `reports/explainability.json`, MLflow UI.
 **Cite:** Chen and Guestrin (2016) [E21]; Chawla et al. (2002) [E22]; Elkan (2001) [E13]; Dal Pozzolo et al. (2015) [E14] – undersampling keeps the ranking but shifts probabilities, so the threshold must be adjusted, which matches our result; Zaharia et al. (2018) [E17]; Lundberg and Lee (2017) [E20].
@@ -180,14 +184,14 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 ## 7 Systematic testing and validation (Writer B, ~600 words)
 **Points**
 - Data validation (**Table 7**): what is checked, results on raw data, the quarantined bad batch; why bounds are wide (D5).
-- Automated tests: 62 pytest tests covering validation, split, metrics, threshold, imbalance, training reproducibility, inference, drift, trigger, retraining, manifest and evidence consistency; run on Python 3.11 and 3.13 on every push.
+- Automated tests: 64 pytest tests covering validation, split, metrics, threshold, imbalance, training reproducibility, inference, drift, trigger, retraining, manifest and evidence consistency; run on Python 3.11 and 3.13 on every push.
 - Metrics suitable for imbalance: PR-AUC, recall, precision, F1, FPR, FNR, confusion matrix, cost; why PR-AUC over ROC-AUC.
-- **Threshold analysis, Figure 4 (D8, D9):** cost model, recall floor, 0.16 vs 0.5 (recall 0.879 vs 0.838; cost €5,478 vs €5,947); sensitivity to a single high-value fraud.
-- **Cost-assumption check, Figure 4b (D8):** the cost rule follows Bahnsen et al. (2013); €5 is the upper end of the €1–€5 range they tested. Result: the threshold stays at 0.16 at all three values (recall 0.879, 141 alerts); total cost €4,914 / €5,125 / €5,478.
+- **Threshold analysis, Figure 6 (D8, D9):** cost model, recall floor, 0.16 vs 0.5 (recall 0.879 vs 0.838; cost €5,478 vs €5,947); sensitivity to a single high-value fraud.
+- **Cost-assumption check, Figure 7 (D8):** the cost rule follows Bahnsen et al. (2013); €5 is the upper end of the €1–€5 range they tested. Result: the threshold stays at 0.16 at all three values (recall 0.879, 141 alerts); total cost €4,914 / €5,125 / €5,478.
   > Because the €5 review cost is an assumption, the threshold was re-selected at €1.00, €2.50 and €5.00 per alert, the range tested by Bahnsen et al. (2013). The selected threshold remained 0.16 in every case, with recall 0.879 and 141 alerts; only the estimated total cost changed, from €4,914 to €5,478. This suggests that the operating decision is robust to the assumed review cost within this range, because missed fraud (€4,773) dominates the total. However, the absolute cost figures should be read as illustrative, since a real organisation would substitute its own review cost.
 - Validation slice used for both selection and threshold: stated limitation (D17).
 
-**Evidence:** `tests/`, `reports/validation/raw_validation.json`, `reports/thresholds/threshold_table_xgboost.csv`, Figure 4.
+**Evidence:** `tests/`, `reports/validation/raw_validation.json`, `reports/thresholds/threshold_table_xgboost.csv`, Figure 6.
 **Cite:** Breck et al. (2017) [E7, E8]; Saito and Rehmsmeier (2015) [E9]; Le Borgne et al. (2022) [E10]; Elkan (2001) [E13]; Bahnsen et al. (2013) [E26] – same cost matrix, €2.50 main value, €1–€5 tested.
 
 **Example sentences**
@@ -200,9 +204,11 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 ## 8 Monitoring, drift analysis and retraining trigger (Writer B, ~950 words) – the most important section
 **Points**
 1. **Batch simulation:** four natural batches + five labelled scenarios (D12), and why the brief's simulated dataset was not used (D13).
+   **Describe the natural batches precisely:** prod_1–prod_4 are not used to train the champion, choose it or set its threshold, so they give an out-of-time test of the fixed model. They are not fully independent of the whole system, though: their natural drift level (10–14%) was used to set the drift trigger levels (D18), and labelled batches are later reused as extra training data for challengers. So write that they test the model out of time, not that they independently validate the monitoring thresholds.
+   > The four production batches were not used for model training, champion selection or threshold selection, so they provide an out-of-time evaluation of the deployed model. However, their natural drift levels informed the drift-trigger thresholds, so they do not constitute an independent test of the monitoring rules themselves.
 2. **What is monitored:** feature, key-feature, prediction, target, performance and business-cost drift; PSI as the decision statistic, KS for reference (D11).
 3. **Drift reference finding (D11):** 38–45% vs 10–14%; why the validation slice is the reference; `hour` excluded. A strong point for "thoughtful engineering decisions".
-4. **Results – Table 8, Figures 6 and 7:** all five scenarios gave the expected decision; prod_4 is a real alert with a wide interval; concept drift is invisible to drift statistics but obvious from labels; amount shift nearly triples cost per 1,000 transactions.
+4. **Results – Table 8, Figures 8 and 9:** all five scenarios gave the expected decision; prod_4 is a real alert with a wide interval; concept drift is invisible to drift statistics but obvious from labels; amount shift nearly triples cost per 1,000 transactions.
 5. **Trigger rule – Table 9 (D18)** and its justification.
 6. **What happens next – Table 10 (D14):** challenger, gate, human approval, rollback; two of three challengers rejected.
 7. **Risks the brief asks about** (map each to evidence):

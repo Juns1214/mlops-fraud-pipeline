@@ -78,7 +78,7 @@ mlops-fraud-pipeline/
 ├── params.yaml          ← every setting in one place
 ├── dvc.yaml / dvc.lock  ← the pipeline and its recorded hashes
 ├── src/                 ← one Python module per stage
-├── tests/               ← 62 automated tests
+├── tests/               ← 64 automated tests
 ├── notebooks/           ← the original gpreda notebook + why we chose it + why we did not use the simulated dataset
 ├── reports/             ← ALL evidence: JSON results, figures, trigger log, run manifest
 ├── docs/                ← model card, AI-use log, workflow diagrams

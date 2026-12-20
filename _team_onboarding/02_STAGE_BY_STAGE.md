@@ -111,8 +111,10 @@ For the report, call these **“production-like batches replayed in time order�
 
 **Why:** R1 and brief section 10. The notebook shuffled the data, so its model trained on
 transactions from the "future". A time split copies reality: learn from the past, score what
-comes next (D3). The production batches are **never used for any choice**, so they give the
-honest test result.  
+comes next (D3). The production batches are **not used to train the champion, choose it or set
+its threshold**, so they give an out-of-time test of the fixed model. They are not independent
+of everything: their natural drift level (10–14%) was used to set the drift trigger levels (D18),
+and labelled batches are later reused as extra training data for challengers.  
 
 **Evidence:** `reports/ingestion_summary.json`; tests that the split keeps every row and is in
 time order.
@@ -223,7 +225,9 @@ run in the experiment `imbalance-handling`.
 | Random undersampling to 1:10 | 2,959 | 0.825 ± 0.010 | 0.852 | 0.532 | 5,724 ± 146 |
 | SMOTE to 1:10 | 156,347 | 0.817 ± 0.002 | 0.835 | 0.715 | 5,395 |
 
-(Recall, precision and cost at each strategy's own cost-based threshold.)  
+(Mean over seeds 42, 7 and 2024; recall, precision and cost at each strategy's own cost-based
+threshold. The registered champion in Stage 5 is the seed-42 run of the mild-weighting row, which
+is why its numbers – PR-AUC 0.823, threshold 0.16, cost €5,478 – differ slightly from the mean.)  
 
 **Result:** mild class weighting has the best PR-AUC and the highest recall among the low-cost
 options. SMOTE is about 1% cheaper only because it catches fewer frauds. Undersampling trains on

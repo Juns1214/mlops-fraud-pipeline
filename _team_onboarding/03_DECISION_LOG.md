@@ -97,7 +97,7 @@ and an explained trade-off scores better than a choice with no reason given.
 ### D17 ★ Validation slice used for both model selection and threshold (kept on purpose)
 - **Options:** split validation into a selection slice and a calibration slice; **keep one slice**.
 - **Chosen:** keep one slice and state the limitation.
-- **Why:** Splitting would leave about 50 frauds per decision, making the threshold even noisier. Validation metrics may therefore be slightly optimistic; the production batches, never used for any choice, give the unbiased estimate.
+- **Why:** Splitting would leave about 50 frauds per decision, making the threshold even noisier. Validation metrics may therefore be slightly optimistic; the production batches, not used to train, choose or threshold the champion, give an out-of-time estimate of the fixed model. They are not independent of the drift trigger levels, which were set from their natural drift (D18).
 
 ### D18 ★ Trigger thresholds
 - **PR-AUC drop 20%** (brief example: 10%): single-batch PR-AUC is noisy; prod_4's 90% interval spans 0.46–0.79.
