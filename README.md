@@ -105,13 +105,13 @@ python -m src.inference --input new_transactions.csv --output scored.csv
 
 | Stage | Command | Main outputs |
 |---|---|---|
-| validate | `python -m src.validate` | `reports/validation/raw_validation.json` |
+| validate | `python -m src.validate` | `reports/data/raw_validation.json` |
 | ingest | `python -m src.ingest` | `data/processed/{train,valid}.parquet`, `data/batches/prod_1..4.parquet` |
-| imbalance | `python -m src.imbalance` | `reports/imbalance_comparison.json`, figure, MLflow experiment `imbalance-handling` |
+| imbalance | `python -m src.imbalance` | `reports/training/imbalance_comparison.json`, figure, MLflow experiment `imbalance-handling` |
 | train | `python -m src.train` | MLflow runs, registered `nordlys-fraud-detector` v1 `@champion`, `models/` |
-| cost_sensitivity | `python -m src.cost_sensitivity` | `reports/cost_sensitivity.{json,md}`, `reports/figures/cost_sensitivity.png` (threshold re-chosen at €1 / €2.50 / €5 per alert) |
-| baseline_replica | `python -m src.baseline_replica` | `reports/baseline_replica.json` |
-| explain | `python -m src.explain` | SHAP figures, `reports/explainability.json` |
+| cost_sensitivity | `python -m src.cost_sensitivity` | `reports/training/cost_sensitivity.{json,md}`, `reports/figures/cost_sensitivity.png` (threshold re-chosen at €1 / €2.50 / €5 per alert) |
+| baseline_replica | `python -m src.baseline_replica` | `reports/training/baseline_replica.json` |
+| explain | `python -m src.explain` | SHAP figures, `reports/training/explainability.json` |
 | simulate_scenarios | `python -m src.simulate_batches` | `data/scenarios/scn_*.parquet` |
 | monitor | `python -m src.monitor` | `reports/monitoring/*` (summary, decisions, log, drift tables, Evidently HTML) |
 | retrain | `python -m src.retrain` | challenger versions in MLflow, `reports/retraining/retraining_summary.json` |
@@ -130,7 +130,7 @@ All settings live in [`params.yaml`](params.yaml).
 
 ## 6. Key results (current run)
 
-**Baseline replica** (`reports/baseline_replica.json`): the notebook's RandomForest gives ROC-AUC
+**Baseline replica** (`reports/training/baseline_replica.json`): the notebook's RandomForest gives ROC-AUC
 **0.853** because it is computed from hard 0/1 predictions; the same model scored from probabilities
 gives 0.910 (PR-AUC 0.753). With this project's time-based split and features it gives ROC-AUC
 0.970 / PR-AUC 0.817.
@@ -146,11 +146,11 @@ gives 0.910 (PR-AUC 0.753). With this project's time-based split and features it
 The champion is chosen by lowest validation business cost; PR-AUC differences of about 0.01 are within
 noise with ~100 validation frauds.
 
-**Cost assumption** (`reports/cost_sensitivity.md`): re-choosing the threshold at €1, €2.50 and €5
+**Cost assumption** (`reports/training/cost_sensitivity.md`): re-choosing the threshold at €1, €2.50 and €5
 per alert (the range tested by Bahnsen et al., 2013) gives 0.16 every time; only the total cost
 changes (€4,914 / €5,125 / €5,478).
 
-**Imbalance handling** (`reports/imbalance_comparison.json`, XGBoost, mean of 3 seeds, validation):
+**Imbalance handling** (`reports/training/imbalance_comparison.json`, XGBoost, mean of 3 seeds, validation):
 
 | Strategy | Training rows | PR-AUC | Recall | Precision | Cost (EUR) |
 |---|---:|---:|---:|---:|---:|
@@ -236,10 +236,20 @@ status, any batch alerts, the scenario self-test and whether a challenger is wai
 ├── run_pipeline.py          # DVC-free runner (reads the stage list from dvc.yaml)
 ├── requirements.txt, Dockerfile
 ├── .github/workflows/       # ci.yml (every push) and monitoring.yml (weekly scheduled monitoring)
-├── src/                     # one module per stage (+ shared helpers)
-├── tests/                   # pytest suite
+├── src/                     # one module per pipeline stage, plus shared helpers:
+│     data:        fetch_data, validate, ingest, features, simulate_batches
+│     modelling:   models, train, threshold, cost_sensitivity, imbalance, baseline_replica, explain
+│     monitoring:  inference, drift, monitor, trigger, retrain, promote, report_status
+│     shared:      config, metrics, plots, tracking, manifest
+├── tests/                   # pytest suite (test_<module>.py per area + evidence checks)
 ├── notebooks/               # original gpreda notebook + acknowledgement
-├── reports/                 # generated evidence (JSON, figures, logs)
+├── reports/                 # generated evidence
+│   ├── data/                #   raw validation, time split, scenario definitions
+│   ├── training/            #   model comparison, champion, thresholds, imbalance, replica, cost sensitivity, SHAP
+│   ├── monitoring/          #   trigger log and decisions, drift tables, Evidently report
+│   ├── retraining/          #   challenger results and promotion log
+│   ├── figures/             #   every figure used in the report
+│   └── run_manifest.json    #   data hash, settings hash, git commit, package versions
 └── docs/                    # model card, AI-use log, before/after workflow diagrams
 ```
 

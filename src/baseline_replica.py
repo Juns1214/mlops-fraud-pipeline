@@ -7,7 +7,7 @@ Compared side by side (same RandomForest settings):
   B. same split, ROC-AUC and PR-AUC from probabilities;
   C. this project's time-based split and features (train -> valid).
 Results go to MLflow experiment `baseline-notebook-replica` and
-reports/baseline_replica.json.
+reports/training/baseline_replica.json.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import average_precision_score, recall_score, roc_auc_score
 from sklearn.model_selection import train_test_split
 
-from src.config import PROCESSED_DIR, REPORTS_DIR, ROOT, load_params, write_json
+from src.config import PROCESSED_DIR, ROOT, TRAINING_REPORTS_DIR, load_params, write_json
 from src.features import make_xy
 from src.tracking import setup_mlflow
 
@@ -68,7 +68,7 @@ def main() -> int:
             mlflow.set_tags({"split": r["split"], "note": r["note"]})
             mlflow.log_params({"uses_raw_time": r["uses_raw_time"], "n_estimators": 100, "criterion": "gini"})
             mlflow.log_metrics({k: float(r[k]) for k in ("roc_auc", "pr_auc", "recall_at_0.5") if r[k] is not None})
-    write_json(REPORTS_DIR / "baseline_replica.json", rows)
+    write_json(TRAINING_REPORTS_DIR / "baseline_replica.json", rows)
     print(pd.DataFrame(rows)[["setup", "roc_auc", "pr_auc", "recall_at_0.5"]].round(4).to_string(index=False))
     return 0
 

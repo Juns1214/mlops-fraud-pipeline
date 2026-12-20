@@ -18,7 +18,7 @@ import pandas as pd
 import pandera.pandas as pa
 from pandera.pandas import Check, Column
 
-from src.config import REPORTS_DIR, ROOT, load_params, write_json
+from src.config import DATA_REPORTS_DIR, ROOT, load_params, write_json
 
 PCA_COLS = [f"V{i}" for i in range(1, 29)]
 RAW_COLUMNS = ["Time", *PCA_COLS, "Amount", "Class"]
@@ -120,7 +120,7 @@ def main(argv=None) -> int:
     path = args.path or ROOT / params["data"]["raw_path"]
     df = pd.read_csv(path)
     report = validate_frame(df, params, require_label=True, name="raw")
-    write_json(REPORTS_DIR / "validation" / "raw_validation.json", report)
+    write_json(DATA_REPORTS_DIR / "raw_validation.json", report)
     status = "PASSED" if report["passed"] else "FAILED"
     print(f"Raw data validation {status}: {report['rows']:,} rows, {len(report['schema_errors'])} schema error group(s)")
     return 0 if report["passed"] else 1

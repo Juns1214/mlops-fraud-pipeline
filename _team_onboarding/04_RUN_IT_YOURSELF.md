@@ -70,7 +70,7 @@ Manifest: ... dependencies match pins: True
 - `dvc dag` prints the pipeline as a diagram (useful for a slide).
 - Running plain `dvc repro` afterwards prints *"Data and pipelines are up to date"*: nothing changed, so nothing reruns. That is DVC doing its job.
 - Version numbers (v1, v3, …) assume this is your first full run. Every extra `--force` run registers
-  new versions, so the numbers go up (the copy in the repository shows v5–v7 for that reason).
+  new versions, so the numbers go up.
 - No DVC? `python run_pipeline.py` runs the same stages.
 
 ## Step 6 – Look at the experiments in MLflow (screenshots)

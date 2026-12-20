@@ -12,7 +12,7 @@ import warnings
 
 import pandas as pd
 
-from src.config import BATCH_DIR, PROCESSED_DIR, REPORTS_DIR, ROOT, load_params, sha256_of, write_json
+from src.config import BATCH_DIR, DATA_REPORTS_DIR, PROCESSED_DIR, ROOT, load_params, sha256_of, write_json
 
 
 def time_split(df: pd.DataFrame, params: dict) -> dict[str, pd.DataFrame]:
@@ -70,7 +70,7 @@ def main() -> int:
         p.to_parquet(target, index=False)
 
     summary = summarise(parts)
-    write_json(REPORTS_DIR / "ingestion_summary.json", {"raw_sha256": digest, "splits": summary})
+    write_json(DATA_REPORTS_DIR / "ingestion_summary.json", {"raw_sha256": digest, "splits": summary})
     print(pd.DataFrame(summary).to_string(index=False))
     return 0
 

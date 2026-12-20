@@ -17,6 +17,8 @@ SCENARIO_DIR = DATA_DIR / "scenarios"
 MODELS_DIR = ROOT / "models"
 REPORTS_DIR = ROOT / "reports"
 FIGURES_DIR = REPORTS_DIR / "figures"
+DATA_REPORTS_DIR = REPORTS_DIR / "data"          # validation, split and scenario summaries
+TRAINING_REPORTS_DIR = REPORTS_DIR / "training"  # model, threshold and analysis results
 
 
 def load_params(path: Path | str = ROOT / "params.yaml") -> dict:

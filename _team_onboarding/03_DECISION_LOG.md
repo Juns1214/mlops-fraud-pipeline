@@ -19,13 +19,13 @@ and an explained trade-off scores better than a choice with no reason given.
 ### D2 ★ Prove the notebook's weaknesses with numbers
 - **Chosen:** re-run its Random Forest exactly as written, then correct it step by step (`src/baseline_replica.py`).
 - **Why:** The replica reproduces the published 0.8529 exactly, then shows that the notebook computed ROC-AUC from 0/1 predictions (0.853 vs 0.910 from probabilities). A measured weakness is stronger than a described one.
-- **Evidence:** `reports/baseline_replica.json`.
+- **Evidence:** `reports/training/baseline_replica.json`.
 
 ### D3 ★ Time-based split, 50 / 15 / 35
 - **Options:** shuffled random split (notebook); stratified random split; **time-ordered split**.
 - **Chosen:** first 50% of transactions = train (exactly day 1, hours 0–23.5), next 15% = validation (99 frauds), last 35% = four production batches of about 24,920 rows.
 - **Why:** The brief (section 10) asks for time-based batches and says random splitting must not be the only strategy; production data always comes from the future. 50/15 was chosen so validation holds close to 100 frauds (a 60/15 split gave only 38). Four batches keep 21–44 frauds each.
-- **Evidence:** `reports/ingestion_summary.json`.
+- **Evidence:** `reports/data/ingestion_summary.json`.
 
 ### D4 Drop raw `Time`; add hour of day and log amount
 - **Why:** Raw `Time` is "seconds since the file started", which has no meaning for a new batch. Hour of day keeps the daily pattern; log(1 + Amount) tames the long right tail.
@@ -49,7 +49,7 @@ and an explained trade-off scores better than a choice with no reason given.
 - **Chosen:** a missed fraud costs its transaction amount; every alert (true or false) costs €5 of analyst review.
 - **Why:** Uses the information the dataset itself suggests (the Kaggle description says `Amount` "can be used for example-dependant cost-sensitive learning"). €5 is an assumption, stated openly; the same rule is used for the champion and every challenger.
 - **Support:** the same cost matrix (missed fraud = transaction amount, every alert = fixed administrative cost) is used by Bahnsen et al. (2013), who take €2.50 as their main value and test €1–€5. Our €5 is the upper, more conservative end of that range.
-- **Checked:** the `cost_sensitivity` stage re-chooses the threshold at €1, €2.50 and €5 and shows how much it would cost to keep 0.16 under each assumption (`reports/cost_sensitivity.md`). Result: the threshold stays at 0.16 at all three values; only the total cost changes (€4,914 / €5,125 / €5,478).
+- **Checked:** the `cost_sensitivity` stage re-chooses the threshold at €1, €2.50 and €5 and shows how much it would cost to keep 0.16 under each assumption (`reports/training/cost_sensitivity.md`). Result: the threshold stays at 0.16 at all three values; only the total cost changes (€4,914 / €5,125 / €5,478).
 
 ### D9 ★ Threshold rule: minimum cost with recall ≥ 70%
 - **Why:** Pure cost minimisation could, in principle, accept missing many small frauds. The recall floor keeps detection meaningful. Result: 0.16 instead of 0.5.

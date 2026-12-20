@@ -35,17 +35,17 @@ Section 8 is the longest and most technical, so Writer B has the fewest other du
 | Fig. 4 | Imbalance strategies | `reports/figures/imbalance_comparison.png` | 6 | essential |
 | Fig. 5 | MLflow Model Registry with aliases (screenshot) | take from MLflow UI | 6 | essential |
 | Fig. 6 | Threshold trade-off and cost (XGBoost) | `reports/figures/threshold_tradeoff_xgboost.png` | 7 | essential |
-| Fig. 7 | Threshold and cost at €1 / €2.50 / €5 per alert | `reports/figures/cost_sensitivity.png` (or the table in `reports/cost_sensitivity.md`) | 7 | recommended |
+| Fig. 7 | Threshold and cost at €1 / €2.50 / €5 per alert | `reports/figures/cost_sensitivity.png` (or the table in `reports/training/cost_sensitivity.md`) | 7 | recommended |
 | Fig. 8 | Drift share per batch with warning/retrain lines | `reports/figures/monitoring_drift_share.png` | 8 | essential |
 | Fig. 9 | Target and cost drift per batch | `reports/figures/monitoring_target_and_cost.png` | 8 | recommended |
 | Fig. 10 | GitHub Actions: green CI run or scheduled-monitoring summary (screenshot) | GitHub | 9 | recommended |
 | Fig. A1 | SHAP summary | `reports/figures/shap_summary.png` | appendix (mentioned in 6) | optional |
-| Table 1 | Time-based split | `reports/ingestion_summary.json` | 2 | essential |
-| Table 2 | Baseline replica A/B/C | `reports/baseline_replica.json` | 3 | essential |
+| Table 1 | Time-based split | `reports/data/ingestion_summary.json` | 2 | essential |
+| Table 2 | Baseline replica A/B/C | `reports/training/baseline_replica.json` | 3 | essential |
 | Table 3 | Requirement → stage → tool → evidence | build from README §1 | 4 | essential |
 | Table 4 | MLOps principles (Kreuzberger et al.) → our implementation | 5.5 below | 5 | essential |
-| Table 5 | Model comparison | `reports/experiment_comparison.json` | 6 | essential |
-| Table 6 | Imbalance comparison | `reports/imbalance_comparison.json` | 6 | essential |
+| Table 5 | Model comparison | `reports/training/experiment_comparison.json` | 6 | essential |
+| Table 6 | Imbalance comparison | `reports/training/imbalance_comparison.json` | 6 | essential |
 | Table 7 | Validation checks and results | file 2, stage 2 | 7 | essential |
 | Table 8 | Monitoring results per batch | `reports/monitoring/trigger_log.md` | 8 | essential |
 | Table 9 | Trigger rules and justification | file 2, stage 12 | 8 | essential |
@@ -91,7 +91,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 - **Table 1** (time-based split) and why it is time-based (detail in Section 7/8).
 - Limitations: two days only; anonymised features; 2013 data; synthetic scenarios needed for long-term drift.
 
-**Evidence:** `reports/validation/raw_validation.json`, `reports/ingestion_summary.json`.
+**Evidence:** `reports/data/raw_validation.json`, `reports/data/ingestion_summary.json`.
 **Cite:** Dal Pozzolo et al. (2015) [E14b] – the paper that released the dataset; Machine Learning Group – ULB (n.d.) [E12]; Le Borgne et al. (2022) [E11] for the temporal nature of transactions.
 
 **Example sentences**
@@ -109,7 +109,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 - Weaknesses, each tied to a requirement: no validation (R6), random split (R1/R2), raw `Time`, ROC-AUC only and from hard labels (R3), fixed 0.5 (R4), nothing tracked or saved (R7), no environment pinning (R5), no monitoring or retraining (R2/R8).
 - **Table 2** (replica): 0.853 as written → 0.910 from probabilities → 0.970 with our split and features. Explain that A reproduces the published value exactly, so the replica is faithful.
 
-**Evidence:** `notebooks/README.md`, `reports/baseline_replica.json`.
+**Evidence:** `notebooks/README.md`, `reports/training/baseline_replica.json`.
 **Cite:** Preda (2021) [E23]; Saito and Rehmsmeier (2015) [E9] for why ROC alone can mislead.
 
 **Example sentences**
@@ -166,12 +166,12 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 - Three models (D6), all hyperparameters fixed in `params.yaml`; no AutoML.
 - **Table 5** and **Figure 3**. Champion chosen by cost, not PR-AUC (D7), and why: PR-AUC differences of about 0.01 with 99 frauds are within noise.
 - **Imbalance handling, Table 6 and Figure 4 (D10):** five strategies, three seeds; mild weighting chosen; resampling mainly shifts the decision boundary.
-- **Keep Tables 5 and 6 consistent:** both use the same setting, mild class weighting (`scale_pos_weight = 10` in `params.yaml`). Table 5 shows the single registered champion run (seed 42): PR-AUC 0.823, threshold 0.16, cost €5,478 (`reports/champion.json`). Table 6 shows the mean ± SD over seeds 42, 7 and 2024, with the threshold re-chosen for each seed: PR-AUC 0.830 ± 0.006, cost €5,453 ± 32 (`reports/imbalance_comparison.json`). The difference is seed variation, not a different model; add a table note saying so.
+- **Keep Tables 5 and 6 consistent:** both use the same setting, mild class weighting (`scale_pos_weight = 10` in `params.yaml`). Table 5 shows the single registered champion run (seed 42): PR-AUC 0.823, threshold 0.16, cost €5,478 (`reports/training/champion.json`). Table 6 shows the mean ± SD over seeds 42, 7 and 2024, with the threshold re-chosen for each seed: PR-AUC 0.830 ± 0.006, cost €5,453 ± 32 (`reports/training/imbalance_comparison.json`). The difference is seed variation, not a different model; add a table note saying so.
   > The registered champion is the seed-42 run of the mild-weighting configuration; Table 6 reports the same configuration averaged over three seeds, which explains the small difference from Table 5. This directly answers the lecturer's request to report and justify the balancing method.
 - MLflow: what each run records (parameters, metrics, figures, model, git commit, data hash); Model Registry versions and aliases; **Figure 5** screenshot.
 - SHAP: top features, audit value, limitation of anonymised features (appendix Figure A1, optional).
 
-**Evidence:** `reports/experiment_comparison.json`, `reports/imbalance_comparison.json`, `reports/champion.json`, `reports/explainability.json`, MLflow UI.
+**Evidence:** `reports/training/experiment_comparison.json`, `reports/training/imbalance_comparison.json`, `reports/training/champion.json`, `reports/training/explainability.json`, MLflow UI.
 **Cite:** Chen and Guestrin (2016) [E21]; Chawla et al. (2002) [E22]; Elkan (2001) [E13]; Dal Pozzolo et al. (2015) [E14] – undersampling keeps the ranking but shifts probabilities, so the threshold must be adjusted, which matches our result; Zaharia et al. (2018) [E17]; Lundberg and Lee (2017) [E20].
 
 **Example sentences**
@@ -191,7 +191,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
   > Because the €5 review cost is an assumption, the threshold was re-selected at €1.00, €2.50 and €5.00 per alert, the range tested by Bahnsen et al. (2013). The selected threshold remained 0.16 in every case, with recall 0.879 and 141 alerts; only the estimated total cost changed, from €4,914 to €5,478. This suggests that the operating decision is robust to the assumed review cost within this range, because missed fraud (€4,773) dominates the total. However, the absolute cost figures should be read as illustrative, since a real organisation would substitute its own review cost.
 - Validation slice used for both selection and threshold: stated limitation (D17).
 
-**Evidence:** `tests/`, `reports/validation/raw_validation.json`, `reports/thresholds/threshold_table_xgboost.csv`, Figure 6.
+**Evidence:** `tests/`, `reports/data/raw_validation.json`, `reports/training/thresholds/threshold_table_xgboost.csv`, Figure 6.
 **Cite:** Breck et al. (2017) [E7, E8]; Saito and Rehmsmeier (2015) [E9]; Le Borgne et al. (2022) [E10]; Elkan (2001) [E13]; Bahnsen et al. (2013) [E26] – same cost matrix, €2.50 main value, €1–€5 tested.
 
 **Example sentences**

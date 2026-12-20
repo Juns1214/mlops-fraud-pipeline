@@ -67,7 +67,7 @@ The same checks (labels optional) run on **every production batch**. A batch tha
 bounds are wide on purpose: they catch corrupted values (a unit or sign error) without
 rejecting genuine outliers (D5).  
 
-**Evidence:** `reports/validation/raw_validation.json`; scenario `scn_bad_quality` (20 missing
+**Evidence:** `reports/data/raw_validation.json`; scenario `scn_bad_quality` (20 missing
 values, 15 negative amounts, 15 impossible V10 values) → QUARANTINE; 10 unit tests in
 `tests/test_validate.py`, one per kind of defect.
 
@@ -116,7 +116,7 @@ its threshold**, so they give an out-of-time test of the fixed model. They are n
 of everything: their natural drift level (10–14%) was used to set the drift trigger levels (D18),
 and labelled batches are later reused as extra training data for challengers.  
 
-**Evidence:** `reports/ingestion_summary.json`; tests that the split keeps every row and is in
+**Evidence:** `reports/data/ingestion_summary.json`; tests that the split keeps every row and is in
 time order.
 
 ## Stage 4 – Feature processing: `src/features.py`
@@ -172,7 +172,7 @@ It is registered as `nordlys-fraud-detector` version 1 with the alias `champion`
 
 **Requirement:** R7, R3; brief section 9 (baseline + at least two runs).  
 
-**Evidence:** `reports/experiment_comparison.json`, `reports/champion.json`,
+**Evidence:** `reports/training/experiment_comparison.json`, `reports/training/champion.json`,
 `reports/figures/pr_curves_validation.png`, `threshold_tradeoff_*.png`, `confusion_val_*.png`,
 MLflow UI.
 
@@ -201,7 +201,7 @@ the deployed 0.16.
 **Why:** €5 is an assumption (D8). Bahnsen et al. (2013) use the same cost rule with €2.50 as their
 main value and test €1–€5, so this repeats their check on our data.  
 
-**Result** (`reports/cost_sensitivity.md`, `reports/figures/cost_sensitivity.png`): the threshold
+**Result** (`reports/training/cost_sensitivity.md`, `reports/figures/cost_sensitivity.png`): the threshold
 stays at **0.16** at €1, €2.50 and €5 (recall 0.879, precision 0.617, 141 alerts). Only the total
 changes: €4,914, €5,125 and €5,478. Keeping 0.16 therefore costs nothing extra under any of the
 three assumptions.  
@@ -237,7 +237,7 @@ threshold already does explicitly (D10).
 
 **Why:** R3; the lecturer said any balancing method must be reported and justified.  
 
-**Evidence:** `reports/imbalance_comparison.json` / `.csv`, `reports/figures/imbalance_comparison.png`.
+**Evidence:** `reports/training/imbalance_comparison.json` / `.csv`, `reports/figures/imbalance_comparison.png`.
 
 ## Stage 8 – Baseline replica: `src/baseline_replica.py`
 **What:** Re-runs the notebook's Random Forest exactly as written, then fixes it step by step.
@@ -252,7 +252,7 @@ Setup A reproduces the notebook's published 0.8529 exactly, which shows the repl
 
 **Why:** It gives the "weaknesses of the original workflow" section numbers instead of opinions (D2).  
 
-**Evidence:** `reports/baseline_replica.json`; MLflow experiment `baseline-notebook-replica`.
+**Evidence:** `reports/training/baseline_replica.json`; MLflow experiment `baseline-notebook-replica`.
 
 ## Stage 9 – Explainability: `src/explain.py` (SHAP)
 **What:** SHAP values for all 99 validation frauds plus 2,000 legitimate transactions. Top 10
@@ -263,7 +263,7 @@ chart for the highest-scoring transaction.
 
 Limitation: V1–V28 are anonymised, so SHAP shows *which* inputs mattered, not a business reason.  
 
-**Evidence:** `reports/figures/shap_summary.png`, `shap_local_top_alert.png`, `reports/explainability.json`.
+**Evidence:** `reports/figures/shap_summary.png`, `shap_local_top_alert.png`, `reports/training/explainability.json`.
 
 ## Stage 10 – Scenario simulation: `src/simulate_batches.py`
 **What:** Makes five labelled copies of prod_1 with controlled changes, to test that each rule

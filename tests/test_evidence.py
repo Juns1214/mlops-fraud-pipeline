@@ -40,9 +40,9 @@ def test_recommended_challenger_passed_the_gate():
 
 
 def test_champion_threshold_is_in_range():
-    champ = _load("champion.json")
+    champ = _load("training/champion.json")
     assert 0 < champ["operating_threshold"] < 1
 
 
 def test_raw_validation_passed():
-    assert _load("validation/raw_validation.json")["passed"]
+    assert _load("data/raw_validation.json")["passed"]

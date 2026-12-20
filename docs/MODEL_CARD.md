@@ -8,9 +8,9 @@ regenerate the evidence (`dvc repro`) before editing this card.
 | Field | Value |
 |---|---|
 | Registered name | `nordlys-fraud-detector` (MLflow Model Registry) |
-| Serving alias | `@champion` – version 1 after a fresh run (`reports/champion.json`) |
+| Serving alias | `@champion` – version 1 after a fresh run (`reports/training/champion.json`) |
 | Algorithm | XGBoost classifier, 400 trees, depth 4, learning rate 0.05, `scale_pos_weight` 10 |
-| Selection rule | Lowest validation business cost among LR, RF and XGBoost (`reports/experiment_comparison.json`) |
+| Selection rule | Lowest validation business cost among LR, RF and XGBoost (`reports/training/experiment_comparison.json`) |
 | Operating threshold | **0.16** (minimum cost with recall ≥ 0.70 on validation) |
 | Inputs | V1–V28, `log_amount`, `hour` (30 features; raw `Time` not used) |
 | Output | Fraud score 0–1 → `REVIEW` if score ≥ 0.16, else `APPROVE` |
@@ -35,7 +35,7 @@ The score ranks transactions; a person makes the final decision.
 | Source | ULB Credit Card Fraud Detection (Kaggle `mlg-ulb/creditcardfraud`; identical copy on Zenodo 7395559) |
 | Size | 284,807 transactions, 492 frauds (0.173%), two days |
 | Split | Time-ordered: train 0–23.5 h (269 frauds), validation 23.5–35.1 h (99), production batches 35.1–48 h (124) |
-| Validation | Pandera schema and dataset checks on the raw file and on every batch (`reports/validation/raw_validation.json`) |
+| Validation | Pandera schema and dataset checks on the raw file and on every batch (`reports/data/raw_validation.json`) |
 | Known issues | 0.38% exact duplicate rows (kept); V1–V28 are anonymised PCA components |
 
 ## 4. Performance
@@ -59,7 +59,7 @@ Precision is lower in production than in validation because the fraud rate falls
 ## 5. Explainability
 
 Top SHAP features: V14, V4, V12, V22, hour, V10, V8, log_amount, V11, V21
-(`reports/explainability.json`). A per-transaction explanation is produced for the
+(`reports/training/explainability.json`). A per-transaction explanation is produced for the
 highest-scoring alert (`reports/figures/shap_local_top_alert.png`). Because V1–V28 are
 anonymised, explanations show *which* inputs drove a score, not a business reason.
 
@@ -80,7 +80,7 @@ anonymised, explanations show *which* inputs drove a score, not a business reaso
   calibration slice was not used because it would leave only about 50 frauds for each decision.
 - The threshold is sensitive to single high-value frauds (step in the validation cost curve at 0.16).
 - The €5 review cost is an assumption; the threshold stays at 0.16 from €1 to €5 per alert, but the
-  reported cost figures depend on it (`reports/cost_sensitivity.md`).
+  reported cost figures depend on it (`reports/training/cost_sensitivity.md`).
 - With 20–45 frauds per batch, per-batch metrics are noisy (see confidence intervals).
 - `hour` is learned from one day of training data.
 - Labels are assumed to be available with each batch; real chargeback labels arrive with delay.

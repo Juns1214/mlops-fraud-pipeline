@@ -10,7 +10,7 @@ and test €1–€5. This stage repeats that check on our validation slice:
   deployed threshold.
 
 The champion model itself is not re-selected, so the stage isolates the effect of
-the cost assumption on the threshold. Output: reports/cost_sensitivity.{json,md}
+the cost assumption on the threshold. Output: reports/training/cost_sensitivity.{json,md}
 and reports/figures/cost_sensitivity.png.
 """
 from __future__ import annotations
@@ -24,7 +24,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from src.config import FIGURES_DIR, MODELS_DIR, PROCESSED_DIR, REPORTS_DIR, load_params, read_json, write_json  # noqa: E402
+from src.config import FIGURES_DIR, MODELS_DIR, PROCESSED_DIR, TRAINING_REPORTS_DIR, load_params, read_json, write_json  # noqa: E402
 from src.features import make_xy  # noqa: E402
 from src.metrics import classification_metrics  # noqa: E402
 from src.models import predict_proba  # noqa: E402
@@ -106,10 +106,10 @@ def main() -> int:
     prob = predict_proba(model, X)
     rows = sensitivity_table(y, prob, valid["Amount"], params["cost_sensitivity"]["review_costs"],
                              th["min_recall"], th["grid_step"], deployed)
-    write_json(REPORTS_DIR / "cost_sensitivity.json",
+    write_json(TRAINING_REPORTS_DIR / "cost_sensitivity.json",
                {"model": meta.get("model_family"), "deployed_threshold": deployed,
                 "configured_review_cost_eur": th["review_cost"], "rows": rows})
-    write_markdown(rows, deployed, REPORTS_DIR / "cost_sensitivity.md")
+    write_markdown(rows, deployed, TRAINING_REPORTS_DIR / "cost_sensitivity.md")
     plot(rows, FIGURES_DIR / "cost_sensitivity.png")
     for r in rows:
         print(f"€{r['review_cost_eur']:.2f}: threshold {r['threshold']:.2f}, alerts {r['alerts']}, "

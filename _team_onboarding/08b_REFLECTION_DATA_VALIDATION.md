@@ -13,7 +13,7 @@ evidence** and **genuine learning**: name files, figures, report sections and de
 
 ## 1. My contribution (≈ 200 words)
 *What you did and where the evidence is: validation rules and quarantine
-(`reports/validation/raw_validation.json`), the time split (Table 1), the baseline replica
+(`reports/data/raw_validation.json`), the time split (Table 1), the baseline replica
 (Table 2), the imbalance comparison (Table 6, Figure 4), SHAP (appendix Figure A1); report sections 1, 2, 3 and 6;
 the AI declaration; demo part 2 (bad-batch quarantine, MLflow comparison, registry).*
 

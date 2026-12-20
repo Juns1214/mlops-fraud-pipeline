@@ -47,7 +47,7 @@ train:
     max_depth: 4
     subsample: 0.8
     colsample_bytree: 0.8
-    scale_pos_weight: 10          # mild up-weighting; chosen in reports/imbalance_comparison.json
+    scale_pos_weight: 10          # mild up-weighting; chosen in reports/training/imbalance_comparison.json
     eval_metric: aucpr
     n_jobs: -1
 

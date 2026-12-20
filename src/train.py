@@ -20,7 +20,7 @@ import pandas as pd
 from mlflow.models import infer_signature
 from mlflow.tracking import MlflowClient
 
-from src.config import FIGURES_DIR, MODELS_DIR, PROCESSED_DIR, REPORTS_DIR, load_params, read_json, set_seed, write_json
+from src.config import DATA_REPORTS_DIR, FIGURES_DIR, MODELS_DIR, PROCESSED_DIR, TRAINING_REPORTS_DIR, load_params, read_json, set_seed, write_json
 from src.features import feature_columns, make_xy
 from src.metrics import classification_metrics
 from src.models import build_model, predict_proba
@@ -62,7 +62,7 @@ def train_and_log(name, params, X_tr, y_tr, X_va, y_va, amt_va, extra_tags=None)
         threshold_tradeoff(table, op["threshold"], tt_path, f"{name}: threshold trade-off (validation)")
         cm_path = FIGURES_DIR / f"confusion_val_{tag}.png"
         confusion(m_op, cm_path, f"{name} @ {op['threshold']:.2f} (validation)")
-        table_path = REPORTS_DIR / "thresholds" / f"threshold_table_{tag}.csv"
+        table_path = TRAINING_REPORTS_DIR / "thresholds" / f"threshold_table_{tag}.csv"
         table_path.parent.mkdir(parents=True, exist_ok=True)
         table.to_csv(table_path, index=False)
         for p in (tt_path, cm_path, table_path):
@@ -104,7 +104,7 @@ def main() -> int:
     X_tr, y_tr = make_xy(train, params)
     X_va, y_va = make_xy(valid, params)
     amt_va = valid["Amount"].to_numpy()
-    raw_sha = read_json(REPORTS_DIR / "ingestion_summary.json")["raw_sha256"]
+    raw_sha = read_json(DATA_REPORTS_DIR / "ingestion_summary.json")["raw_sha256"]
 
     results = []
     for name in params["train"]["models"]:
@@ -140,8 +140,8 @@ def main() -> int:
                    "operating_threshold": r["operating_point"]["threshold"],
                    "operating": {k: r["val_op"][k] for k in ("precision", "recall", "f1", "fpr", "alerts", "total_cost")},
                    "champion": r is best} for r in results]
-    write_json(REPORTS_DIR / "experiment_comparison.json", comparison)
-    write_json(REPORTS_DIR / "champion.json", {k: v for k, v in meta.items()})
+    write_json(TRAINING_REPORTS_DIR / "experiment_comparison.json", comparison)
+    write_json(TRAINING_REPORTS_DIR / "champion.json", {k: v for k, v in meta.items()})
     pr_curves({r["name"]: (y_va, r["prob"]) for r in results}, FIGURES_DIR / "pr_curves_validation.png")
     print(f"Champion: {best['name']} -> registered as version {version} (alias 'champion')")
     return 0

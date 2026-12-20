@@ -22,7 +22,7 @@ import pandas as pd  # noqa: E402
 from imblearn.over_sampling import SMOTE  # noqa: E402
 from imblearn.under_sampling import RandomUnderSampler  # noqa: E402
 
-from src.config import FIGURES_DIR, PROCESSED_DIR, REPORTS_DIR, load_params, write_json  # noqa: E402
+from src.config import FIGURES_DIR, PROCESSED_DIR, TRAINING_REPORTS_DIR, load_params, write_json  # noqa: E402
 from src.features import make_xy  # noqa: E402
 from src.metrics import classification_metrics  # noqa: E402
 from src.models import build_model, predict_proba  # noqa: E402
@@ -99,8 +99,8 @@ def main() -> int:
     best_pr = max(r["pr_auc_mean"] for r in rows)
     for r in rows:
         r["within_noise_of_best"] = bool(best_pr - r["pr_auc_mean"] <= max(r["pr_auc_sd"], 0.01))
-    write_json(REPORTS_DIR / "imbalance_comparison.json", rows)
-    pd.DataFrame(rows).to_csv(REPORTS_DIR / "imbalance_comparison.csv", index=False)
+    write_json(TRAINING_REPORTS_DIR / "imbalance_comparison.json", rows)
+    pd.DataFrame(rows).to_csv(TRAINING_REPORTS_DIR / "imbalance_comparison.csv", index=False)
 
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4))
     names = [r["strategy"] for r in rows]

@@ -10,21 +10,21 @@ stages:
     params:
       - validation
     outs:
-      - reports/validation/raw_validation.json:
+      - reports/data/raw_validation.json:
           cache: false
 
   ingest:
     cmd: python -m src.ingest
     deps:
       - data/raw/creditcard.csv
-      - reports/validation/raw_validation.json
+      - reports/data/raw_validation.json
       - src/ingest.py
     params:
       - data
     outs:
       - data/processed
       - data/batches
-      - reports/ingestion_summary.json:
+      - reports/data/ingestion_summary.json:
           cache: false
 
   train:
@@ -45,10 +45,10 @@ stages:
     outs:
       - models
     metrics:
-      - reports/champion.json:
+      - reports/training/champion.json:
           cache: false
     plots:
-      - reports/experiment_comparison.json:
+      - reports/training/experiment_comparison.json:
           cache: false
       - reports/figures/pr_curves_validation.png:
           cache: false
@@ -67,12 +67,12 @@ stages:
       - threshold
       - cost_sensitivity
     outs:
-      - reports/cost_sensitivity.md:
+      - reports/training/cost_sensitivity.md:
           cache: false
       - reports/figures/cost_sensitivity.png:
           cache: false
     metrics:
-      - reports/cost_sensitivity.json:
+      - reports/training/cost_sensitivity.json:
           cache: false
 
   imbalance:
@@ -87,9 +87,9 @@ stages:
       - train.xgboost
       - threshold
     outs:
-      - reports/imbalance_comparison.json:
+      - reports/training/imbalance_comparison.json:
           cache: false
-      - reports/imbalance_comparison.csv:
+      - reports/training/imbalance_comparison.csv:
           cache: false
       - reports/figures/imbalance_comparison.png:
           cache: false
@@ -101,7 +101,7 @@ stages:
       - data/processed
       - src/baseline_replica.py
     outs:
-      - reports/baseline_replica.json:
+      - reports/training/baseline_replica.json:
           cache: false
 
   explain:
@@ -113,7 +113,7 @@ stages:
     params:
       - explain
     outs:
-      - reports/explainability.json:
+      - reports/training/explainability.json:
           cache: false
       - reports/figures/shap_summary.png:
           cache: false
@@ -130,7 +130,7 @@ stages:
       - scenarios
     outs:
       - data/scenarios
-      - reports/scenarios.json:
+      - reports/data/scenarios.json:
           cache: false
 
   monitor:

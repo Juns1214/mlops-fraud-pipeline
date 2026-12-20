@@ -18,7 +18,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import shap  # noqa: E402
 
-from src.config import FIGURES_DIR, MODELS_DIR, PROCESSED_DIR, REPORTS_DIR, load_params, read_json, write_json  # noqa: E402
+from src.config import FIGURES_DIR, MODELS_DIR, PROCESSED_DIR, TRAINING_REPORTS_DIR, load_params, read_json, write_json  # noqa: E402
 from src.features import make_xy  # noqa: E402
 from src.tracking import setup_mlflow  # noqa: E402
 
@@ -72,13 +72,13 @@ def main() -> int:
     out = {"model": meta["model_family"], "version": meta["version"],
            "sample_rows": int(len(Xs)), "frauds_in_sample": int((y.iloc[idx] == 1).sum()),
            "top_features": [{"feature": f, "mean_abs_shap": float(v)} for f, v in top.items()]}
-    write_json(REPORTS_DIR / "explainability.json", out)
+    write_json(TRAINING_REPORTS_DIR / "explainability.json", out)
 
     setup_mlflow(params)
     with mlflow.start_run(run_id=meta["run_id"]):
         mlflow.log_artifact(str(FIGURES_DIR / "shap_summary.png"), "explainability")
         mlflow.log_artifact(str(FIGURES_DIR / "shap_local_top_alert.png"), "explainability")
-        mlflow.log_artifact(str(REPORTS_DIR / "explainability.json"), "explainability")
+        mlflow.log_artifact(str(TRAINING_REPORTS_DIR / "explainability.json"), "explainability")
     print("Top features:", ", ".join(top.index))
     return 0
 
