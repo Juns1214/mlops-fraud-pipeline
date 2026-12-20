@@ -126,9 +126,13 @@ each it reports the threshold, recall, precision, alerts, cost, and the extra co
 the deployed 0.16.
 **Why:** €5 is an assumption (D8). Bahnsen et al. (2013) use the same cost rule with €2.50 as their
 main value and test €1–€5, so this repeats their check on our data.
-**Result:** see `reports/cost_sensitivity.md` and `reports/figures/cost_sensitivity.png`.
-**Worth discussing:** if the threshold barely moves, the €5 choice is not critical; if it moves,
-the report should say the deployed threshold depends on the organisation's real review cost.
+**Result** (`reports/cost_sensitivity.md`, `reports/figures/cost_sensitivity.png`): the threshold
+stays at **0.16** at €1, €2.50 and €5 (recall 0.879, precision 0.617, 141 alerts). Only the total
+changes: €4,914, €5,125 and €5,478. Keeping 0.16 therefore costs nothing extra under any of the
+three assumptions.
+**Worth discussing:** missed fraud (€4,773) is far larger than review cost (€141–€705), so within
+the range tested by Bahnsen et al. the alert cost is too small to move the threshold. The decision
+is robust to the €5 assumption; only the reported cost figure depends on it.
 **Limitation:** the champion model is not re-selected at each cost; only the threshold is.
 
 ## Stage 7 – Imbalance handling: `src/imbalance.py`
