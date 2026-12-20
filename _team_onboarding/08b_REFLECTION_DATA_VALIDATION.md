@@ -34,8 +34,8 @@ rules), and your demo part (bad-batch quarantine, MLflow comparison, registry).*
 
 ## 2. What I learned about MLOps (≈ 250 words)
 *Two or three ideas, explained through what you saw in tasks 1–5, for example:*
-- *why a shuffled split overstated nothing yet still misled: the notebook's 0.853 came from
-  scoring 0/1 labels, and a time split is the realistic test;*
+- *why the notebook's 0.853 was a calculation error (ROC-AUC computed from 0/1 labels), and
+  why a time-ordered split is the realistic way to test a fraud model;*
 - *why data validation must run before both training and scoring, and what quarantine means;*
 - *what it took to rerun someone else's pipeline on a second machine, and what made it possible.*
 
