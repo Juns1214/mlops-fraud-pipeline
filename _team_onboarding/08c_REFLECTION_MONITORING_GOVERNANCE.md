@@ -1,7 +1,8 @@
 # 8c. Individual reflection – Monitoring and governance (Writer B) (500–800 words)
 
-**Role:** monitoring side of the pipeline – drift monitoring, retraining trigger, challenger gate,
-promotion and rollback, scheduled monitoring; report sections 6–10; demo part 3 (6:15–9:30).
+**Role:** monitoring-side review and testing – took part in the design discussions on the
+trigger rules and human approval, ran and tested the monitoring, trigger and promotion/rollback
+steps, interpreted the monitoring results, wrote report sections 6–10; demo part 3 (6:15–9:30).
 
 Write in the first person, in your own words. Delete the italic prompts before submitting.
 Every claim must be true: only describe what you actually did.
@@ -25,21 +26,23 @@ notes and screenshots as you go.
    0.16 from €1 to €5 per alert.
 
 **Name / student ID:** _
-**Role in the group:** Monitoring and governance; report sections 6–10
+**Role in the group:** Monitoring-side review and testing; report sections 6–10
 
 ## 1. My contribution (≈ 200 words)
 *What you did, with evidence: the report sections you wrote (6–10), the tables and figures you
 interpreted (monitoring results, trigger rules, challenger gate, cost sensitivity), running the
-scheduled monitoring workflow, testing the trigger setting and promotion/rollback, the design
-discussions you took part in (e.g. trigger levels, human approval), and your demo part
-(Evidently, `promote --approve`, GitHub Actions).*
+scheduled monitoring workflow, your what-if test of the warning level and the promotion/rollback
+test, your input in the design discussions (e.g. human approval before promotion), and your demo
+part (Evidently, `promote --approve`, GitHub Actions).*
 
 ## 2. What I learned about MLOps (≈ 250 words)
 *Two or three ideas, explained through what you saw in tasks 1–5, for example:*
-- *why drift is measured against the validation slice (38–45% "drift" against day 1 vs 10–14%);*
-- *why drift is not the same as degradation (covariate shift: 62% drifted, PR-AUC unchanged);*
-- *why the trigger starts a review instead of an automatic swap, and what your 0.10 experiment
-  showed about false alarms.*
+- *what your 0.10 what-if showed: how a trigger level that is too sensitive floods the team
+  with false alarms, and why the levels were set from the natural drift;*
+- *what running promotion and rollback taught you about human-in-the-loop governance and why
+  serving by registry alias makes rollback safe;*
+- *what explaining the monitoring results in writing taught you, e.g. why concept drift is
+  invisible to drift statistics but obvious from labels (scn_concept_drift).*
 
 ## 3. Challenges and how they were handled (≈ 200 words)
 *Real difficulties, for example: noisy metrics with only 20–45 frauds per batch, deciding what

@@ -1,8 +1,9 @@
 # 8b. Individual reflection – Data and validation (Writer A) (500–800 words)
 
-**Role:** data side of the pipeline – data validation, time-based split, baseline replica,
-reproducing the pipeline on a second machine; report sections 1–5 and the AI declaration;
-demo part 2 (3:15–6:15).
+**Role:** data-side review and reproduction – took part in the design discussions on data
+validation and the time-based split, reproduced the pipeline on a second machine, verified the
+data-quality, split and baseline-replica results, wrote report sections 1–5 and compiled the AI
+declaration; demo part 2 (3:15–6:15).
 
 Write in the first person, in your own words. Delete the italic prompts before submitting.
 Every claim must be true: only describe what you actually did.
@@ -24,20 +25,22 @@ screenshots as you go.
    http://127.0.0.1:5000 and compare the three model runs.
 
 **Name / student ID:** _
-**Role in the group:** Data and validation; report sections 1–5
+**Role in the group:** Data-side review and reproduction; report sections 1–5
 
 ## 1. My contribution (≈ 200 words)
 *What you did, with evidence: the report sections you wrote (1–5, AI declaration), the tables
-you built (Tables 1–4), checking the validation and split numbers, reproducing the pipeline on
-your own laptop, the design discussions you took part in (e.g. time-based split, validation
-rules), and your demo part (bad-batch quarantine, MLflow comparison, registry).*
+you built (Tables 1–4), reproducing the pipeline on your own laptop and checking the validation,
+split and replica numbers against `reports/`, your input in the design discussions (e.g. which
+validation rules matter), and your demo part (bad-batch quarantine, MLflow comparison, registry).*
 
 ## 2. What I learned about MLOps (≈ 250 words)
 *Two or three ideas, explained through what you saw in tasks 1–5, for example:*
-- *why the notebook's 0.853 was a calculation error (ROC-AUC computed from 0/1 labels), and
-  why a time-ordered split is the realistic way to test a fraud model;*
-- *why data validation must run before both training and scoring, and what quarantine means;*
-- *what it took to rerun someone else's pipeline on a second machine, and what made it possible.*
+- *what it took to rerun the pipeline on a second machine, and which parts made it possible
+  (pinned packages, DVC, the data checksum) – the reproducibility principle in practice;*
+- *why data validation must run before both training and scoring, as you saw when the bad batch
+  was quarantined instead of scored;*
+- *what you learned from turning pipeline outputs into report evidence, e.g. why Tables 5 and 6
+  differ (one seed vs three) and why consistency between code and report matters.*
 
 ## 3. Challenges and how they were handled (≈ 200 words)
 *Real difficulties, for example: setting up the environment, understanding DVC and MLflow,
