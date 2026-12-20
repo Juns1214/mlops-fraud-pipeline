@@ -9,7 +9,7 @@ The rubric (10%, shared with the demo) rewards **specific contribution evidence*
 
 ## 1. My contribution (≈ 200 words)
 *What did you personally do? Point to evidence: report sections you wrote, figures you made or
-interpreted, commits under your GitHub account, parts of the demo you present.*
+interpreted, parts of the demo you present.*
 
 ## 2. What I learned about MLOps (≈ 250 words)
 *Pick two or three ideas and explain them in your own words, using our project. For example:*
@@ -27,5 +27,3 @@ MLflow registry), noisy metrics with only 20–45 frauds per batch, deciding wha
 *For example: a separate calibration slice, a longer dataset such as the Fraud Detection
 Handbook simulation, delayed-label simulation, a shared MLflow server.*
 
-## AI use (1–2 sentences)
-*State briefly how you used AI and where your prompts are recorded (`docs/AI_USE_LOG.md`).*
