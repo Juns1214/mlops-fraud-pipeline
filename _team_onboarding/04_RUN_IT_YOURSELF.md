@@ -3,6 +3,10 @@
 About 30 minutes in total, most of it waiting. Running it once makes the reproducibility section
 and the demo much easier to write and explain.
 
+> **Do not commit or push anything from this run.** Running the pipeline changes files such as
+> `dvc.lock`, `reports/run_manifest.json` and `reports/retraining/promotion_log.json` on your
+> laptop. That is expected. Juns is the only one who pushes to GitHub.
+
 ## Before you start
 - **Python 3.11 or 3.13** from https://www.python.org/downloads/ (tick *Add python.exe to PATH* during installation).
 - **Git** from https://git-scm.com/download/win.
@@ -33,7 +37,9 @@ pip install -r requirements.txt
 ```powershell
 python -m pytest
 ```
-✅ Expected: `64 passed`. These tests use small made-up data, so they work before the real data is downloaded.
+✅ Expected: `64 passed` (plus a few warnings, which are fine – on Windows one of them says it
+"could not find the number of physical cores"). These tests use small made-up data, so they work
+before the real data is downloaded.
 
 ## Step 4 – Download the data (1–2 minutes)
 ```powershell
@@ -41,15 +47,18 @@ python -m src.fetch_data
 ```
 ✅ Expected last line: `creditcard.csv: 284,807 rows, 492 frauds -> OK`
 
-## Step 5 – Run the whole pipeline (about 10 minutes)
+## Step 5 – Run the whole pipeline (about 10–15 minutes)
 ```powershell
-dvc repro
+dvc repro --force
 ```
+`--force` runs every stage from scratch, exactly as GitHub Actions does. Without it, DVC would
+skip stages whose recorded inputs and outputs already match, and some lines below would not appear.
 You will see each stage start (`Running stage 'validate'`, `'ingest'`, `'train'`, …). Lines to look for:
 ```
 Raw data validation PASSED: 284,807 rows, 0 schema error group(s)
 xgboost              val PR-AUC 0.8228  threshold 0.16  recall 0.879  precision 0.617
 Champion: xgboost -> registered as version 1 (alias 'champion')
+€5.00: threshold 0.16, alerts 141, total €5,478 (keep deployed: €5,478)
 prod_4               PERFORMANCE_ALERT
 scn_amount_shift     DRIFT_WARNING       (as expected)
 scn_concept_drift    PERFORMANCE_ALERT   (as expected)
@@ -59,7 +68,9 @@ scn_concept_drift    v3  holdout PR-AUC champion 0.057 -> challenger 0.864  gate
 Manifest: ... dependencies match pins: True
 ```
 - `dvc dag` prints the pipeline as a diagram (useful for a slide).
-- Running `dvc repro` a second time prints *"Data and pipelines are up to date"*: nothing changed, so nothing reruns. That is DVC doing its job.
+- Running plain `dvc repro` afterwards prints *"Data and pipelines are up to date"*: nothing changed, so nothing reruns. That is DVC doing its job.
+- Version numbers (v1, v3, …) assume this is your first full run. Every extra `--force` run registers
+  new versions, so the numbers go up (the copy in the repository shows v5–v7 for that reason).
 - No DVC? `python run_pipeline.py` runs the same stages.
 
 ## Step 6 – Look at the experiments in MLflow (screenshots)
@@ -70,7 +81,8 @@ Open http://127.0.0.1:5000 in your browser. Then:
 1. **Experiments → `nordlys-fraud-detection`:** three training runs (`logistic_regression`, `random_forest`, `xgboost`), three `challenger_*` runs and a `monitoring_v1` run.
 2. Tick the three training runs → **Compare**: look at `val_op_total_cost` and `val_default_pr_auc`.
 3. Click the `xgboost` run: **Parameters**, **Metrics** and **Artifacts** (threshold figure, confusion matrix, `model` folder).
-4. **Models → `nordlys-fraud-detector`:** versions 1–4; aliases `champion` (v1) and `challenger` (v3).
+4. **Models → `nordlys-fraud-detector`:** versions 1–4; aliases `champion` (v1) and `challenger` (v3)
+   after a first full run.
 5. Also look at the experiments `imbalance-handling` and `baseline-notebook-replica`.
 
 Stop MLflow with `Ctrl + C` when finished.
@@ -111,4 +123,5 @@ Repository → **Actions**:
 | `dvc` not found | The virtual environment is not active: run `.venv\Scripts\Activate.ps1` |
 | Download fails in step 4 | Download `creditcard.csv` from Kaggle and put it in `data\raw\` |
 | MLflow page empty | Run `mlflow ui` from inside the `mlops-fraud-pipeline` folder |
-| Numbers differ slightly | Only training times should differ; anything else, tell Juns |
+| Numbers differ slightly | Only training times, the git commit in the run manifest and (after repeated runs) model version numbers should differ; anything else, tell Juns |
+| `git status` shows changed files | Expected after running the pipeline; do not commit them. To reset: `git restore .` |
