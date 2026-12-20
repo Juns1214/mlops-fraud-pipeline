@@ -40,7 +40,7 @@ workflow for a fictional digital payment provider, **Nordlys Pay**.
 | **SciPy (KS) + own PSI** | Drift statistics used by the trigger | Transparent, easy to test; PSI chosen as the decision statistic because KS is over-sensitive at ~25k rows |
 | **Evidently** | Human-readable HTML drift reports | Rich per-feature visual evidence for reviewers |
 | **SHAP** | Explainability for audit | Global and local reasons for fraud scores |
-| **pytest** | Unit tests and evidence-consistency checks | 50+ fast tests on synthetic data |
+| **pytest** | Unit tests and evidence-consistency checks | 64 fast tests on synthetic data |
 | **GitHub Actions** | CI on every push (tests on Python 3.11 & 3.13, full `dvc repro` rerun, Docker build) and a weekly scheduled monitoring run | Proof that another person (machine) can rerun the work; simulates batches arriving regularly |
 | **Docker** | Pinned runtime | Same environment everywhere; built and tested in CI, so Docker Desktop is optional locally |
 
@@ -229,8 +229,9 @@ status, any batch alerts, the scenario self-test and whether a challenger is wai
 ```
 ├── params.yaml              # all configuration
 ├── dvc.yaml / dvc.lock      # pipeline definition and lineage
-├── run_pipeline.py          # DVC-free runner
-├── requirements.txt, Dockerfile, .github/workflows/ci.yml
+├── run_pipeline.py          # DVC-free runner (reads the stage list from dvc.yaml)
+├── requirements.txt, Dockerfile
+├── .github/workflows/       # ci.yml (every push) and monitoring.yml (weekly scheduled monitoring)
 ├── src/                     # one module per stage (+ shared helpers)
 ├── tests/                   # pytest suite
 ├── notebooks/               # original gpreda notebook + acknowledgement
