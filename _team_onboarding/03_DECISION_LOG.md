@@ -91,7 +91,7 @@ and an explained trade-off scores better than a choice with no reason given.
 | Data validation | **Pandera** | Great Expectations is heavier to configure |
 | Drift | **own PSI/KS** for decisions + **Evidently** HTML for humans | Evidently alone hides the exact rule; our own code is testable |
 | Explainability | **SHAP** | Works with tree models; global and local explanations |
-| Environment | **pinned requirements + Docker (built in CI)** | Docker Desktop is heavy on a 16 GB laptop, so CI proves the image instead |
+| Environment | **pinned requirements + Docker (built and run in CI)** | Docker Desktop is heavy on a 16 GB laptop, so CI builds the image and reruns the full pipeline inside it |
 | Automation | **GitHub Actions** (CI + weekly monitoring) | Free, and shows another machine can rerun everything |
 
 ### D17 ★ Validation slice used for both model selection and threshold (kept on purpose)

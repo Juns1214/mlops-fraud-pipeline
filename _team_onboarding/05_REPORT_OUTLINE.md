@@ -107,7 +107,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 - **Figure 1** and a short description of its steps (load → EDA → shuffled 64/16/20 split → five models → ROC-AUC printed).
 - What it does well: thorough EDA, several model families, identifies XGBoost/LightGBM as strong.
 - Weaknesses, each tied to a requirement: no validation (R6), random split (R1/R2), raw `Time`, ROC-AUC only and from hard labels (R3), fixed 0.5 (R4), nothing tracked or saved (R7), no environment pinning (R5), no monitoring or retraining (R2/R8).
-- **Table 2** (replica): 0.853 as written → 0.910 from probabilities → 0.970 with our split and features. Explain that A reproduces the published value exactly, so the replica is faithful.
+- **Table 2** (replica): ROC-AUC 0.853 as written → 0.910 from probabilities → 0.970 (PR-AUC 0.817) with our time split and features; the last step reflects several changes, not the split alone. Explain that A reproduces the published value exactly, so the replica is faithful.
 
 **Evidence:** `notebooks/README.md`, `reports/training/baseline_replica.json`.
 **Cite:** Preda (2021) [E23]; Saito and Rehmsmeier (2015) [E9] for why ROC alone can mislead.
@@ -149,7 +149,8 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
   | P8 Continuous monitoring | monitoring stage + weekly scheduled GitHub Actions run |
   | P9 Feedback loops | trigger → challenger → gate → human approval → promotion or rollback |
 
-- Tool-by-tool justification (D16): what each tool does in *our* workflow and why it was chosen over the alternative. Keep it about our use, not a product description.
+- Tool-by-tool justification (D16): what each tool does in *our* workflow and why it was chosen over the alternative, including why DVC rather than the brief's orchestration examples (Prefect, Airflow, Kubeflow). Keep it about our use, not a product description; the rubric rewards explaining *why* each tool was selected.
+- For each stage in Figure 2, say in one line how it contributes to operational readiness (the brief asks for this explicitly).
 - Two design decisions that show judgement: champion by business cost (D7) and the drift reference (D11) – introduce briefly here, detail in 6 and 8.
 
 **Cite:** Kreuzberger et al. (2023) [E1–E3]; Zaharia et al. (2018) [E17]; Bantilan (2020) [E18]; Breck et al. (2017) [E7].
@@ -163,7 +164,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 
 ## 6 Model development and experiment tracking (Writer A, ~650 words)
 **Points**
-- Three models (D6), all hyperparameters fixed in `params.yaml`; no AutoML.
+- Three models (D6), all hyperparameters fixed in `params.yaml`; no AutoML. This exceeds the brief's minimum of a baseline plus at least two experiment runs: 3 model runs, 15 imbalance runs (5 strategies × 3 seeds), the notebook replica runs and the challenger runs, all in MLflow.
 - **Table 5** and **Figure 3**. Champion chosen by cost, not PR-AUC (D7), and why: PR-AUC differences of about 0.01 with 99 frauds are within noise.
 - **Imbalance handling, Table 6 and Figure 4 (D10):** five strategies, three seeds; mild weighting chosen; resampling mainly shifts the decision boundary.
 - **Keep Tables 5 and 6 consistent:** both use the same setting, mild class weighting (`scale_pos_weight = 10` in `params.yaml`). Table 5 shows the single registered champion run (seed 42): PR-AUC 0.823, threshold 0.16, cost €5,478 (`reports/training/champion.json`). Table 6 shows the mean ± SD over seeds 42, 7 and 2024, with the threshold re-chosen for each seed: PR-AUC 0.830 ± 0.006, cost €5,453 ± 32 (`reports/training/imbalance_comparison.json`). The difference is seed variation, not a different model; add a table note saying so.
@@ -183,8 +184,9 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 
 ## 7 Systematic testing and validation (Writer B, ~600 words)
 **Points**
-- Data validation (**Table 7**): what is checked, results on raw data, the quarantined bad batch; why bounds are wide (D5).
+- Data validation (**Table 7**): the five checks the brief lists – schema, data types, missing values, value ranges and target distribution (fraud rate) – plus duplicates and row count; results on raw data, the quarantined bad batch; why bounds are wide (D5).
 - Automated tests: 64 pytest tests covering validation, split, metrics, threshold, imbalance, training reproducibility, inference, drift, trigger, retraining, manifest and evidence consistency; run on Python 3.11 and 3.13 on every push.
+- Model performance tests (named in the brief): each model must learn a known signal in the unit tests; the challenger gate is a performance test against the champion before promotion; CI checks that a full rerun reproduces the committed results.
 - Metrics suitable for imbalance: PR-AUC, recall, precision, F1, FPR, FNR, confusion matrix, cost; why PR-AUC over ROC-AUC.
 - **Threshold analysis, Figure 6 (D8, D9):** cost model, recall floor, 0.16 vs 0.5 (recall 0.879 vs 0.838; cost €5,478 vs €5,947); sensitivity to a single high-value fraud.
 - **Cost-assumption check, Figure 7 (D8):** the cost rule follows Bahnsen et al. (2013); €5 is the upper end of the €1–€5 range they tested. Result: the threshold stays at 0.16 at all three values (recall 0.879, 141 alerts); total cost €4,914 / €5,125 / €5,478.
@@ -208,8 +210,8 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
    > The four production batches were not used for model training, champion selection or threshold selection, so they provide an out-of-time evaluation of the deployed model. However, their natural drift levels informed the drift-trigger thresholds, so they do not constitute an independent test of the monitoring rules themselves.
 2. **What is monitored:** feature, key-feature, prediction, target, performance and business-cost drift; PSI as the decision statistic, KS for reference (D11).
 3. **Drift reference finding (D11):** 38–45% vs 10–14%; why the validation slice is the reference; `hour` excluded. A strong point for "thoughtful engineering decisions".
-4. **Results – Table 8, Figures 8 and 9:** all five scenarios gave the expected decision; prod_4 is a real alert with a wide interval; concept drift is invisible to drift statistics but obvious from labels; amount shift nearly triples cost per 1,000 transactions.
-5. **Trigger rule – Table 9 (D18)** and its justification.
+4. **Results – Table 8, Figures 8 and 9:** map the scenarios to the brief's expected-behaviour table (section 13): normal batch → no trigger (`scn_normal` OK); shifted Amount → drift warning (`scn_amount_shift`); lower recall → performance trigger (`scn_concept_drift`); many shifted features → retraining trigger (`scn_covariate_shift`); plus a bad-quality batch → quarantine. All five scenarios gave the expected decision; prod_4 is a real alert with a wide interval; concept drift is invisible to drift statistics but obvious from labels; amount shift nearly triples cost per 1,000 transactions.
+5. **Trigger rule – Table 9 (D18)** and its justification, including why the PR-AUC rule is a 20% drop rather than the brief's 10% example (single-batch PR-AUC is noisy with 20–45 frauds, e.g. prod_4's 90% interval 0.46–0.79), while the 30% drift share follows the brief's example.
 6. **What happens next – Table 10 (D14):** challenger, gate, human approval, rollback; two of three challengers rejected.
 7. **Risks the brief asks about** (map each to evidence):
 
@@ -220,7 +222,9 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 | Delayed fraud labels | labels assumed available here | drift and prediction drift need no labels; `LABELS_PENDING`; minimum 10 frauds |
 | Overreacting to short-term variation | prod_4 alert, PR-AUC 0.634 (CI 0.46–0.79), challenger worse | 20% rule, confidence intervals, gate + human approval |
 | Operational cost of frequent retraining | 3 alarms → 1 useful challenger | gated retraining, no automatic swap |
-| Drift that does not hurt the model | covariate shift: 62% drifted, holdout PR-AUC unchanged | the gate prevents a pointless model swap |
+| Drift that does not hurt the model | covariate shift: 62% of features drifted, yet on the challenger holdout champion and challenger both scored PR-AUC 0.835 | the gate prevents a pointless model swap |
+
+8. **Limitations (the brief requires this):** two days of data and replayed batches are not the same as long-term production monitoring in a real bank; scenarios are synthetic; labels are assumed to arrive with the batch.
 
 **Evidence:** `reports/monitoring/trigger_log.md`, `drift_calibration.json`, `monitoring_summary.json`, `reports/retraining/retraining_summary.json`, `reports/monitoring/evidently/scn_covariate_shift.html`.
 **Cite:** Gama et al. (2014) [E15]; Yurdakul (2018) [E16]; Kreuzberger et al. (2023) [E3]; Sculley et al. (2015) [E5]; Breck et al. (2017) [E8]; Le Borgne et al. (2022) [E11]. Shankar et al. (2024) [E25] – practitioners face delayed labels and alert fatigue, which supports the minimum-label rule and the separate warning tier; Paleyes et al. (2022) [E24] – production monitoring is still an open problem.
@@ -269,7 +273,7 @@ Required by the brief: a separate section declaring AI use, **with sample prompt
 APA 7, alphabetical, hanging indent; copy from file 6. Only include references actually cited in the text.
 
 ## Appendices (do not count towards the words – confirm with the lecturer)
-A. Full trigger log (`reports/monitoring/trigger_log.md`). B. Extra figures (SHAP local explanation, PSI heatmap). C. Repository structure and run instructions. D. Individual contribution table.
+A. Full trigger log (`reports/monitoring/trigger_log.md`). B. Extra figures (Figure A1 SHAP summary; also the SHAP local explanation and PSI heatmap as A2, A3 if used). C. Repository structure and run instructions. D. Individual contribution table.
 
 ## Final checklist before submission
 - [ ] Every number matches `reports/` (Juns checks).
