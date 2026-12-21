@@ -10,8 +10,8 @@ stages:
       isexec: true
     - path: src/validate.py
       hash: md5
-      md5: 61e5932c2878231c5580c279683bb30b
-      size: 4789
+      md5: f8b3680f4b2f730cc802d3980e56b0e0
+      size: 4784
       isexec: true
     params:
       params.yaml:
@@ -22,7 +22,7 @@ stages:
           - 0.0003
           - 0.02
     outs:
-    - path: reports/validation/raw_validation.json
+    - path: reports/data/raw_validation.json
       hash: md5
       md5: 06858893e4d048be972e56fd686ed2d2
       size: 545
@@ -35,15 +35,15 @@ stages:
       md5: e90efcb83d69faf99fcab8b0255024de
       size: 150828752
       isexec: true
-    - path: reports/validation/raw_validation.json
+    - path: reports/data/raw_validation.json
       hash: md5
       md5: 06858893e4d048be972e56fd686ed2d2
       size: 545
       isexec: true
     - path: src/ingest.py
       hash: md5
-      md5: 5496c393098b227fd9c7a0f65c1e281a
-      size: 2856
+      md5: 2746987664c420c7b7d3cc488abdd20b
+      size: 2866
       isexec: true
     params:
       params.yaml:
@@ -65,7 +65,7 @@ stages:
       md5: 85a76c6786423f724a12346093db096c.dir
       size: 52428252
       nfiles: 2
-    - path: reports/ingestion_summary.json
+    - path: reports/data/ingestion_summary.json
       hash: md5
       md5: 8274c64e1a4f803a7771503862e3d4ff
       size: 1097
@@ -105,8 +105,8 @@ stages:
       isexec: true
     - path: src/train.py
       hash: md5
-      md5: dadaa01b04ad6a14c90d74f63206416f
-      size: 7207
+      md5: 736ae8262537e7f428c2168bf0424afa
+      size: 7266
       isexec: true
     params:
       params.yaml:
@@ -181,23 +181,23 @@ stages:
     outs:
     - path: models
       hash: md5
-      md5: 4ed1dfe286e1f90e8a6c75c3e73ce638.dir
+      md5: 8dc47a8cd9f9703e42e53166f5d97b22.dir
       size: 579073
       nfiles: 2
-    - path: reports/champion.json
-      hash: md5
-      md5: 074c2cf65710c8366e4cc6c801c4af26
-      size: 1122
-      isexec: true
-    - path: reports/experiment_comparison.json
-      hash: md5
-      md5: 51509e4854f584323a2e9b9ed422f4d3
-      size: 1948
-      isexec: true
     - path: reports/figures/pr_curves_validation.png
       hash: md5
       md5: 510c5e524b5a0a800980818224fcd64a
       size: 57695
+      isexec: true
+    - path: reports/training/champion.json
+      hash: md5
+      md5: 4c626734398d39cd5600fadb5f811abf
+      size: 1122
+      isexec: true
+    - path: reports/training/experiment_comparison.json
+      hash: md5
+      md5: 01e459fd92dd40cff4d1c489606f4cc8
+      size: 1948
       isexec: true
   explain:
     cmd: python -m src.explain
@@ -209,13 +209,13 @@ stages:
       isexec: true
     - path: models
       hash: md5
-      md5: 4ed1dfe286e1f90e8a6c75c3e73ce638.dir
+      md5: 8dc47a8cd9f9703e42e53166f5d97b22.dir
       size: 579073
       nfiles: 2
     - path: src/explain.py
       hash: md5
-      md5: b5555a9501f6b8b03a1ebc7a1675d3f7
-      size: 3553
+      md5: 5fd7ce25b735e4783ac86ea579371fdb
+      size: 3580
       isexec: true
     params:
       params.yaml:
@@ -223,20 +223,20 @@ stages:
           sample_size: 2000
           top_k: 10
     outs:
-    - path: reports/explainability.json
-      hash: md5
-      md5: bc7e0da38062a7ecc427fb30248f330e
-      size: 910
-      isexec: true
     - path: reports/figures/shap_local_top_alert.png
       hash: md5
-      md5: f3d6ad918cd59f1d6c3910c73b9df379
-      size: 87795
+      md5: 7f516f67e63d0b418dfece3bf1c1d597
+      size: 87858
       isexec: true
     - path: reports/figures/shap_summary.png
       hash: md5
-      md5: e79dde53a7c9c2fc76d39b16a53ccbc5
-      size: 137048
+      md5: c9ebf9bb537243ab019609592d03a38c
+      size: 137093
+      isexec: true
+    - path: reports/training/explainability.json
+      hash: md5
+      md5: bc7e0da38062a7ecc427fb30248f330e
+      size: 910
       isexec: true
   simulate_scenarios:
     cmd: python -m src.simulate_batches
@@ -253,8 +253,8 @@ stages:
       isexec: true
     - path: src/simulate_batches.py
       hash: md5
-      md5: a45538ca4dc172a23e0c00c1709a5ac2
-      size: 4253
+      md5: 7c1131b7c8ff6c722d0caa1c617d4fcf
+      size: 4263
       isexec: true
     params:
       params.yaml:
@@ -270,7 +270,7 @@ stages:
       md5: fe23431cacfe6f33f028e0bea7f888e6.dir
       size: 35038432
       nfiles: 5
-    - path: reports/scenarios.json
+    - path: reports/data/scenarios.json
       hash: md5
       md5: 4df46dc18cd56cadff5750faa3348003
       size: 706
@@ -295,7 +295,7 @@ stages:
       nfiles: 5
     - path: models
       hash: md5
-      md5: 4ed1dfe286e1f90e8a6c75c3e73ce638.dir
+      md5: 8dc47a8cd9f9703e42e53166f5d97b22.dir
       size: 579073
       nfiles: 2
     - path: src/drift.py
@@ -364,7 +364,7 @@ stages:
       isexec: true
     - path: reports/monitoring
       hash: md5
-      md5: c92159c2e22b9574ef86e661a5673ae4.dir
+      md5: 51528c5817aa5c5ac007a90daca3df3c.dir
       size: 45871440
       nfiles: 20
   baseline_replica:
@@ -382,11 +382,11 @@ stages:
       isexec: true
     - path: src/baseline_replica.py
       hash: md5
-      md5: 92e317c86046375d0ef51db599db77b7
-      size: 3642
+      md5: 6d2bc86e16469ca1a5b5c5fab090bf2c
+      size: 3669
       isexec: true
     outs:
-    - path: reports/baseline_replica.json
+    - path: reports/training/baseline_replica.json
       hash: md5
       md5: f0e265be351cf1b3ecd80fadfaec7bcc
       size: 850
@@ -406,12 +406,12 @@ stages:
       nfiles: 5
     - path: models
       hash: md5
-      md5: 4ed1dfe286e1f90e8a6c75c3e73ce638.dir
+      md5: 8dc47a8cd9f9703e42e53166f5d97b22.dir
       size: 579073
       nfiles: 2
     - path: reports/monitoring
       hash: md5
-      md5: c92159c2e22b9574ef86e661a5673ae4.dir
+      md5: 51528c5817aa5c5ac007a90daca3df3c.dir
       size: 45871440
       nfiles: 20
     - path: src/retrain.py
@@ -429,7 +429,7 @@ stages:
     outs:
     - path: reports/retraining/retraining_summary.json
       hash: md5
-      md5: e95bec4b078b8bd58bdc46566b78b8ed
+      md5: 55a62158d4c0165c8d9f51a5331120f5
       size: 3022
       isexec: true
   imbalance:
@@ -442,8 +442,8 @@ stages:
       nfiles: 2
     - path: src/imbalance.py
       hash: md5
-      md5: cc61626c0cd54b19bd515388202933a4
-      size: 6001
+      md5: 040a08e9180cf42e88239b38724635c6
+      size: 6028
       isexec: true
     - path: src/models.py
       hash: md5
@@ -496,12 +496,12 @@ stages:
       md5: 45d4a344694c00be34fc523557919267
       size: 82194
       isexec: true
-    - path: reports/imbalance_comparison.csv
+    - path: reports/training/imbalance_comparison.csv
       hash: md5
       md5: aff09f24107cd4c3a1c5606b06837fc7
       size: 1969
       isexec: true
-    - path: reports/imbalance_comparison.json
+    - path: reports/training/imbalance_comparison.json
       hash: md5
       md5: 2d6791862e64704c6b8ed448213fb638
       size: 4147
@@ -511,30 +511,35 @@ stages:
     deps:
     - path: models
       hash: md5
-      md5: 4ed1dfe286e1f90e8a6c75c3e73ce638.dir
+      md5: 8dc47a8cd9f9703e42e53166f5d97b22.dir
       size: 579073
       nfiles: 2
     - path: params.yaml
       hash: md5
-      md5: 6ce93a356bd64f468285a5a7f552c95c
-      size: 6112
+      md5: 25fc1eede58f62eee160be94d7eec2d9
+      size: 6121
+      isexec: true
     - path: reports/retraining/retraining_summary.json
       hash: md5
-      md5: e95bec4b078b8bd58bdc46566b78b8ed
+      md5: 55a62158d4c0165c8d9f51a5331120f5
       size: 3022
+      isexec: true
     - path: requirements.txt
       hash: md5
       md5: 431405a9b323cc4639a7856a59c1e37b
       size: 757
+      isexec: true
     - path: src/manifest.py
       hash: md5
       md5: 9b153f031757efd6f6a271899522894c
       size: 2779
+      isexec: true
     outs:
     - path: reports/run_manifest.json
       hash: md5
-      md5: 67b2f2eecb5de6a056e55ebcd6021107
-      size: 2637
+      md5: b4dfed3c4e0ff751b5415224675f0b17
+      size: 2545
+      isexec: true
   cost_sensitivity:
     cmd: python -m src.cost_sensitivity
     deps:
@@ -542,27 +547,32 @@ stages:
       hash: md5
       md5: edbf5cb2b54a694a4e8809b7bd60f4d7
       size: 12059073
+      isexec: true
     - path: models
       hash: md5
-      md5: 4ed1dfe286e1f90e8a6c75c3e73ce638.dir
+      md5: 8dc47a8cd9f9703e42e53166f5d97b22.dir
       size: 579073
       nfiles: 2
     - path: src/cost_sensitivity.py
       hash: md5
-      md5: 0de9180a3aa4aea822bd74bc92d2f2b0
-      size: 5791
+      md5: d910260ebe0ef06b5a63d20bd7d8195b
+      size: 5827
+      isexec: true
     - path: src/features.py
       hash: md5
       md5: d4dfd3f21f95654122c2b5330e5bcf90
       size: 1149
+      isexec: true
     - path: src/metrics.py
       hash: md5
       md5: 93c769a700e554c130779d53248a5ce1
       size: 2987
+      isexec: true
     - path: src/threshold.py
       hash: md5
       md5: 690c4976f2def9771a94c5cbe452537c
       size: 1846
+      isexec: true
     params:
       params.yaml:
         cost_sensitivity:
@@ -608,15 +618,18 @@ stages:
           grid_step: 0.01
           min_recall: 0.7
     outs:
-    - path: reports/cost_sensitivity.json
-      hash: md5
-      md5: 48b7da03e00bc90cd400bed1d0341d00
-      size: 1370
-    - path: reports/cost_sensitivity.md
-      hash: md5
-      md5: bcd57b8b68ffe87bb643c88cd38cdfa6
-      size: 697
     - path: reports/figures/cost_sensitivity.png
       hash: md5
-      md5: bcf9dee252801bd07f1c0a56bdcf743f
-      size: 72800
+      md5: 7fbd9d594d5fad3a7565fa47805d257f
+      size: 83055
+      isexec: true
+    - path: reports/training/cost_sensitivity.json
+      hash: md5
+      md5: e8fd539c91e86f58224aaa8c995ed4c1
+      size: 1325
+      isexec: true
+    - path: reports/training/cost_sensitivity.md
+      hash: md5
+      md5: d624685e2c5e7bb0f12eab60d189c57b
+      size: 688
+      isexec: true

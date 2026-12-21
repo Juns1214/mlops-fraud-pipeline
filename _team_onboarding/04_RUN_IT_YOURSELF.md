@@ -69,6 +69,13 @@ Manifest: ... dependencies match pins: True
 ```
 - `dvc dag` prints the pipeline as a diagram (useful for a slide).
 - Running plain `dvc repro` afterwards prints *"Data and pipelines are up to date"*: nothing changed, so nothing reruns. That is DVC doing its job.
+- **On Windows, some XGBoost numbers differ – this is expected.** You will see threshold **0.08**
+  instead of 0.16, XGBoost PR-AUC 0.829 instead of 0.823, slightly different imbalance and
+  challenger scores, and a different SHAP order. The Windows build of XGBoost rounds differently from
+  the Linux build that produced the official results. Every *decision* is the same (champion, all
+  nine monitoring statuses, which challengers pass), and logistic regression and random forest match
+  exactly. Always quote the numbers in `reports/` (Linux), not your own run. For identical numbers,
+  use Docker (README, "Reproducing the exact numbers").
 - Version numbers (v1, v3, …) assume this is your first full run. Every extra `--force` run registers
   new versions, so the numbers go up.
 - No DVC? `python run_pipeline.py` runs the same stages.

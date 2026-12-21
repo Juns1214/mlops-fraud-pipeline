@@ -1,8 +1,8 @@
 [
   {
     "model": "logistic_regression",
-    "run_id": "9810878f4f9549efbef0d6c443826a0d",
-    "fit_seconds": 0.51,
+    "run_id": "31a8dfa339ee47769702b9c2de34507c",
+    "fit_seconds": 0.66,
     "val_pr_auc": 0.8327881251457616,
     "val_roc_auc": 0.9714437083518779,
     "default_0.5": {
@@ -25,8 +25,8 @@
   },
   {
     "model": "random_forest",
-    "run_id": "9d4bdd84f6584196b99c3abc02927b28",
-    "fit_seconds": 49.75,
+    "run_id": "1f012771fd89482d9b9b41ed6895f947",
+    "fit_seconds": 52.34,
     "val_pr_auc": 0.8223444482306588,
     "val_roc_auc": 0.9824151846464266,
     "default_0.5": {
@@ -49,8 +49,8 @@
   },
   {
     "model": "xgboost",
-    "run_id": "1e6ba8feed9346aaa1eea19c4f4dfe5b",
-    "fit_seconds": 3.95,
+    "run_id": "a5ea48d9667040c7bc3224dd48405886",
+    "fit_seconds": 4.49,
     "val_pr_auc": 0.8227606312067715,
     "val_roc_auc": 0.9848278666729232,
     "default_0.5": {

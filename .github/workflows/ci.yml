@@ -58,3 +58,24 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build -t nordlys-fraud-pipeline .
       - run: docker run --rm nordlys-fraud-pipeline python -m pytest -q
+      - name: Full pipeline inside the image reproduces the committed numbers
+        run: |
+          docker run --rm nordlys-fraud-pipeline sh -c '
+            cp -r reports /tmp/committed &&
+            python run_pipeline.py &&
+            python -m pytest -q tests/test_evidence.py &&
+            python - <<"PY"
+          import json
+          def load(root, rel): return json.load(open(f"{root}/{rel}"))
+          def key(root):
+              c = load(root, "training/champion.json")
+              d = load(root, "monitoring/trigger_decisions.json")
+              r = load(root, "retraining/retraining_summary.json")
+              return (c["model_family"], c["operating_threshold"],
+                      sorted((x["batch"], x["status"]) for x in d),
+                      [(x["trigger_batch"], x["gate"]["passed"], round(x["challenger_holdout"]["pr_auc"], 3))
+                       for x in r["candidates"]])
+          new, old = key("reports"), key("/tmp/committed")
+          print("rerun:    ", new); print("committed:", old)
+          assert new == old, "Docker rerun does not match the committed evidence"
+          PY'

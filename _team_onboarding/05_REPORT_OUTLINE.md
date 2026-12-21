@@ -237,7 +237,9 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 ## 9 Reproducibility and deployment readiness (Juns, ~400 words)
 **Points**
 - How another person reruns it (README quick start; file 4 of this folder).
-- Evidence that it works elsewhere: GitHub Actions rebuilt everything from scratch on another machine and reproduced every number (only training times differed); **Figure 9**.
+- Evidence that it works elsewhere: GitHub Actions rebuilt everything from scratch on another machine and reproduced every number (only training times differed), both directly and inside the Docker image; **Figure 10**.
+- **Cross-platform finding (worth a short paragraph):** a native Windows run gave the same decisions (champion, all nine trigger outcomes, gate results) but slightly different XGBoost figures (threshold 0.08 vs 0.16, PR-AUC 0.829 vs 0.823), even with identical seeds, data and package versions; logistic regression and random forest were identical. Pinned versions are therefore necessary but not sufficient: the platform is part of the environment, which is why the Docker image (a fixed Linux runtime) and the Linux CI run define the official numbers.
+  > Even with identical seeds, data and package versions, a native Windows run produced slightly different XGBoost results, with an operating threshold of 0.08 rather than 0.16. However, every operational decision was unchanged. This suggests that pinning library versions may not be sufficient for bit-identical reproducibility, so the official results were defined by a containerised Linux runtime that any reviewer can rerun.
 - Run manifest, `dvc.lock`, pinned packages, Docker image built in CI, weekly scheduled monitoring run.
 - Model card: intended use and out-of-scope use (no automatic blocking; batch only).
 - Prototype limitations: local MLflow (SQLite), no serving API, labels assumed available, two-day data, synthetic scenarios, shared validation slice.

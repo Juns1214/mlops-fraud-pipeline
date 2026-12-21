@@ -77,6 +77,18 @@ dvc repro                         # recommended: runs stages in order, skips unc
 python run_pipeline.py
 ```
 
+**Reproducing the exact numbers.** The reported results were produced on Linux and are reproduced
+exactly by GitHub Actions on every push (full pipeline rerun plus the same rerun inside the Docker
+image). On Windows or macOS, run the Docker image for identical numbers:
+```bash
+docker build -t nordlys-fraud-pipeline .
+docker run --rm -v "$PWD/reports:/app/reports" nordlys-fraud-pipeline
+```
+Running natively on Windows gives the same decisions (champion, all nine trigger outcomes, gate
+results), but XGBoost's figures differ slightly because its Windows build computes splits with
+different floating-point rounding (e.g. threshold 0.08 instead of 0.16, validation PR-AUC 0.829
+instead of 0.823). Logistic regression and random forest are identical on both.
+
 **Look at the results:**
 ```bash
 mlflow ui --backend-store-uri sqlite:///mlflow.db     # open http://127.0.0.1:5000
