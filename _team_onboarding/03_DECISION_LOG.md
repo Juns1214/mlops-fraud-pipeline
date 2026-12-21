@@ -9,6 +9,29 @@ and an explained trade-off scores better than a choice with no reason given.
 
 ---
 
+## What we tested before deciding (summary)
+
+Every setting below was chosen by comparing options on our data, not by default. Use this table to
+find the decision and the full numbers quickly.
+
+| What was tested | Options compared | Result | Chosen | Details |
+|---|---|---|---|---|
+| Baseline notebook | Janio Bachmann, Preda, joparga3, the DataCamp notes from the brief | Preda's has one clear linear flow, and its weaknesses match the brief's requirements | Preda (2021) | D1 |
+| How good the notebook's evaluation was | As written vs scored from probabilities vs our time split | ROC-AUC 0.853 → 0.910 → 0.970 (PR-AUC 0.817) | Rebuild the evaluation | D2, stage 8 |
+| Data split | Shuffled vs time-ordered; by row share vs by clock hours | Time order is realistic; row share gives equal-size batches | 50 / 15 / 35 by row share | D3, stage 3 |
+| Models | Logistic regression, random forest, XGBoost | Validation PR-AUC 0.833 / 0.822 / 0.823 (differences within noise) | All three tracked | D6, stage 5 |
+| How to pick the champion | Highest PR-AUC (would pick logistic regression) vs lowest business cost | Cost €6,161 / €5,902 / **€5,478** | XGBoost, by cost | D7, stage 5 |
+| Decision threshold | Default 0.5 vs cost-optimal with recall ≥ 70% | 0.5: €5,947 · 0.16: €5,478, recall 0.838 → 0.879 | 0.16 | D9, stage 6 |
+| Alert review cost | €1, €2.50 and €5 per alert (range of Bahnsen et al., 2013) | Threshold 0.16 every time; only total cost changes | €5 (conservative) | D8, stage 6b |
+| Imbalance handling | None, mild weight ×10, full weight ×529, undersampling, SMOTE (3 seeds each) | Mild weight: best PR-AUC 0.830 ± 0.006 among the low-cost options | Mild class weight ×10 | D10, stage 7 |
+| Drift reference | Training data (day 1) vs validation slice | Healthy batches: 38–45% "drift" vs 10–14% | Validation slice; `hour` excluded | D11, stage 11 |
+| Drift statistic | KS test vs PSI | KS flags tiny differences with ~25,000 rows | PSI for decisions, KS reported | D11 |
+| Trigger levels | Brief's example (10% PR-AUC drop, 30% drift share) vs our data | Single-batch PR-AUC is noisy (prod_4 interval 0.46–0.79) | 20% PR-AUC drop; 30% warning, 50% retrain | D18, stage 12 |
+| Replacing the model | Automatic swap vs challenger + gate + human approval | 3 challengers, only 1 passed the gate | Gate + human approval | D14, stage 13 |
+| Data source for automation | OpenML copy vs Zenodo copy vs Kaggle login | OpenML has no `Time` column | Zenodo (checksum = Kaggle file) | D15, stage 1 |
+| Calibration slice | Separate slice vs shared validation slice | Splitting would leave about 50 frauds per slice, making the threshold noisier | Shared slice, stated as a limitation | D17 |
+| Platform for official numbers | Native Windows vs Linux (CI, Docker) | Same decisions; XGBoost figures differ slightly on Windows | Linux | D21 |
+
 ### D1 ★ Which notebook is the "original workflow"
 - **Options:** Janio Bachmann (most voted, ~15k votes); **Gabriel Preda "Credit Card Fraud Detection Predictive Models"** (2nd most voted, ~4.6k votes, Gold medal); joparga3 (LR only); the DataCamp Colab notes linked in the brief.
 - Direct link: https://www.kaggle.com/code/gpreda/credit-card-fraud-detection-predictive-models  
@@ -111,3 +134,9 @@ and an explained trade-off scores better than a choice with no reason given.
 
 ### D20 Batch scoring, not a real-time API
 - The brief describes batches arriving regularly; a web API would add things to explain without earning marks. Listed as future work in the model card.
+
+### D21 ★ Official numbers come from a Linux runtime
+- **Options:** quote whatever each member's laptop produces, or fix one platform as the reference.
+- **Chosen:** the Linux results committed in `reports/`, reproduced by GitHub Actions on every push, both directly and inside the Docker image.
+- **Why:** a native Windows run gave the same decisions (champion, all nine trigger outcomes, gate results) but slightly different XGBoost figures (threshold 0.08 vs 0.16, PR-AUC 0.829 vs 0.823), even with the same seeds, data and package versions; logistic regression and random forest matched exactly. We ruled out the data, the seeds, the CPU thread count and the package versions; the likely cause is that XGBoost's Windows and Linux builds round floating-point arithmetic differently. Pinned versions are therefore not enough on their own; the platform is part of the environment.
+- **Evidence:** README "Reproducing the exact numbers"; file 4, step 5; CI job "Docker image builds and tests pass inside it".
