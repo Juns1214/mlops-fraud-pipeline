@@ -251,7 +251,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 ---
 
 ## 9 Reproducibility and deployment readiness (Writer B, ~350 words)
-**Read first:** README section 3 (Quick start, including "Reproducing the exact numbers") and section 8 (limitations); file 4; file 2, stage 15 and "Reproducibility and automation layer"; decisions D15 and D16; `docs/MODEL_CARD.md`.
+**Read first:** README section 3 (Quick start, including "Reproducing the exact numbers") and section 8 (limitations); file 4; file 2, stage 15 and "Reproducibility and automation layer"; decisions D15, D16 and D21; `docs/MODEL_CARD.md`.
 **Points**
 - How another person reruns it (README quick start; file 4 of this folder).
 - Evidence that it works elsewhere: GitHub Actions rebuilt everything from scratch on another machine and reproduced every number (only training times differed), both directly and inside the Docker image; **Figure 10**.

@@ -10,7 +10,8 @@ and the demo much easier to write and explain.
 
 > **Do not commit or push anything from this run.** Running the pipeline changes files such as
 > `dvc.lock`, `reports/run_manifest.json` and `reports/retraining/promotion_log.json` on your
-> laptop. That is expected. Juns is the only one who pushes to GitHub.
+> laptop. That is expected. Pipeline results are pushed only by Juns; you push only your own edits
+> (for example your entries in `docs/AI_USE_LOG.md`), after a `git pull`.
 
 ## Before you start
 - **Python 3.11 or 3.13** from https://www.python.org/downloads/ (tick *Add python.exe to PATH* during installation).

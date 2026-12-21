@@ -79,10 +79,10 @@ _(add further prompts here)_
 
 ---
 
-## Entries – [Writer A] (data, validation and baseline)
+## Entries – [Writer A] (report sections 1–5, AI declaration)
 
 _(prompt / output summary / what you changed)_
 
-## Entries – [Writer B] (monitoring, trigger and governance)
+## Entries – [Writer B] (report sections 6–10)
 
 _(prompt / output summary / what you changed)_
