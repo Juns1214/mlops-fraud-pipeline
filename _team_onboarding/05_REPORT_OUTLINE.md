@@ -11,6 +11,7 @@ goes beyond our evidence (*may*, *could*, *suggests*), short sentences, explicit
 (*However*, *Therefore*). Refer to the work consistently as "this report". Explain why each
 piece of evidence matters rather than only listing numbers.
 
+Link: https://docs.google.com/document/d/17DSOctbG4m5N_JuAdBNBxG0I73gpsq6UiQ-Baj5tnEk/edit?usp=sharing
 ---
 
 ## 5.0 Split between the two writers
