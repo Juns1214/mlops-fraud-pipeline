@@ -13,17 +13,20 @@ piece of evidence matters rather than only listing numbers.
 
 ---
 
-## 5.0 Split between the three members
+## 5.0 Split between the two writers
 
-| Member | Pipeline area | Report sections | Words | Also responsible for |
-|---|---|---|---:|---|
-| **Juns** | Repository, DVC pipeline, `params.yaml`, model training with MLflow tracking and the Model Registry, cost-based threshold and cost sensitivity, CI/CD (GitHub Actions), Docker, run manifest; integrating and pushing everyone's work | 4 Requirements · 5 Reorganised workflow · 9 Reproducibility | ~1,450 | Screenshots; checking every number against `reports/` before submission |
-| **Writer A** | Data side: data download, Pandera validation, time-based split, features, imbalance comparison, baseline replica of the notebook, SHAP explainability | 1 Introduction · 2 Dataset · 3 Original workflow · 6 Model development | ~1,850 | Compiling the AI declaration; formatting the reference list |
-| **Writer B** | Monitoring side: drift scenarios, drift monitoring (PSI/KS, Evidently), retraining trigger, challenger gate, promotion and rollback, scheduled monitoring workflow | 7 Testing and validation · 8 Monitoring and retraining · 10 Conclusion | ~1,800 | Numbering figures and tables in order |
+| Writer | Sections | Words | Also responsible for |
+|---|---|---:|---|
+| **A** | 1 Introduction · 2 Dataset · 3 Original workflow · 4 Requirements · 5 Reorganised workflow | ~2,250 | Compiling the AI declaration; formatting the reference list; Figures 1–2 |
+| **B** | 6 Model development · 7 Testing and validation · 8 Monitoring and retraining · 9 Reproducibility · 10 Conclusion | ~2,550 | Numbering figures and tables; screenshots (with Juns) |
 
-Why this split: everyone writes about the part of the pipeline closest to their own work, plus
-one or two framing sections, so each member contributes to both the pipeline and the report.
-Section 8 is the longest and most technical, so Writer B has the fewest other duties.
+Why this split: A covers the "why" and the architecture (rubric: workflow reorganisation 20%,
+tools 20%); B covers the "how" and the evidence (testing/monitoring 20%, implementation 15%,
+reproducibility 15%). Section 8 is the longest and most technical, so B has slightly fewer other
+duties. **Juns checks every number against `reports/` before submission.**
+
+Total ≈ 4,800 words, leaving room under the 5,000 limit. Each section below starts with
+**Read first**: the files to read before writing it, so you can write without asking Juns.
 
 ## 5.0b Suggested figures and tables (keep numbering consistent)
 
@@ -65,6 +68,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 ---
 
 ## 1 Introduction (Writer A, ~350 words)
+**Read first:** file 1 (sections 1.1–1.3); brief sections 1–3 (scenario and learning objective).
 **Points**
 - Context: fraud models often work in notebooks but fail in operation; most of a production ML system is not the model code (Sculley et al., 2015, Fig. 1).
 - Scenario: Nordlys Pay, a fictional European payment provider, wants to operationalise an experimental notebook model.
@@ -83,6 +87,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 ---
 
 ## 2 Dataset and problem definition (Writer A, ~400 words)
+**Read first:** file 2, stages 1–3; decisions D3 and D13; `reports/data/`.
 **Points**
 - ULB / Worldline dataset: 284,807 European card transactions over two days in September 2013; 492 frauds (0.172%); V1–V28 are PCA components; `Time`, `Amount`, `Class` interpretable.
 - Why accuracy is meaningless: predicting "legitimate" for every transaction is about 99.8% accurate but catches no fraud. The dataset's own curators recommend AUPRC.
@@ -102,6 +107,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 ---
 
 ## 3 Original workflow (Writer A, ~450 words)
+**Read first:** `notebooks/README.md` (weakness table); file 2, stage 8; decisions D1 and D2; `docs/figures/workflow_before.png`.
 **Points**
 - Why Preda's notebook (D1): second most-voted notebook on the dataset, Gold medal, clear linear flow, weaknesses that map onto the requirements. Credit it properly.
 - **Figure 1** and a short description of its steps (load → EDA → shuffled 64/16/20 split → five models → ROC-AUC printed).
@@ -119,7 +125,8 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 
 ---
 
-## 4 New requirements and constraints (Juns, ~350 words)
+## 4 New requirements and constraints (Writer A, ~350 words)
+**Read first:** brief section 4 (R1–R8); README section 1 (requirement → stage table); the **Requirement** line under each stage in file 2.
 **Points**
 - The eight requirements (R1–R8) and why the notebook cannot meet each one.
 - **Table 3**: requirement → pipeline stage → tool → evidence file (start from README §1 and add the evidence column).
@@ -132,7 +139,8 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 
 ---
 
-## 5 Reorganised MLOps workflow (Juns, ~700 words)
+## 5 Reorganised MLOps workflow (Writer A, ~700 words)
+**Read first:** file 2 from start to end (stage order); decision D16 (tool choices) plus D7 and D11; README sections 2–4; `docs/figures/workflow_after.png`.
 **Points**
 - **Figure 2** and a walk through the stages (file 2 order). Emphasise the two paths: training (validate → ingest → train → threshold → register) and production (batch → validate → score → monitor → trigger → challenger → gate → human approval).
 - **Table 4 – principles of Kreuzberger et al. (2023) mapped to our implementation:**
@@ -162,7 +170,8 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 
 ---
 
-## 6 Model development and experiment tracking (Writer A, ~650 words)
+## 6 Model development and experiment tracking (Writer B, ~550 words)
+**Read first:** file 2, stages 5, 7 and 9; decisions D6, D7 and D10; the MLflow UI (file 4, step 6).
 **Points**
 - Three models (D6), all hyperparameters fixed in `params.yaml`; no AutoML. This exceeds the brief's minimum of a baseline plus at least two experiment runs: 3 model runs, 15 imbalance runs (5 strategies × 3 seeds), the notebook replica runs and the challenger runs, all in MLflow.
 - **Table 5** and **Figure 3**. Champion chosen by cost, not PR-AUC (D7), and why: PR-AUC differences of about 0.01 with 99 frauds are within noise.
@@ -182,7 +191,8 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 
 ---
 
-## 7 Systematic testing and validation (Writer B, ~600 words)
+## 7 Systematic testing and validation (Writer B, ~550 words)
+**Read first:** file 2, stages 2, 6 and 6b; decisions D5, D8, D9 and D17; the `tests/` folder and the Pytest row in README section 2.
 **Points**
 - Data validation (**Table 7**): the five checks the brief lists – schema, data types, missing values, value ranges and target distribution (fraud rate) – plus duplicates and row count; results on raw data, the quarantined bad batch; why bounds are wide (D5).
 - Automated tests: 64 pytest tests covering validation, split, metrics, threshold, imbalance, training reproducibility, inference, drift, trigger, retraining, manifest and evidence consistency; run on Python 3.11 and 3.13 on every push.
@@ -203,7 +213,8 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 
 ---
 
-## 8 Monitoring, drift analysis and retraining trigger (Writer B, ~950 words) – the most important section
+## 8 Monitoring, drift analysis and retraining trigger (Writer B, ~900 words) – the most important section
+**Read first:** file 2, stages 10–14; decisions D11, D12, D14, D18 and D19; README sections 7 (trigger rule) and 8 (limitations); `reports/monitoring/trigger_log.md`.
 **Points**
 1. **Batch simulation:** four natural batches + five labelled scenarios (D12), and why the brief's simulated dataset was not used (D13).
    **Describe the natural batches precisely:** prod_1–prod_4 are not used to train the champion, choose it or set its threshold, so they give an out-of-time test of the fixed model. They are not fully independent of the whole system, though: their natural drift level (10–14%) was used to set the drift trigger levels (D18), and labelled batches are later reused as extra training data for challengers. So write that they test the model out of time, not that they independently validate the monitoring thresholds.
@@ -238,7 +249,8 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 
 ---
 
-## 9 Reproducibility and deployment readiness (Juns, ~400 words)
+## 9 Reproducibility and deployment readiness (Writer B, ~350 words)
+**Read first:** README section 3 (Quick start, including "Reproducing the exact numbers") and section 8 (limitations); file 4; file 2, stage 15 and "Reproducibility and automation layer"; decisions D15 and D16; `docs/MODEL_CARD.md`.
 **Points**
 - How another person reruns it (README quick start; file 4 of this folder).
 - Evidence that it works elsewhere: GitHub Actions rebuilt everything from scratch on another machine and reproduced every number (only training times differed), both directly and inside the Docker image; **Figure 10**.
@@ -256,8 +268,9 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 
 ---
 
-## 10 Conclusion (Writer B, ~250 words)
-- What was reorganised and the three most important lessons: (1) the original evaluation was wrong, not only incomplete; (2) drift statistics alone mislead without the right reference and label-based monitoring; (3) a trigger should start a gated review, not an automatic swap.
+## 10 Conclusion (Writer B, ~200 words)
+**Read first:** the ★ decisions in file 3; your own sections 6–9 and Writer A's section 5 (no new material here).
+- What was reorganised and the three most important lessons: (1) the original evaluation contained a calculation error and was not realistic for deployment; (2) drift statistics alone mislead without the right reference and label-based monitoring; (3) a trigger should start a gated review, not an automatic swap.
 - Future work: longer data (the Handbook simulator), delayed-label simulation, a separate calibration slice, a shared MLflow server, a serving API, fairness checks if customer attributes become available.
 - No new results or citations in the conclusion.
 
@@ -265,7 +278,7 @@ Reproducible MLOps Pipeline*. Module MAI5023 MLOps; group members and IDs; GitHu
 
 ## AI use declaration (Writer A compiles; everyone contributes)
 Required by the brief: a separate section declaring AI use, **with sample prompts and sample outputs**.
-- Source: `docs/AI_USE_LOG.md` (Juns's entries are already there; each writer adds theirs).
+- Source: `docs/AI_USE_LOG.md` (Juns's entries are already there; each writer adds theirs). Writer A compiles them into this section.
 - Format suggestion: a table with columns *Member · Tool · Purpose · Sample prompt (verbatim) · Summary of the output · What we verified or changed*.
 - State what AI was **not** used for (AutoML, model search) and how outputs were checked (tests, reruns, comparison with the original notebook).
 
