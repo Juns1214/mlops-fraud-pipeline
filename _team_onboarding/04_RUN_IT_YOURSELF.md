@@ -1,5 +1,10 @@
 # 4. Run it yourself (Windows)
 
+> **Rule for the team:** run it on your laptop to learn and to practise the demo; **quote numbers
+> only from `reports/` on GitHub.** Those are the official Linux results, reproduced on every push by
+> GitHub Actions (directly and inside Docker). On Windows a few XGBoost figures come out slightly
+> different (see Step 5), but every decision is the same.
+
 About 30 minutes in total, most of it waiting. Running it once makes the reproducibility section
 and the demo much easier to write and explain.
 

@@ -29,8 +29,11 @@
 
 ## Ground rules for the report
 
-1. **Every number must come from a file in `reports/`.** The stage notes tell you which file.
-   If you rerun the pipeline, the numbers stay the same (fixed seeds), apart from training time.
+1. **Every number must come from a file in `reports/` on GitHub.** The stage notes (file 2) tell you
+   which file, and file 5, section 5.0b, lists every figure and table with the file it comes from.
+   Reruns on Linux (GitHub Actions, Docker) give the same numbers apart from training time; a native
+   Windows run gives the same decisions but slightly different XGBoost figures, so never quote your
+   own run.
 2. **Write in your own words.** The example sentences in file 5 show the register and the point
    to make; rewrite them. The brief says the writing must reflect our own understanding.
 3. **Only cite what is in file 6**, and cite it for the claim listed there. If you want to add a

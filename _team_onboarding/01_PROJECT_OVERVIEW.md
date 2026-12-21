@@ -80,7 +80,13 @@ mlops-fraud-pipeline/
 ├── src/                 ← one Python module per stage
 ├── tests/               ← 64 automated tests
 ├── notebooks/           ← the original gpreda notebook + why we chose it + why we did not use the simulated dataset
-├── reports/             ← ALL evidence: JSON results, figures, trigger log, run manifest
+├── reports/             ← ALL evidence (official numbers; quote these, not your own run)
+│   ├── data/            ←   validation, time split, scenario definitions
+│   ├── training/        ←   model comparison, champion, thresholds, imbalance, replica, cost check, SHAP
+│   ├── monitoring/      ←   trigger log, decisions, drift tables, Evidently report
+│   ├── retraining/      ←   challenger results, promotion log
+│   ├── figures/         ←   every figure for the report
+│   └── run_manifest.json
 ├── docs/                ← model card, AI-use log, workflow diagrams
 └── _team_onboarding/    ← this folder (delete before submission)
 ```
