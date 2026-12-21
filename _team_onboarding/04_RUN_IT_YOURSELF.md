@@ -81,6 +81,12 @@ Manifest: ... dependencies match pins: True
   nine monitoring statuses, which challengers pass), and logistic regression and random forest match
   exactly. Always quote the numbers in `reports/` (Linux), not your own run. For identical numbers,
   use Docker (README, "Reproducing the exact numbers").
+  *Why:* we ruled out the data (Linux reproduces 0.823 on the files a Windows run created), the seeds
+  (logistic regression and random forest match exactly), the CPU thread count (4 and 12 threads give
+  the same Linux result) and package versions (all match the pins). What remains is XGBoost's
+  compiled code: the Windows and Linux builds use different compilers, which round floating-point
+  arithmetic slightly differently. When two candidate splits score almost the same, that tiny
+  difference can pick a different split, and later trees follow from it.
 - Version numbers (v1, v3, …) assume this is your first full run. Every extra `--force` run registers
   new versions, so the numbers go up.
 - No DVC? `python run_pipeline.py` runs the same stages.
