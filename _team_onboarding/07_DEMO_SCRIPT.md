@@ -13,6 +13,7 @@ about 10 minutes.
 - **Every live step has a backup screenshot** in the deck's appendix. If anything hangs, say
   "here is the same result from our last run" and move on.
 - **Target 9:30**, leaving buffer under 10 minutes.
+- **Link:** https://canva.link/m7ayr34uk1uedg8
 
 ### Slide plan
 
