@@ -58,3 +58,4 @@ def test_fraud_rate_out_of_range_fails(toy_df, params):
 
 def test_unlabelled_batch_can_pass(toy_df, params):
     assert validate_frame(toy_df.drop(columns=["Class"]), params, require_label=False)["passed"]
+
